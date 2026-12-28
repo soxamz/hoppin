@@ -14,7 +14,7 @@ The application retains its existing S3 environment variables in both TypeScript
 | S3_ACCESS_KEY | Full token ID of a branch-scoped credential. |
 | S3_SECRET_KEY | S3 secret access key issued with that credential. |
 
-The runtime credential requires `storage:read` and `storage:write`. Keep credentials in server environment files. The web and all three Python processes must use the same database and storage branch.
+The runtime credential requires `storage:read` and `storage:write`. Keep credentials in server environment files. The web, FastAPI and its worker subprocess must use the same database and storage branch.
 
 The root [Neon configuration](../neon.ts) declares managed Auth and the private bucket. When provisioning a development branch, review the target and the Neon configuration plan before applying it. Copy that branch's S3 values into the ignored root .env file. The Neon plugin or Console can also create the bucket and credential.
 
@@ -36,10 +36,10 @@ Uploads use a condition that refuses overwriting an existing object. Check room 
 
 ## Testing and operations
 
-Run `bun run infra:up` to start Redis, FastAPI, Celery and Beat with Neon. Local PostgreSQL and SeaweedFS containers stop in managed development, and their volumes are preserved. With both endpoint URLs set to local defaults from .env.example, the same command starts the isolated local stack.
+Run `bun run dev` to start Next.js and the native Python backend, or `bun run backend:dev` for the API and worker alone. Both use the configured Neon branch.
 
-Run `bun run smoke --neon-dev --expiry` on an isolated Neon development branch to test private signed transfers, CORS, duplicate processing and physical cleanup. CI uses `bun run smoke --expiry` with local storage and database.
+Run `bun run smoke --neon-dev --expiry` on an isolated Neon development branch to test private signed transfers, CORS, duplicate processing and physical cleanup. The manual CI integration run uses the same command with a dedicated Neon branch.
 
-Storage scope includes the buckets on the credential's branch and descendants. Use a separate scoped credential per environment. Rotation requires updating both web and Python processes. A credential or endpoint mismatch causes readiness and worker failures. Switch a database to another bucket only after moving referenced objects and verifying the migration. Old local volumes are preserved for rollback and offline testing.
+Storage scope includes the buckets on the credential's branch and descendants. Use a separate scoped credential per environment. Rotation requires updating both web and Python processes. A credential or endpoint mismatch causes readiness and worker failures. Switch a database to another bucket only after moving referenced objects and verifying the migration. Old Docker volumes from previous versions remain available for recovery.
 
 See the [Neon storage guide](https://neon.com/docs/storage/get-started), [authentication guide](https://neon.com/docs/storage/authentication) and [S3 compatibility reference](https://neon.com/docs/storage/s3-compatibility).

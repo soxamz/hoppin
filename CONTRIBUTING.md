@@ -16,12 +16,13 @@ Run commands from the root. Keep changes to generated files with the changes tha
 | `uv run --project apps/ml ruff format apps/ml` | Formats Python |
 | `bun run contracts` | Regenerates JSON and TypeScript from the Python API |
 | `bun run db:check` | Checks migration history consistency |
-| `bun run smoke --expiry` | Local signed uploads, deduplication and scheduled deletion |
-| `bun run smoke --neon-dev --expiry` | Same integration checks against an isolated Neon database and bucket |
+| `bun run smoke --neon-dev --expiry` | Signed uploads, durable job claims, deduplication and cleanup on an isolated Neon branch |
 | `bun run storage:cors <origins...>` | Replace the Neon bucket's allowed browser origins for the selected branch |
 | `bun run e2e` | Starts the built server on port 3000, tests the page and auth, then stops it |
 
-Install the browser once with `bun run playwright install chromium --only-shell`. Stop the dev server before running Playwright, or set HOPPIN_E2E_PORT to an available port. The E2E suite needs the migrated Compose stack and a fresh production build. CI checks the offline auth boundary without credentials. On an isolated Neon development branch, set HOPPIN_AUTH_TEST=1 to exercise sign-up, sign-in, sign-out and profile sync with a synthetic account. The test leaves the synthetic managed account and profile in that branch. Never point integration tests at shared or production environments.
+Install the browser once with `bun run playwright install chromium --only-shell`. Stop the dev server before running Playwright, or set HOPPIN_E2E_PORT to an available port. Run a fresh production build before E2E. Full integration needs the migrated Neon branch and native backend. CI checks the offline auth boundary without credentials. On an isolated Neon development branch, set HOPPIN_AUTH_TEST=1 to exercise sign-up, sign-in, sign-out and profile sync with a synthetic account. The test leaves the synthetic managed account and profile in that branch. Never point integration tests at shared or production environments.
+
+For the optional GitHub Actions live integration run, configure the repository secrets HOPPIN_CI_DATABASE_URL, HOPPIN_CI_S3_ENDPOINT, HOPPIN_CI_S3_REGION, HOPPIN_CI_S3_BUCKET, HOPPIN_CI_S3_ACCESS_KEY and HOPPIN_CI_S3_SECRET_KEY for a dedicated Neon CI branch. HOPPIN_CI_AUTH_URL is optional. Use the branch's private bucket with the development CORS origins from the storage guide. Select the integration input when manually running Hoppin CI.
 
 ## Review workflow
 

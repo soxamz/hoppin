@@ -6,7 +6,7 @@ Private rooms for sharing photos, videos and documents. The product builds on [S
 
 ## Run locally
 
-Install Node.js 24, Bun 1.4.5 and Docker with Compose v2 or later. Start Docker with Linux containers. The full application runs with Python inside Docker. For Python development or schema export install uv 0.14.0. The project selects Python 3.12.
+Install Node.js 24, Bun 1.4.5 and uv 0.14.0. uv installs the required Python 3.12 runtime and locked dependencies.
 
 From the repository root run
 
@@ -14,38 +14,36 @@ From the repository root run
 bun install --frozen-lockfile
 bun run setup
 # Configure the Neon development branch in .env (see below).
-bun run infra:up
 bun run db:migrate
-bun run smoke --neon-dev
 bun run dev
 ```
 
-Open [Hoppin](http://localhost:3000) and check [application readiness](http://localhost:3000/api/ready). The [FastAPI reference](http://127.0.0.1:8000/docs) is for local developers. Initial startup requires network access for packages, container images and the configured Google fonts.
+Open [Hoppin](http://localhost:3000) and check [application readiness](http://localhost:3000/api/ready). The [FastAPI reference](http://127.0.0.1:8000/docs) is for local developers. Initial startup requires network access for packages, Python, Neon and the configured Google fonts.
 
 ### Neon development configuration
 
 The existing Neon project is **hoppin**. Use a development branch and obtain its PostgreSQL connection string, Neon Auth URL and private storage endpoint and credential from Neon. In the ignored root `.env`, set `DATABASE_URL`, `NEON_AUTH_BASE_URL` and the five `S3_*` values from that same branch. The setup script generates `NEON_AUTH_COOKIE_SECRET`. Never share an environment file. See [storage setup](docs/storage.md).
 
-Use an isolated Neon branch for each independent development environment. The database, Auth service and private bucket branch together. CI retains both localhost database and storage defaults and can run without Neon credentials. For offline setup, use the local values from .env.example and run `bun run smoke`.
+Use an isolated Neon branch for each independent development environment. The database, Auth service and private bucket branch together. Credential-free CI runs lint, types, unit tests, build and browser checks. Live integration tests use an isolated Neon branch.
 
-- `setup` creates a local root `.env` with random service secrets. It preserves existing values and adds missing service secrets. The other example credentials are development defaults.
-- `infra:up` builds Python and starts Redis, FastAPI, Celery and Beat. With Neon configured, it uses the managed database and private storage bucket. When both endpoint URLs point to localhost, it starts Docker PostgreSQL and S3-compatible SeaweedFS. Local volumes are preserved.
+- `setup` creates a local root `.env` with random service secrets. It preserves existing values and adds missing service secrets. Cloud connection values must come from Neon.
+- `dev` runs Next.js and FastAPI together through Turbo. FastAPI starts its own Python worker subprocess, which polls durable PostgreSQL jobs and runs cleanup. Stop both services with Ctrl+C.
 - `db:migrate` applies versioned SQL. The first migration enables the vector extension. Check the target database before running migrations.
-- `smoke` uses synthetic data and removes its own fixtures. Use `bun run smoke` for local PostgreSQL, `bun run smoke --neon-dev` for an isolated Neon development branch, and add `--expiry` to observe cleanup.
-- `dev` starts Next.js. Stop it with Ctrl+C. Run `bun run infra:down` to stop Compose and keep the data.
+- In a second terminal, use `bun run smoke --neon-dev --expiry` to verify the stack against your isolated Neon branch. It creates and removes synthetic fixtures.
+- Use `bun run backend:dev` for the Python API and worker alone, or `bun run dev:web` for only Next.js.
 
-For web-only UI work, install packages and run `bun run dev`. Authentication and readiness require configured services.
+For web-only UI work, install packages and run `bun run dev:web`. Authentication and readiness require configured services.
 
 ## Where to work
 
 | Directory | Responsibility |
 | --- | --- |
 | [apps/web](apps/web) | Next.js App Router, React, Tailwind, Base UI, Neon Auth and TanStack Query |
-| [apps/ml](apps/ml) | FastAPI, Celery jobs, Python pipelines and tests |
+| [apps/ml](apps/ml) | FastAPI, PostgreSQL jobs, Python worker, pipelines and tests |
 | [packages/db](packages/db) | Drizzle schema, PostgreSQL client and migrations |
 | [packages/contracts](packages/contracts) | Generated OpenAPI types and authenticated TypeScript client |
-| [packages/storage](packages/storage) and [packages/redis](packages/redis) | S3 signing and cache client |
-| [infra](infra) and [scripts](scripts) | Local services, setup and end-to-end processing check |
+| [packages/storage](packages/storage) | Private Neon S3 signing and storage client |
+| [neon.ts](neon.ts) and [scripts](scripts) | Neon services, setup and end-to-end processing check |
 
 ## Project handbook
 

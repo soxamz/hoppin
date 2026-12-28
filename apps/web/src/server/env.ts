@@ -2,7 +2,6 @@ import { z } from "zod";
 
 const environment = z.object({
   DATABASE_URL: z.url(),
-  REDIS_URL: z.url(),
   ML_URL: z.url(),
   ML_SERVICE_TOKEN: z.string().min(32),
   S3_ENDPOINT: z.url(),

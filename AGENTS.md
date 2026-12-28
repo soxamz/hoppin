@@ -11,17 +11,17 @@ Hoppin extends [Sharengo](https://github.com/soxamz/sharengo) from short-lived p
 | Area | Start here | Local instructions |
 | --- | --- | --- |
 | App Router, UI, Neon Auth, HTTP routes | `apps/web/src/app`, `apps/web/src/server` | [Web](apps/web/AGENTS.md) |
-| FastAPI, Beat, Celery, algorithms | `apps/ml/src/hoppin_ml` | [Python](apps/ml/AGENTS.md) |
+| FastAPI, PostgreSQL worker, algorithms | `apps/ml/src/hoppin_ml` | [Python](apps/ml/AGENTS.md) |
 | Schema, migrations, TS service clients | `packages/` | [Packages](packages/AGENTS.md) |
-| Local stack and environment | `infra/compose.yaml`, `.env.example`, `scripts/setup.ts` | [Operations](docs/operations.md) |
+| Local stack and environment | `.env.example`, `scripts/setup.ts`, `apps/ml/package.json` | [Operations](docs/operations.md) |
 | Verification | `scripts/smoke.ts`, `e2e/`, `.github/workflows/ci.yml` | [Contributing](CONTRIBUTING.md) |
 
 ## Working agreements
 
-1. Use Bun workspaces and Turbo for TypeScript. Use uv for Python. Run root scripts from the repository root. Follow [the quick start](README.md). Never commit local .env files or print a resolved Compose configuration containing secrets.
+1. Use Bun workspaces and Turbo for TypeScript. Use uv for Python. Run root scripts from the repository root. Follow [the quick start](README.md). Never commit local .env files or print credentials.
 2. For any Next.js code read the relevant installed guide under `apps/web/node_modules/next/dist/docs/` first. Preserve the managed instructions in the web workspace. Check for deprecations.
 3. FastAPI owns the internal OpenAPI definition. Change Pydantic models, run `bun run contracts`, then update TypeScript callers and tests together. Drizzle alone owns SQL migrations. Python uses the resulting SQL names.
-4. Keep PostgreSQL authoritative. Treat Redis as replaceable. Queue IDs only. Revalidate room state before starting work and before committing derived data. Keep credentials, object keys and service calls on trusted servers.
+4. Keep PostgreSQL authoritative for data and durable processing jobs. Claim jobs atomically and send only job IDs through the internal API. Revalidate room state before starting work and before committing derived data. Keep credentials, object keys and service calls on trusted servers.
    Use the same Neon development branch for PostgreSQL, Auth, Object Storage and Python workers. Managed Neon Auth owns its identity schema. The private storage bucket and Auth are declared in `neon.ts`. Read [authentication](docs/auth.md) and [storage](docs/storage.md) before adding account or media workflows.
 5. Scope all lookups and similarity comparisons to an authorized room. A room code locates a room. It does not authorize access. Deny at the deadline even if cleanup has not run. See [privacy](docs/privacy.md).
 6. Use synthetic test media. Do not collect user data for training. No biometric processing until the consent and removal workflow exists. Keep model artifacts outside Git.
@@ -30,7 +30,7 @@ Hoppin extends [Sharengo](https://github.com/soxamz/sharengo) from short-lived p
 ## Checks before handoff
 
 - TypeScript changes → `bun run check`. Web changes → also `bun run build`.
-- Python changes → `bun run ml:check`. Rebuild the Compose image with `bun run infra:up` before testing workers.
-- Cross-service changes → migrate the local DB and run `bun run smoke --expiry`. Run `bun run e2e` after building with port 3000 free.
-- Schema changes → generate and review SQL and metadata, check migration history and test against local PostgreSQL. No automatic production migrations.
+- Python changes → `bun run ml:check`. Start or restart the native backend with `bun run backend:dev` before testing workers.
+- Cross-service changes → migrate an isolated Neon development branch and run `bun run smoke --neon-dev --expiry`. Run `bun run e2e` after building with port 3000 free.
+- Schema changes → generate and review SQL and metadata, check migration history and test against an isolated Neon development branch. No automatic production migrations.
 - Report commands run, gaps, configuration changes and any outstanding risks. A successful liveness check does not prove the worker processed a job.

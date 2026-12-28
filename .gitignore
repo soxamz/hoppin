@@ -17,7 +17,6 @@ __pycache__/
 *.pt
 apps/ml/training/datasets/
 apps/ml/models/
-celerybeat-schedule*
 playwright-report/
 test-results/
 /.pnp

@@ -3,35 +3,24 @@ import { createHash, randomUUID } from "node:crypto";
 import { serverEnv } from "../apps/web/src/server/env";
 import { createMLClient } from "../packages/contracts/src";
 import { connect, eq, schema } from "../packages/db/src";
-import { createCache } from "../packages/redis/src";
 import { createStorage, originalKey } from "../packages/storage/src";
 
 const env = serverEnv();
 const remoteDevelopment = process.argv.includes("--neon-dev");
 const databaseHost = new URL(env.DATABASE_URL).hostname;
 const storageEndpoint = new URL(env.S3_ENDPOINT);
-const loopback = ["127.0.0.1", "localhost"];
-const localStorage = loopback.includes(storageEndpoint.hostname);
-const localDatabase = loopback.includes(databaseHost);
 const neonStorage =
   storageEndpoint.protocol === "https:" &&
   /\.storage\..+\.aws\.neon\.tech$/.test(storageEndpoint.hostname);
 assert.ok(
-  (localDatabase && localStorage) ||
-    (remoteDevelopment &&
-      databaseHost.endsWith(".aws.neon.tech") &&
-      neonStorage),
-  "Use local PostgreSQL and storage, or explicitly pass --neon-dev for an isolated Neon development branch and bucket",
+  remoteDevelopment && databaseHost.endsWith(".aws.neon.tech") && neonStorage,
+  "Explicitly pass --neon-dev for an isolated Neon development branch and bucket",
 );
-for (const url of [env.REDIS_URL, env.ML_URL]) {
-  assert.equal(
-    new URL(url).hostname,
-    "127.0.0.1",
-    "Run the smoke test against local Compose only",
-  );
-}
+assert.ok(
+  ["127.0.0.1", "localhost"].includes(new URL(env.ML_URL).hostname),
+  "Run the smoke test against a local Python backend",
+);
 const db = connect(env.DATABASE_URL);
-const cache = createCache(env.REDIS_URL);
 const ml = createMLClient(env.ML_URL, env.ML_SERVICE_TOKEN);
 const storage = createStorage({
   endpoint: env.S3_ENDPOINT,
@@ -54,7 +43,6 @@ async function until(condition: () => Promise<boolean>, seconds: number) {
 }
 
 try {
-  assert.equal(await cache.ping(), "PONG");
   await until(
     async () => (await ml.GET("/ready")).data?.status === "ready",
     30,
@@ -62,14 +50,14 @@ try {
   await db
     .insert(schema.rooms)
     .values({ id: roomId, code: roomId, name: "Smoke test", expiresAt });
-  console.log("PostgreSQL, Redis, FastAPI and S3 ready");
-  for (let i = 0; i < 2; i++) {
+  console.log("Neon PostgreSQL, FastAPI worker and Object Storage ready");
+  for (let i = 0; i < 3; i++) {
     const objectId = randomUUID();
     const key = originalKey(roomId, objectId);
     keys.push(key);
     const uploadUrl = await storage.upload(key, expiresAt);
     const origin = "http://localhost:3000";
-    if (neonStorage) {
+    if (i === 0) {
       const preflight = await fetch(uploadUrl, {
         method: "OPTIONS",
         headers: {
@@ -95,15 +83,11 @@ try {
     }
     const put = await fetch(uploadUrl, {
       method: "PUT",
-      headers: neonStorage
-        ? { "If-None-Match": "*", Origin: origin }
-        : { "If-None-Match": "*" },
+      headers: { "If-None-Match": "*", Origin: origin },
       body: content,
     });
     assert.equal(put.status, 200, "Signed upload failed");
-    if (neonStorage) {
-      assert.equal(put.headers.get("Access-Control-Allow-Origin"), origin);
-    }
+    assert.equal(put.headers.get("Access-Control-Allow-Origin"), origin);
     const overwrite = await fetch(uploadUrl, {
       method: "PUT",
       headers: { "If-None-Match": "*" },
@@ -133,15 +117,29 @@ try {
         .values({ roomId, objectId, fileName: `demo-${i}.txt` });
       const [job] = await tx
         .insert(schema.jobs)
-        .values({ roomId, objectId, kind: "sha256" })
+        .values({
+          roomId,
+          objectId,
+          kind: "sha256",
+          // Simulate the persisted claim left by a stopped worker.
+          ...(i === 2 && {
+            status: "running" as const,
+            attempts: 1,
+            updatedAt: new Date(Date.now() - 360_000),
+          }),
+        })
         .returning();
       return job;
     });
-    for (let attempt = 0; attempt < 2; attempt++) {
-      const result = await ml.POST("/v1/assets/process", {
-        body: { job_id: job.id },
-      });
-      assert.equal(result.response.status, 202);
+    // Duplicate dispatch is safe. The second job runs without notification,
+    // and maintenance must recover the third job's abandoned claim.
+    if (i === 0) {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const result = await ml.POST("/v1/assets/process", {
+          body: { job_id: job.id },
+        });
+        assert.equal(result.response.status, 202);
+      }
     }
   }
   await until(async () => {
@@ -149,8 +147,11 @@ try {
       .select()
       .from(schema.assets)
       .where(eq(schema.assets.roomId, roomId));
-    return rows.length === 2 && rows[0].objectId === rows[1].objectId;
-  }, 30);
+    return (
+      rows.length === 3 &&
+      rows.every((row) => row.objectId === rows[0].objectId)
+    );
+  }, 100);
   const objects = await db
     .select()
     .from(schema.objects)
@@ -161,7 +162,7 @@ try {
     ),
   );
   console.log(
-    "Private signed transfers, Celery, SHA-256 and room-local deduplication passed",
+    "Private signed transfers, polling, stale claim recovery, SHA-256 and room-local deduplication passed",
   );
   if (process.argv.includes("--expiry")) {
     await db
@@ -180,14 +181,13 @@ try {
     );
     for (const key of keys)
       await assert.rejects(storage.inspect(key), { name: "NotFound" });
-    console.log("Beat expired the room and removed its objects");
+    console.log("Worker expired the room and removed its objects");
   }
 } finally {
   try {
     for (const key of keys) await storage.remove(key);
     await db.delete(schema.rooms).where(eq(schema.rooms.id, roomId));
   } finally {
-    cache.disconnect();
     storage.close();
     await db.$client.end();
   }

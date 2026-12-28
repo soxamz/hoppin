@@ -1,50 +1,52 @@
-"""Redis transports IDs only. PostgreSQL owns retries and deduplication."""
+"""Process and recover durable PostgreSQL jobs."""
 
+import logging
 from contextlib import closing
+from time import monotonic
+from uuid import UUID
 
 import psycopg
-from celery import Celery
 
 from .config import settings, storage
 from .pipelines.exact_duplicates import fingerprint
 
-cfg = settings()
-app = Celery("hoppin", broker=cfg.celery_broker_url)
-app.conf.update(
-    task_ignore_result=True,
-    task_soft_time_limit=240,
-    task_time_limit=270,
-    worker_prefetch_multiplier=1,
-    beat_schedule={"maintenance": {"task": "hoppin.maintain", "schedule": 60.0}},
-)
+logger = logging.getLogger(__name__)
 
 
 def connect():
-    return psycopg.connect(cfg.database_url, connect_timeout=5)
+    return psycopg.connect(settings().database_url, connect_timeout=5)
 
 
-@app.task(name="hoppin.verify")
-def verify(job_id: str):
+def claim_next():
+    """Atomically claim one pending job without waiting for another worker."""
     with connect() as db:
-        job = db.execute(
+        return db.execute(
             """
+            WITH next_job AS (
+                SELECT j.id
+                FROM processing_jobs j
+                JOIN rooms r ON r.id=j.room_id
+                WHERE j.status='queued' AND j.kind='sha256' AND j.attempts<3
+                AND r.status='active' AND (r.expires_at IS NULL OR r.expires_at>now())
+                ORDER BY j.updated_at, j.id
+                LIMIT 1 FOR UPDATE OF j SKIP LOCKED
+            )
             UPDATE processing_jobs j SET status='running', attempts=j.attempts+1, updated_at=now()
-            FROM rooms r, asset_objects o
-            WHERE j.id=%s AND j.status='queued' AND j.kind='sha256'
-            AND r.id=j.room_id AND o.id=j.object_id AND o.room_id=r.id
-            AND r.status='active' AND (r.expires_at IS NULL OR r.expires_at>now())
-            RETURNING r.id, o.id, o.size_bytes, j.attempts
-        """,
-            (job_id,),
+            FROM next_job n, asset_objects o
+            WHERE j.id=n.id AND o.id=j.object_id AND o.room_id=j.room_id
+            RETURNING j.id, j.room_id, o.id, o.size_bytes, j.attempts
+            """,
         ).fetchone()
-    if not job:
-        return
-    room, obj, size, attempt = job
+
+
+def verify(job: tuple[UUID, UUID, UUID, int, int]):
+    job_id, room, obj, size, attempt = job
+    cfg = settings()
     key = f"rooms/{room}/objects/{obj}/original"
     try:
         body = storage().get_object(Bucket=cfg.s3_bucket, Key=key)["Body"]
         with closing(body):
-            digest = fingerprint(body, size)
+            digest = fingerprint(body, size, deadline=monotonic() + 240)
         with connect() as db:
             # Serialize concurrent uploads in the same room only during the merge.
             active = db.execute(
@@ -97,8 +99,8 @@ def verify(job_id: str):
         raise
 
 
-@app.task(name="hoppin.maintain")
 def maintain():
+    cfg = settings()
     with connect() as db:
         if not db.execute("SELECT to_regclass('public.processing_jobs')").fetchone()[0]:
             return
@@ -107,12 +109,6 @@ def maintain():
             ELSE 'queued'::job_status END, updated_at=now()
             WHERE status='running' AND kind='sha256' AND updated_at<now()-interval '5 minutes'
         """)
-        pending = db.execute("""
-            SELECT j.id FROM processing_jobs j JOIN rooms r ON r.id=j.room_id
-            WHERE j.status='queued' AND j.kind='sha256' AND r.status='active'
-            AND (r.expires_at IS NULL OR r.expires_at>now())
-            ORDER BY j.updated_at LIMIT 100
-        """).fetchall()
         duplicates = db.execute("""
             SELECT room_id,object_id FROM processing_jobs WHERE kind='discard_duplicate'
             AND status='succeeded' LIMIT 100
@@ -121,23 +117,27 @@ def maintain():
             SELECT id FROM rooms WHERE expires_at<=now() OR status='deleting'
             ORDER BY expires_at LIMIT 100
         """).fetchall()
-    for (job,) in pending:
-        verify.delay(str(job))
     for (room,) in expired:
-        purge.delay(str(room))
+        try:
+            purge(room)
+        except Exception as error:
+            logger.warning("Room cleanup will retry (%s)", type(error).__name__)
     for room, obj in duplicates:
-        storage().delete_object(
-            Bucket=cfg.s3_bucket, Key=f"rooms/{room}/objects/{obj}/original"
-        )
-        with connect() as db:
-            db.execute(
-                "DELETE FROM asset_objects WHERE id=%s AND room_id=%s AND sha256 IS NULL",
-                (obj, room),
+        try:
+            storage().delete_object(
+                Bucket=cfg.s3_bucket, Key=f"rooms/{room}/objects/{obj}/original"
             )
+            with connect() as db:
+                db.execute(
+                    "DELETE FROM asset_objects WHERE id=%s AND room_id=%s AND sha256 IS NULL",
+                    (obj, room),
+                )
+        except Exception as error:
+            logger.warning("Duplicate cleanup will retry (%s)", type(error).__name__)
 
 
-@app.task(name="hoppin.purge")
-def purge(room_id: str):
+def purge(room_id: UUID):
+    cfg = settings()
     with connect() as db:
         row = db.execute(
             """

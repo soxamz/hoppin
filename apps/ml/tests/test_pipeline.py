@@ -1,4 +1,5 @@
 from io import BytesIO
+from time import monotonic
 
 import pytest
 from fastapi.testclient import TestClient
@@ -18,6 +19,11 @@ def test_hash():
 def test_changed_size(size):
     with pytest.raises(ValueError):
         fingerprint(BytesIO(b"abc"), size)
+
+
+def test_hash_deadline():
+    with pytest.raises(TimeoutError):
+        fingerprint(BytesIO(b"abc"), 3, deadline=monotonic() - 1)
 
 
 def test_service_boundary():

@@ -5,13 +5,13 @@ These are the implemented routes. Readiness requires the configured database and
 | Surface | Method and path | Behavior |
 | --- | --- | --- |
 | Next.js | GET /api/health | Liveness. Returns 200 with status ok. |
-| Next.js | GET /api/ready | Checks the web database, cache, private storage bucket and FastAPI readiness. Returns 200 ready or 503 unavailable. |
+| Next.js | GET /api/ready | Checks the web database, private storage bucket and FastAPI readiness. Returns 200 ready or 503 unavailable. |
 | Next.js | GET, POST, PUT, PATCH, DELETE /api/auth/* | Same-origin proxy to Neon-managed Better Auth. |
 | Next.js | GET /api/account | Returns the verified session user. Signed-out requests return 401. |
 | Next.js | POST /api/account | Synchronizes the application profile using the verified session. |
 | FastAPI | GET /health | Process liveness. No credentials needed. |
-| FastAPI | GET /ready | Requires the internal bearer token. Checks the processing table, Celery broker and bucket. |
-| FastAPI | POST /v1/assets/process | Requires the internal bearer token. Accepts a job UUID and schedules verification. |
+| FastAPI | GET /ready | Requires the internal bearer token. Checks the processing table, worker subprocess and bucket. |
+| FastAPI | POST /v1/assets/process | Requires the internal bearer token. Accepts a job UUID and wakes the worker to claim persisted jobs. |
 
 ### Dispatching work
 
@@ -21,7 +21,7 @@ Commit the object, asset and queued job in one transaction. Then send a request 
 { "job_id": "cb27c6cb-ca76-4456-b6b5-128a34fac64e" }
 ```
 
-A successful dispatch returns HTTP 202 with the same job_id and status accepted. A missing or incorrect bearer token returns 401. Invalid UUIDs or extra body fields return 422. The API accepts a well-formed ID before worker lookup. Missing, expired or already claimed jobs produce no work. A duplicate dispatch is safe. Avoid returning queue errors or tokens to users.
+A successful dispatch returns HTTP 202 with the same job_id and status accepted. The durable queued row is sufficient for processing even if this wake-up request is missed. A missing or incorrect bearer token returns 401. Invalid UUIDs or extra body fields return 422. The API accepts a well-formed ID before worker lookup. Missing, expired or already claimed jobs produce no work. A duplicate dispatch is safe. Avoid returning worker errors or tokens to users.
 
 ### Updating contracts
 

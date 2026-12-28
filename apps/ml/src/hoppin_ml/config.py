@@ -8,8 +8,6 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     database_url: str
-    redis_url: str
-    celery_broker_url: str
     s3_endpoint: str
     s3_region: str
     s3_bucket: str

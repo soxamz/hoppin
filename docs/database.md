@@ -1,6 +1,6 @@
 # Database and data ownership
 
-[Drizzle](../packages/db/src/schema/index.ts) defines the schema. [Migration 0000](../packages/db/migrations/0000_initial.sql) enables pgvector and creates ten tables. Migration 0001 relocates historical self-managed credential/session tables to legacy_auth, preserving existing data. The app and Python share a Neon development database or isolated local PostgreSQL. Never expose a direct database connection to browsers.
+[Drizzle](../packages/db/src/schema/index.ts) defines the schema. [Migration 0000](../packages/db/migrations/0000_initial.sql) enables pgvector and creates ten tables. Migration 0001 relocates historical self-managed credential/session tables to legacy_auth, preserving existing data. The app and Python share the same isolated Neon development branch. Never expose a direct database connection to browsers.
 
 | Table | Meaning and invariants |
 | --- | --- |

@@ -3,8 +3,8 @@
 ## Working foundation
 
 - Bun workspaces, Turbo, Next.js, Neon Auth (managed Better Auth) with email/password, TanStack Query, Drizzle and local service clients.
-- Neon PostgreSQL and pgvector, private Neon Object Storage, Redis cache and broker, signed upload and download helpers. Local database and storage emulators remain available for CI.
-- Internal FastAPI dispatch, Celery worker, Beat maintenance, a room-scoped exact duplicate pipeline and scheduled room cleanup.
+- Neon PostgreSQL and pgvector, private Neon Object Storage, signed upload and download helpers. Background jobs use the existing PostgreSQL table.
+- Internal FastAPI dispatch, native Python worker with scheduled maintenance, a room-scoped exact duplicate pipeline and scheduled room cleanup.
 - Generated API types, unit tests, local processing smoke test, browser tests and CI configuration.
 
 The public home page is a placeholder. Authentication uses the Neon SDK with a same-origin proxy and protected account endpoints. Auth forms and account management UI remain planned. The test harness supplies the room, upload and job records. Public room, media and search endpoints are unimplemented.

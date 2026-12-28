@@ -3,6 +3,12 @@ on:
   push:
     branches: [master, dev]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      integration:
+        description: Run live tests against the isolated Neon CI branch
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -39,10 +45,34 @@ jobs:
           test -z "$(git ls-files --others --exclude-standard packages/db/migrations packages/contracts/generated)"
       - run: bun run check
       - run: bun run build
-      - run: bun run infra:up
-      - run: bun run db:migrate
-      - run: bun run smoke --expiry
       - run: bun run playwright install --with-deps chromium --only-shell
       - run: bun run e2e
-      - if: always() && hashFiles('.env') != ''
-        run: bun run infra:down
+      - name: Live Neon integration
+        if: github.event_name == 'workflow_dispatch' && inputs.integration
+        env:
+          DATABASE_URL: ${{ secrets.HOPPIN_CI_DATABASE_URL }}
+          S3_ENDPOINT: ${{ secrets.HOPPIN_CI_S3_ENDPOINT }}
+          S3_REGION: ${{ secrets.HOPPIN_CI_S3_REGION }}
+          S3_BUCKET: ${{ secrets.HOPPIN_CI_S3_BUCKET }}
+          S3_ACCESS_KEY: ${{ secrets.HOPPIN_CI_S3_ACCESS_KEY }}
+          S3_SECRET_KEY: ${{ secrets.HOPPIN_CI_S3_SECRET_KEY }}
+          NEON_AUTH_BASE_URL: ${{ secrets.HOPPIN_CI_AUTH_URL }}
+        run: |
+          set -euo pipefail
+          for var in DATABASE_URL S3_ENDPOINT S3_REGION S3_BUCKET S3_ACCESS_KEY S3_SECRET_KEY; do
+            if [ -z "${!var}" ]; then
+              echo "Missing CI branch configuration: $var"
+              exit 1
+            fi
+          done
+          bun run db:migrate
+          bun run backend:start &
+          backend_pid=$!
+          trap 'kill "$backend_pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8000/health >/dev/null; then break; fi
+            if ! kill -0 "$backend_pid" 2>/dev/null; then exit 1; fi
+            sleep 1
+          done
+          bun run smoke --neon-dev --expiry
+          bun run e2e
