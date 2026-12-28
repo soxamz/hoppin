@@ -5,7 +5,9 @@ Hoppin combines a TypeScript application and an independently deployable Python 
 ```mermaid
 flowchart LR
     Browser -->|HTTP and cookies| Web[Next.js]
-    Web -->|sessions and domain data| DB[(PostgreSQL + pgvector)]
+    Web -->|verified sessions| Auth[Neon Auth]
+    Web -->|domain data| DB[(Neon PostgreSQL + pgvector)]
+    Auth -->|managed identity| DB
     Web --> Cache[(Redis DB 0)]
     Web -->|typed internal requests| API[FastAPI]
     API --> Queue[(Redis DB 1)]
@@ -18,7 +20,7 @@ flowchart LR
 
 ## What runs today
 
-The web app exposes authentication, liveness and readiness. A server-only service registry constructs clients lazily, so rendering the home page does not need a database. FastAPI checks service credentials before scheduling a job. The [smoke test](../scripts/smoke.ts) acts as a synthetic trusted uploader while room and upload routes are under development.
+The web app proxies managed Neon Auth and exposes account, liveness and readiness routes. The database and its Auth URL belong to the same Neon branch. CI can use an isolated Docker PostgreSQL database without hosted auth. A server-only service registry constructs clients lazily, so rendering the home page does not need a database. FastAPI checks service credentials before scheduling a job. The [smoke test](../scripts/smoke.ts) acts as a synthetic trusted uploader while room and upload routes are under development.
 
 1. The test inserts an expiring room, signs two distinct object keys and uploads identical synthetic bytes. It checks object sizes and rejects anonymous reads.
 2. One PostgreSQL transaction per upload creates the object row, logical asset and queued job. The client sends the job ID to FastAPI after commit. Repeated sends are intentional.

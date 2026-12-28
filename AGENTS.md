@@ -10,7 +10,7 @@ Hoppin extends [Sharengo](https://github.com/soxamz/sharengo) from short-lived p
 
 | Area | Start here | Local instructions |
 | --- | --- | --- |
-| App Router, UI, Better Auth, HTTP routes | `apps/web/src/app`, `apps/web/src/server` | [Web](apps/web/AGENTS.md) |
+| App Router, UI, Neon Auth, HTTP routes | `apps/web/src/app`, `apps/web/src/server` | [Web](apps/web/AGENTS.md) |
 | FastAPI, Beat, Celery, algorithms | `apps/ml/src/hoppin_ml` | [Python](apps/ml/AGENTS.md) |
 | Schema, migrations, TS service clients | `packages/` | [Packages](packages/AGENTS.md) |
 | Local stack and environment | `infra/compose.yaml`, `.env.example`, `scripts/setup.ts` | [Operations](docs/operations.md) |
@@ -22,6 +22,7 @@ Hoppin extends [Sharengo](https://github.com/soxamz/sharengo) from short-lived p
 2. For any Next.js code read the relevant installed guide under `apps/web/node_modules/next/dist/docs/` first. Preserve the managed instructions in the web workspace. Check for deprecations.
 3. FastAPI owns the internal OpenAPI definition. Change Pydantic models, run `bun run contracts`, then update TypeScript callers and tests together. Drizzle alone owns SQL migrations. Python uses the resulting SQL names.
 4. Keep PostgreSQL authoritative. Treat Redis as replaceable. Queue IDs only. Revalidate room state before starting work and before committing derived data. Keep credentials, object keys and service calls on trusted servers.
+   Use the same Neon development branch for the web app, Auth and Python workers. Managed Neon Auth owns its identity schema. Read [authentication](docs/auth.md) before adding account workflows.
 5. Scope all lookups and similarity comparisons to an authorized room. A room code locates a room. It does not authorize access. Deny at the deadline even if cleanup has not run. See [privacy](docs/privacy.md).
 6. Use synthetic test media. Do not collect user data for training. No biometric processing until the consent and removal workflow exists. Keep model artifacts outside Git.
 7. Keep changes focused. Add regression coverage. For new services document ownership, startup, health, failures and rollback. Update [the roadmap](docs/roadmap.md) when an endpoint or feature goes live.

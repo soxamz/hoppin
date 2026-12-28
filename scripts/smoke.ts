@@ -7,12 +7,14 @@ import { createCache } from "../packages/redis/src";
 import { createStorage, originalKey } from "../packages/storage/src";
 
 const env = serverEnv();
-for (const url of [
-  env.DATABASE_URL,
-  env.REDIS_URL,
-  env.ML_URL,
-  env.S3_ENDPOINT,
-]) {
+const remoteDevelopment = process.argv.includes("--neon-dev");
+const databaseHost = new URL(env.DATABASE_URL).hostname;
+assert.ok(
+  databaseHost === "127.0.0.1" ||
+    (remoteDevelopment && databaseHost.endsWith(".aws.neon.tech")),
+  "Use local PostgreSQL or explicitly pass --neon-dev for an isolated Neon development branch",
+);
+for (const url of [env.REDIS_URL, env.ML_URL, env.S3_ENDPOINT]) {
   assert.equal(
     new URL(url).hostname,
     "127.0.0.1",

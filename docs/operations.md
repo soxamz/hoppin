@@ -7,16 +7,16 @@ Follow the [quick start](../README.md#run-locally). Use the repository root as y
 | http://localhost:3000 | Next.js development or production web server |
 | http://127.0.0.1:8000 | Internal FastAPI service and local /docs |
 | http://127.0.0.1:9000 | S3-compatible SeaweedFS service, port 8333 inside Compose |
-| 127.0.0.1 port 5432 | PostgreSQL 17 with vector extension |
+| 127.0.0.1 port 5432 | Optional local PostgreSQL 17 with vector extension |
 | 127.0.0.1 port 6379 | Redis DB 0 for the app, DB 1 for Celery |
 
 ## Environment
 
-The root `.env.example` is the configuration inventory. Run `bun run setup` once. Next configuration and Drizzle read the root file when present. Existing shell variables take precedence. Compose substitutes service hostnames for host loopback addresses. Run `bun run infra:up` after changing Python or shared secrets, then restart the web server. Local database credentials are fixed in Compose. Changing them requires coordinating the existing volume, application URL and worker URL.
+The root `.env.example` is the configuration inventory. Run `bun run setup` once. Next configuration and Drizzle read the root file when present. Existing shell variables take precedence. The infra:up script passes the selected DATABASE_URL to FastAPI, Celery and Beat. It translates localhost to the Compose db hostname for local PostgreSQL and passes the Neon URL directly for cloud development. Run `bun run infra:up` after changing Python or shared secrets, then restart the web server. Local database credentials are fixed in Compose. Changing them requires coordinating the existing volume, application URL and worker URL.
 
 - DATABASE_URL selects the app and migration database. REDIS_URL and CELERY_BROKER_URL have distinct responsibilities.
 - ML_URL and ML_SERVICE_TOKEN are exclusively server-side. Rotate the token on both sides together.
-- BETTER_AUTH_URL is the exact web origin. Set BETTER_AUTH_SECRET independently from the ML token.
+- NEON_AUTH_BASE_URL is the managed Auth URL for the selected Neon branch. NEON_AUTH_COOKIE_SECRET signs the web session cache and is generated independently from the ML token. Leave the Auth URL blank for isolated offline development and CI. Remove the obsolete BETTER_AUTH_URL and BETTER_AUTH_SECRET.
 - S3_ENDPOINT must be reachable by the browser for signed transfers. Keep S3_BUCKET, S3_REGION, S3_ACCESS_KEY and S3_SECRET_KEY consistent with the storage service. Never expose the secrets in public environment variables.
 
 ## Startup and diagnosis
@@ -39,4 +39,4 @@ Inspect logs locally and redact any credentials and user details before sharing.
 
 The Compose file is local only. A future deployment needs a Next.js host, private FastAPI and worker services, exactly one scheduler, PostgreSQL with pgvector, a Redis broker and private S3-compatible storage. Configure origin-specific CORS and enforce provider-specific upload conditions. Keep jobs and data in compatible regions. Provision secrets outside Git, verify least-privilege access, monitor queue age and cleanup failures, and test backup restoration before real uploads.
 
-Apply compatible migrations once before rolling out consumers. Check /api/ready and verify a synthetic transfer with a separately approved staging fixture. The repository smoke script deliberately rejects nonlocal URLs. If rollout fails, stop new dispatch, roll back to the previous compatible application and worker images and preserve queued jobs. Review any data repair separately.
+Apply compatible migrations once before rolling out consumers. Check /api/ready and verify a synthetic transfer with a separately approved staging fixture. The smoke script defaults to local URLs. Pass --neon-dev only on an isolated Neon development branch with matching object storage. If rollout fails, stop new dispatch, roll back to the previous compatible application and worker images and preserve queued jobs. Review any data repair separately.

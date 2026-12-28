@@ -14,9 +14,9 @@ import {
   uuid,
   vector,
 } from "drizzle-orm/pg-core";
-import { user } from "./auth";
+import { user } from "./profile";
 
-export * from "./auth";
+export * from "./profile";
 
 const id = () => uuid().defaultRandom().primaryKey();
 const time = (name: string) => timestamp(name, { withTimezone: true });

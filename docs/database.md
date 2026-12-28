@@ -1,10 +1,12 @@
 # Database and data ownership
 
-[Drizzle](../packages/db/src/schema/index.ts) defines the schema. [Migration 0000](../packages/db/migrations/0000_initial.sql) enables pgvector and creates ten tables. The app and Python share PostgreSQL. Never expose a direct database connection to browsers.
+[Drizzle](../packages/db/src/schema/index.ts) defines the schema. [Migration 0000](../packages/db/migrations/0000_initial.sql) enables pgvector and creates ten tables. Migration 0001 relocates historical self-managed credential/session tables to legacy_auth, preserving existing data. The app and Python share a Neon development database or isolated local PostgreSQL. Never expose a direct database connection to browsers.
 
 | Table | Meaning and invariants |
 | --- | --- |
-| users, accounts, sessions, verifications | Better Auth owns these records. Drizzle maps singular model names to plural SQL tables. |
+| public.users | Application profiles keyed by the verified Neon Auth user ID. The account POST endpoint synchronizes profile fields from the authenticated session. Room ownership and memberships reference this table. |
+| neon_auth.* | Neon-managed identities, credentials, sessions and configuration. Outside Drizzle migration ownership. |
+| legacy_auth.* | Historical local credentials and sessions preserved by migration 0001. The application does not use them. |
 | rooms | Internal UUID and unique human-facing code. Temporary rooms require a deadline later than creation. Permanent rooms require an owner and no deadline. |
 | room_members | Either an account ID or a hashed guest credential with expiry. Roles are admin, contributor or viewer. Room ownership lives on rooms. |
 | asset_objects | Physical object and flexible JSON metadata. SHA-256 is null until verified, then unique within its room. |

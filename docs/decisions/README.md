@@ -21,3 +21,7 @@ FastAPI generates the service contract. The browser never talks directly to the 
 ## 005 — ML is optional
 
 Start with deterministic exact matching. Keep scientific dependencies optional, measure simpler baselines and version model outputs. Biometric features remain disabled until explicit consent and deletion policies are implemented.
+
+## 006 — Neon database and managed authentication
+
+Use the existing Hoppin Neon project for application PostgreSQL and Neon Auth. Drizzle and the Python worker share the same branch. The Neon SDK handles sessions and credentials and proxies requests through the web origin. Application profiles retain Neon user IDs for domain relationships. Older self-managed credential tables are preserved in legacy_auth and excluded from application access. Development branches must use matching storage and worker infrastructure. Production migrations follow the release process. Local CI continues to exercise the worker stack without external database credentials.

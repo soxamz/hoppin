@@ -19,7 +19,7 @@
     "db:generate": "bun run --cwd packages/db generate",
     "db:migrate": "bun run --cwd packages/db migrate",
     "db:check": "bun run --cwd packages/db check",
-    "infra:up": "docker compose --env-file .env -f infra/compose.yaml build ml && docker compose --env-file .env -f infra/compose.yaml up -d --wait",
+    "infra:up": "bun scripts/infra.ts",
     "infra:down": "docker compose --env-file .env -f infra/compose.yaml down",
     "ml:check": "bun scripts/uv.ts run --project apps/ml --locked ruff check apps/ml && bun scripts/uv.ts run --project apps/ml --locked ruff format --check apps/ml && bun scripts/uv.ts run --project apps/ml --locked pytest apps/ml/tests",
     "contracts": "bun scripts/uv.ts run --project apps/ml --locked python apps/ml/scripts/export_openapi.py && openapi-typescript packages/contracts/generated/openapi.json -o packages/contracts/generated/api.d.ts",

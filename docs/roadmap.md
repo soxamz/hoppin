@@ -2,12 +2,12 @@
 
 ## Working foundation
 
-- Bun workspaces, Turbo, Next.js, Better Auth with email/password, TanStack Query, Drizzle and local service clients.
+- Bun workspaces, Turbo, Next.js, Neon Auth (managed Better Auth) with email/password, TanStack Query, Drizzle and local service clients.
 - PostgreSQL and pgvector migration, Redis cache and broker, S3-compatible storage, signed upload and download helpers.
 - Internal FastAPI dispatch, Celery worker, Beat maintenance, a room-scoped exact duplicate pipeline and scheduled room cleanup.
 - Generated API types, unit tests, local processing smoke test, browser tests and CI configuration.
 
-The public home page is a placeholder. Authentication has HTTP endpoints and no user-facing forms. The test harness supplies the room, upload and job records. Public room, media and search endpoints are unimplemented.
+The public home page is a placeholder. Authentication uses the Neon SDK with a same-origin proxy and protected account endpoints. Auth forms and account management UI remain planned. The test harness supplies the room, upload and job records. Public room, media and search endpoints are unimplemented.
 
 ## Suggested implementation order
 
@@ -22,4 +22,4 @@ The public home page is a placeholder. Authentication has HTTP endpoints and no 
 
 ## Product decisions still open
 
-Choose temporary room duration limits, supported file formats and size limits, storage quotas, guest permissions, permanent-room conversion rules, consent UX and recovery policies. Collect measurements before adding realtime infrastructure, dedicated vector indexing or GPU workers. No cloud provider or production account has been provisioned.
+Choose temporary room duration limits, supported file formats and size limits, storage quotas, guest permissions, permanent-room conversion rules, consent UX and recovery policies. Collect measurements before adding realtime infrastructure, dedicated vector indexing or GPU workers. The Neon project hoppin is linked through its development branch. Production release and deployment remain planned.

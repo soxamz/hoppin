@@ -1,12 +1,14 @@
 # API contract
 
-These are the implemented routes. Authentication and readiness require the local stack. Endpoint names in [the ML plan](ml-pipelines.md) beyond this table are proposals.
+These are the implemented routes. Readiness requires the configured database and local services. Authentication requires the hosted Neon Auth URL and cookie secret. Offline CI returns 503 for auth routes. Endpoint names in [the ML plan](ml-pipelines.md) beyond this table are proposals.
 
 | Surface | Method and path | Behavior |
 | --- | --- | --- |
 | Next.js | GET /api/health | Liveness. Returns 200 with status ok. |
 | Next.js | GET /api/ready | Checks the web database, cache and FastAPI readiness. Returns 200 ready or 503 unavailable. |
-| Next.js | GET or POST /api/auth/* | Better Auth email/password and cookie session endpoints. See [integration tests](../e2e/app.spec.ts). |
+| Next.js | GET, POST, PUT, PATCH, DELETE /api/auth/* | Same-origin proxy to Neon-managed Better Auth. |
+| Next.js | GET /api/account | Returns the verified session user. Signed-out requests return 401. |
+| Next.js | POST /api/account | Synchronizes the application profile using the verified session. |
 | FastAPI | GET /health | Process liveness. No credentials needed. |
 | FastAPI | GET /ready | Requires the internal bearer token. Checks the processing table, Celery broker and bucket. |
 | FastAPI | POST /v1/assets/process | Requires the internal bearer token. Accepts a job UUID and schedules verification. |

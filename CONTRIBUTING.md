@@ -19,7 +19,7 @@ Run commands from the root. Keep changes to generated files with the changes tha
 | `bun run smoke --expiry` | Local signed uploads, deduplication and scheduled deletion |
 | `bun run e2e` | Starts the built server on port 3000, tests the page and auth, then stops it |
 
-Install the browser once with `bun run playwright install chromium --only-shell`. Stop the dev server before running Playwright. The E2E suite needs the migrated Compose stack and a fresh production build. Tests create and remove a synthetic account in local PostgreSQL. Never point integration tests at shared environments.
+Install the browser once with `bun run playwright install chromium --only-shell`. Stop the dev server before running Playwright, or set HOPPIN_E2E_PORT to an available port. The E2E suite needs the migrated Compose stack and a fresh production build. CI checks the offline auth boundary without credentials. On an isolated Neon development branch, set HOPPIN_AUTH_TEST=1 to exercise sign-up, sign-in, sign-out and profile sync with a synthetic account. The test leaves the synthetic managed account and profile in that branch. Never point integration tests at shared or production environments.
 
 ## Review workflow
 
