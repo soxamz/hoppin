@@ -13,7 +13,7 @@ Hoppin extends [Sharengo](https://github.com/soxamz/sharengo) from short-lived p
 | App Router, UI, Neon Auth, HTTP routes | `apps/web/src/app`, `apps/web/src/server` | [Web](apps/web/AGENTS.md) |
 | FastAPI, PostgreSQL worker, algorithms | `apps/ml/src/hoppin_ml` | [Python](apps/ml/AGENTS.md) |
 | Schema, migrations, TS service clients | `packages/` | [Packages](packages/AGENTS.md) |
-| Local stack and environment | `.env.example`, `packages/config/env.ts`, `scripts/setup.ts` | [Operations](docs/operations.md) |
+| Local stack and environment | `.env.development.example`, `.env.production.example`, `packages/config/env.ts`, `scripts/setup.ts` | [Operations](docs/operations.md) |
 | Verification | `scripts/smoke.ts`, `e2e/`, `.github/workflows/ci.yml` | [Contributing](CONTRIBUTING.md) |
 
 ## Working agreements

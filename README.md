@@ -26,7 +26,7 @@ The existing Neon project is **hoppin**. Set the PostgreSQL connection string, N
 
 Use an isolated Neon branch for each independent development environment. `.env.development.local` selects development and `.env.production.local` selects production. The generic `.env` is no longer used. The database, Auth service and private bucket branch together. Credential-free CI runs lint, types, unit tests, build and browser checks. Live integration tests use an isolated Neon branch.
 
-- `setup` creates both environment files with independently generated service and cookie secrets. It migrates a legacy .env into development and preserves existing values. Cloud connection values must come from Neon.
+- `setup` creates both environment files from .env.development.example and .env.production.example with independently generated service and cookie secrets. It migrates a legacy .env into development and preserves existing values. Cloud connection values must come from Neon.
 - `dev` runs Next.js and FastAPI together through Turbo. FastAPI starts its own Python worker subprocess, which polls durable PostgreSQL jobs and runs cleanup. Stop both services with Ctrl+C.
 - `db:migrate` applies versioned SQL. The first migration enables the vector extension. Check the target database before running migrations.
 - In a second terminal, use `bun run smoke --neon-dev --expiry` to verify the stack against your isolated Neon branch. It creates and removes synthetic fixtures.

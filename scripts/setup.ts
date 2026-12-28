@@ -1,7 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { rename, writeFile } from "node:fs/promises";
 
-const template = await Bun.file(".env.example").text();
 const developmentPath = ".env.development.local";
 const productionPath = ".env.production.local";
 
@@ -15,10 +14,11 @@ if (await Bun.file(".env").exists()) {
   console.log("Moved the legacy .env to .env.development.local.");
 }
 
-const defaults = template
-  .split(/\r?\n/)
-  .filter((line) => /^[A-Z0-9_]+=/.test(line));
 for (const path of [developmentPath, productionPath]) {
+  const template = await Bun.file(path.replace(/\.local$/, ".example")).text();
+  const defaults = template
+    .split(/\r?\n/)
+    .filter((line) => /^[A-Z0-9_]+=/.test(line));
   const file = Bun.file(path);
   const exists = await file.exists();
   const original = exists ? await file.text() : template;

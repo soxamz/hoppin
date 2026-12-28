@@ -15,7 +15,8 @@ function findRepositoryRoot() {
   let directory = resolve(process.cwd());
   while (
     !existsSync(join(directory, "turbo.json")) ||
-    !existsSync(join(directory, ".env.example"))
+    !existsSync(join(directory, ".env.development.example")) ||
+    !existsSync(join(directory, ".env.production.example"))
   ) {
     const parent = dirname(directory);
     if (parent === directory)

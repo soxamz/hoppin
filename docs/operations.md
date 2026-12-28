@@ -9,7 +9,7 @@ Use the repository root as the working directory. The development services run n
 
 ## Environment and startup
 
-Install Bun, Node.js and uv. Run `bun install`, `bun run setup` and configure the ignored root .env.development.local for development and .env.production.local for production.
+Install Bun, Node.js and uv. Run `bun install`, `bun run setup` and configure the ignored root .env.development.local for development and .env.production.local for production. Setup uses the corresponding committed .env.development.example and .env.production.example templates.
 
 The root launcher loads the selected file. Explicit environment variables injected by a deployment or CI take precedence. Bun automatic dotenv loading is disabled in bunfig.toml. The shared loader refuses switching a process already marked for a different environment.
 
