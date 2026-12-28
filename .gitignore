@@ -1,7 +1,25 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
+node_modules/
+.tools/
+.turbo/
+dist/
+.venv/
+__pycache__/
+.ruff_cache/
+.pytest_cache/
+*.py[cod]
+.coverage
+*.onnx
+*.joblib
+*.pkl
+*.pt
+apps/ml/training/datasets/
+apps/ml/models/
+celerybeat-schedule*
+playwright-report/
+test-results/
 /.pnp
 .pnp.*
 .yarn/*
@@ -11,11 +29,11 @@
 !.yarn/versions
 
 # testing
-/coverage
+coverage/
 
 # next.js
-/.next/
-/out/
+.next/
+out/
 
 # production
 /build
@@ -32,6 +50,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel

@@ -1,0 +1,37 @@
+[project]
+name = "hoppin-ml"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "fastapi>=0.120,<1",
+  "uvicorn[standard]>=0.38,<1",
+  "celery[redis]>=5.5,<6",
+  "psycopg[binary]>=3.2,<4",
+  "pydantic-settings>=2.11,<3",
+  "boto3>=1.40,<2",
+]
+
+[project.optional-dependencies]
+models = [
+  "pillow>=12",
+  "imagehash>=4.3",
+  "numpy>=2",
+  "scikit-learn>=1.7",
+  "opencv-python-headless>=4.12",
+  "pypdf>=6",
+  "python-docx>=1.2",
+  "joblib>=1.5",
+]
+
+[dependency-groups]
+dev = ["pytest>=9", "ruff>=0.14", "httpx2>=2,<3"]
+
+[build-system]
+requires = ["uv_build>=0.14,<0.15"]
+build-backend = "uv_build"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

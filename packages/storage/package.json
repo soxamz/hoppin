@@ -1,0 +1,19 @@
+{
+  "name": "@hoppin/storage",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.950.0",
+    "@aws-sdk/s3-request-presigner": "^3.950.0"
+  },
+  "devDependencies": {
+    "@hoppin/config": "workspace:*",
+    "@types/node": "^20",
+    "typescript": "^5"
+  }
+}

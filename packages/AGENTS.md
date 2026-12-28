@@ -1,0 +1,9 @@
+# Shared packages
+
+Read the [root guide](../AGENTS.md) and [database notes](../docs/database.md). Every package exports TypeScript source to Bun and Next.js. Keep service modules out of browser bundles.
+
+- `db/src/schema/auth.ts` exposes the singular Better Auth keys and maps them to plural SQL tables. `db/src/schema/index.ts` owns domain relationships. Keep room IDs in composite foreign keys.
+- From the root run `bun run db:generate --name short_description`, review SQL, then `bun run db:check` and `bun run db:migrate` against a local database. Commit SQL, journal and snapshot together. Add a forward migration for any change to applied SQL. Never use push to bypass migrations.
+- `contracts/generated` comes from FastAPI via `bun run contracts`. Never hand-edit these files. `contracts/src` configures the authenticated client.
+- `storage/src` specifies the key format shared with Python. Test changes across both processes. Scope signed links to the shortest applicable deadline. `redis/src` is for the application cache. Keep Celery keys separate.
+- Use `bun run check` for type checks and tests. Shared changes that affect storage, database or queues need the integration smoke test too.

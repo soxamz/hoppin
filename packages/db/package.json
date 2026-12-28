@@ -1,0 +1,23 @@
+{
+  "name": "@hoppin/db",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "generate": "drizzle-kit generate",
+    "migrate": "drizzle-kit migrate",
+    "check": "drizzle-kit check"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.0",
+    "postgres": "^3.4.7"
+  },
+  "devDependencies": {
+    "@hoppin/config": "workspace:*",
+    "@types/node": "^20",
+    "typescript": "^5",
+    "drizzle-kit": "^0.31.0"
+  }
+}

@@ -1,38 +1,35 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# Hoppin contributor and agent guide
 
-## This is NOT the Next.js you know
+Read this file first. Follow the nearest scoped AGENTS.md too. Read [the architecture](docs/architecture.md) and [current delivery status](docs/roadmap.md) before changing behavior. Check `git status -sb` and preserve unrelated work. The repository and lockfiles are the authority on what runs.
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+## Product
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+Hoppin extends [Sharengo](https://github.com/soxamz/sharengo) from short-lived photo exchange to private rooms for mixed media. A guest should eventually be able to share without creating an account. Temporary is the default. A permanent room requires an owner. Both modes share one schema, object namespace and permission system. Permanent describes file retention only. Face processing requires separate, revocable consent.
 
-<!-- END:nextjs-agent-rules -->
+## Find the owner of a change
 
-<!-- BEGIN:nextjs-agent-upgrade -->
+| Area | Start here | Local instructions |
+| --- | --- | --- |
+| App Router, UI, Better Auth, HTTP routes | `apps/web/src/app`, `apps/web/src/server` | [Web](apps/web/AGENTS.md) |
+| FastAPI, Beat, Celery, algorithms | `apps/ml/src/hoppin_ml` | [Python](apps/ml/AGENTS.md) |
+| Schema, migrations, TS service clients | `packages/` | [Packages](packages/AGENTS.md) |
+| Local stack and environment | `infra/compose.yaml`, `.env.example`, `scripts/setup.ts` | [Operations](docs/operations.md) |
+| Verification | `scripts/smoke.ts`, `e2e/`, `.github/workflows/ci.yml` | [Contributing](CONTRIBUTING.md) |
 
-## Next.js upgrade reminders
+## Working agreements
 
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+1. Use Bun workspaces and Turbo for TypeScript. Use uv for Python. Run root scripts from the repository root. Follow [the quick start](README.md). Never commit local .env files or print a resolved Compose configuration containing secrets.
+2. For any Next.js code read the relevant installed guide under `apps/web/node_modules/next/dist/docs/` first. Preserve the managed instructions in the web workspace. Check for deprecations.
+3. FastAPI owns the internal OpenAPI definition. Change Pydantic models, run `bun run contracts`, then update TypeScript callers and tests together. Drizzle alone owns SQL migrations. Python uses the resulting SQL names.
+4. Keep PostgreSQL authoritative. Treat Redis as replaceable. Queue IDs only. Revalidate room state before starting work and before committing derived data. Keep credentials, object keys and service calls on trusted servers.
+5. Scope all lookups and similarity comparisons to an authorized room. A room code locates a room. It does not authorize access. Deny at the deadline even if cleanup has not run. See [privacy](docs/privacy.md).
+6. Use synthetic test media. Do not collect user data for training. No biometric processing until the consent and removal workflow exists. Keep model artifacts outside Git.
+7. Keep changes focused. Add regression coverage. For new services document ownership, startup, health, failures and rollback. Update [the roadmap](docs/roadmap.md) when an endpoint or feature goes live.
 
-<!-- END:nextjs-agent-upgrade -->
+## Checks before handoff
 
-<!-- BEGIN:nextjs-agent-feedback -->
-
-## Report Next.js feedback
-
-The project owner enabled `experimental.agentFeedback`, authorizing this feedback pass. When enabled, `next dev` writes this block and restores it if removed. Commit `AGENTS.md` with your work to keep the tree clean.
-
-During the current user request, retain anonymized facts as feedback candidates for meaningful or recurring Next.js issues:
-
-- Crashes, hangs, OOMs, or unexpected slowness
-- Incorrect behavior, output, errors, or diagnostics
-- Missing, unclear, or conflicting documentation
-- Unexpected CLI, codemod, Skill, or upgrade behavior and non-obvious workarounds
-
-Continue the current user request without reporting immediately. Routine debugging is not feedback. Verify changes before retaining them as feedback candidates. Never retain code, logs, paths, URLs, secrets, personal information, or project-specific data.
-
-Retain qualifying friction even if it is later fixed or worked around; record the final outcome during the reporting pass.
-
-Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
-
-<!-- END:nextjs-agent-feedback -->
+- TypeScript changes → `bun run check`. Web changes → also `bun run build`.
+- Python changes → `bun run ml:check`. Rebuild the Compose image with `bun run infra:up` before testing workers.
+- Cross-service changes → migrate the local DB and run `bun run smoke --expiry`. Run `bun run e2e` after building with port 3000 free.
+- Schema changes → generate and review SQL and metadata, check migration history and test against local PostgreSQL. No automatic production migrations.
+- Report commands run, gaps, configuration changes and any outstanding risks. A successful liveness check does not prove the worker processed a job.

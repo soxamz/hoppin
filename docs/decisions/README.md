@@ -1,0 +1,23 @@
+# Architectural decisions
+
+Record future decisions here with the problem, selected approach, trade-off and a condition for revisiting it.
+
+## 001 — One repository with two runtimes
+
+Keep Next.js and Python in one checkout to review schema and contract changes together. FastAPI, Celery and Beat share Python dependencies but run as separate processes. Bun owns the TypeScript workspaces. uv owns Python. Add a standalone application backend only when additional clients or application workloads warrant it.
+
+## 002 — PostgreSQL owns state
+
+Room retention, ownership, upload attribution, verification jobs and vectors need consistent relationships. PostgreSQL supports relational constraints, JSONB and pgvector. Redis accelerates ephemeral operations and transports jobs. This avoids splitting temporary and permanent rooms across databases. Reconsider a separate store only after measuring a specific bottleneck.
+
+## 003 — Private S3 objects and room-local deduplication
+
+Store bytes under opaque UUIDs. A separate logical asset preserves uploader and filename. Exact matches can share one object inside a room. Cross-room reuse would couple unrelated retention policies. Local Compose uses [SeaweedFS](https://github.com/seaweedfs/seaweedfs) because the proposed MinIO images were unavailable during setup. Recheck conditional writes, CORS, multipart behavior and deletion against the selected production provider.
+
+## 004 — Internal API and recoverable background jobs
+
+FastAPI generates the service contract. The browser never talks directly to the queue. Workers claim committed PostgreSQL records, accept repeat dispatch and retry through maintenance. This costs periodic polling and requires idempotent work. Revisit queue throughput and dispatch latency when large batches are common.
+
+## 005 — ML is optional
+
+Start with deterministic exact matching. Keep scientific dependencies optional, measure simpler baselines and version model outputs. Biometric features remain disabled until explicit consent and deletion policies are implemented.

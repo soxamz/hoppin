@@ -7,7 +7,18 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!node_modules", "!.next", "!dist", "!build"]
+    "includes": [
+      "**",
+      "!!**/node_modules",
+      "!!**/.next",
+      "!!**/.turbo",
+      "!!**/.venv",
+      "!!**/.tools",
+      "!!**/dist",
+      "!!**/build",
+      "!!packages/db/migrations",
+      "!!packages/contracts/generated"
+    ]
   },
   "formatter": {
     "enabled": true,

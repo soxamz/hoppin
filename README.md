@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hoppin
 
-## Getting Started
+Private rooms for sharing photos, videos and documents. The product builds on [Sharengo](https://github.com/soxamz/sharengo). Temporary sharing is the default. Account owners will also be able to keep rooms permanently.
 
-First, run the development server:
+**Current stage — working infrastructure.** The web home page, email/password auth API, internal processing API, signed S3 transfers, exact duplicate worker and scheduled cleanup run locally. The gallery, room creation, public upload flow and learned models are still planned. See [delivery status](docs/roadmap.md) before choosing a task.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Run locally
+
+Install Node.js 24, Bun 1.4.5 and Docker with Compose v2 or later. Start Docker with Linux containers. The full application runs with Python inside Docker. For Python development or schema export install uv 0.14.0. The project selects Python 3.12.
+
+From the repository root run
+
+```sh
+bun install --frozen-lockfile
+bun run setup
+bun run infra:up
+bun run db:migrate
+bun run smoke
+bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [Hoppin](http://localhost:3000) and check [application readiness](http://localhost:3000/api/ready). The [FastAPI reference](http://127.0.0.1:8000/docs) is for local developers. Initial startup requires network access for packages, container images and the configured Google fonts.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `setup` creates a local root `.env` with random service secrets. It preserves an existing file. The other example credentials are development defaults.
+- `infra:up` builds Python and starts PostgreSQL with pgvector, Redis, a private S3-compatible bucket, FastAPI, Celery and Beat. It leaves data in named Docker volumes.
+- `db:migrate` applies versioned SQL. The first migration enables the vector extension. Check the target database before running migrations.
+- `smoke` uses synthetic data and removes its own fixtures. Add `--expiry` to observe the next scheduled cleanup cycle.
+- `dev` starts Next.js. Stop it with Ctrl+C. Run `bun run infra:down` to stop Compose and keep the data.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+For web-only UI work, install packages and run `bun run dev`. Authentication and readiness require configured services.
 
-## Learn More
+## Where to work
 
-To learn more about Next.js, take a look at the following resources:
+| Directory | Responsibility |
+| --- | --- |
+| [apps/web](apps/web) | Next.js App Router, React, Tailwind, Base UI, Better Auth and TanStack Query |
+| [apps/ml](apps/ml) | FastAPI, Celery jobs, Python pipelines and tests |
+| [packages/db](packages/db) | Drizzle schema, PostgreSQL client and migrations |
+| [packages/contracts](packages/contracts) | Generated OpenAPI types and authenticated TypeScript client |
+| [packages/storage](packages/storage) and [packages/redis](packages/redis) | S3 signing and cache client |
+| [infra](infra) and [scripts](scripts) | Local services, setup and end-to-end processing check |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project handbook
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Start with [CONTRIBUTING](CONTRIBUTING.md) for commands and [AGENTS](AGENTS.md) for code ownership and invariants. Read [architecture](docs/architecture.md), [schema](docs/database.md), [API](docs/api.md), [ML pipelines](docs/ml-pipelines.md), [privacy](docs/privacy.md), [operations](docs/operations.md) and [decisions](docs/decisions/README.md) as needed.

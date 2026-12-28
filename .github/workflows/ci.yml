@@ -1,0 +1,48 @@
+name: Hoppin CI
+on:
+  push:
+    branches: [master, dev]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      TURBO_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.14.0"
+          python-version: "3.12"
+      - run: bun install --frozen-lockfile
+      - run: bun run setup
+      - run: bun run ml:check
+      - name: Check generated files
+        run: |
+          bun run contracts
+          bun run db:check
+          bun run db:generate
+          git diff --exit-code -- packages/contracts/generated packages/db/migrations
+          test -z "$(git ls-files --others --exclude-standard packages/db/migrations packages/contracts/generated)"
+      - run: bun run check
+      - run: bun run build
+      - run: bun run infra:up
+      - run: bun run db:migrate
+      - run: bun run smoke --expiry
+      - run: bun run playwright install --with-deps chromium --only-shell
+      - run: bun run e2e
+      - if: always() && hashFiles('.env') != ''
+        run: bun run infra:down

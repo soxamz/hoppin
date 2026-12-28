@@ -1,0 +1,18 @@
+{
+  "name": "@hoppin/contracts",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "openapi-fetch": "^0.15.0"
+  },
+  "devDependencies": {
+    "@hoppin/config": "workspace:*",
+    "@types/node": "^20",
+    "typescript": "^5"
+  }
+}

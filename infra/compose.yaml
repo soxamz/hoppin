@@ -1,0 +1,67 @@
+name: hoppin
+x-python: &python
+  image: hoppin-ml:local
+  environment:
+    DATABASE_URL: postgresql://hoppin:hoppin@db:5432/hoppin
+    REDIS_URL: redis://redis:6379/0
+    CELERY_BROKER_URL: redis://redis:6379/1
+    S3_ENDPOINT: http://storage:8333
+    S3_BUCKET: ${S3_BUCKET:?run bun run setup}
+    S3_REGION: ${S3_REGION}
+    S3_ACCESS_KEY: ${S3_ACCESS_KEY}
+    S3_SECRET_KEY: ${S3_SECRET_KEY}
+    ML_SERVICE_TOKEN: ${ML_SERVICE_TOKEN:?run bun run setup}
+  depends_on:
+    db: {condition: service_healthy}
+    redis: {condition: service_healthy}
+    storage: {condition: service_started}
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: hoppin
+      POSTGRES_PASSWORD: hoppin
+      POSTGRES_DB: hoppin
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "hoppin"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7.4-alpine
+    ports: ["127.0.0.1:6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  storage:
+    image: chrislusf/seaweedfs@sha256:99e4fa17c0e5e449e75faa67957a6216b4c342f9c5ab868474c25d5f028c3aef
+    command: mini -dir=/data
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY}
+      S3_BUCKET: ${S3_BUCKET}
+    ports: ["127.0.0.1:9000:8333"]
+    volumes: ["media:/data"]
+  ml:
+    <<: *python
+    build: ../apps/ml
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  worker:
+    <<: *python
+    command: celery -A hoppin_ml.tasks:app worker --loglevel=INFO --concurrency=2
+  beat:
+    <<: *python
+    command: celery -A hoppin_ml.tasks:app beat --loglevel=INFO --schedule=/tmp/celerybeat-schedule
+volumes:
+  pgdata:
+  media:
