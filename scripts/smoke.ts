@@ -3,9 +3,11 @@ import { createHash, randomUUID } from "node:crypto";
 import { serverEnv } from "../apps/web/src/server/env";
 import { createMLClient } from "../packages/contracts/src";
 import { connect, eq, schema } from "../packages/db/src";
+import { createCache } from "../packages/redis/src";
 import { createStorage, originalKey } from "../packages/storage/src";
 
 const env = serverEnv();
+assert.equal(env.HOPPIN_ENV, "development", "Smoke tests require development");
 const remoteDevelopment = process.argv.includes("--neon-dev");
 const databaseHost = new URL(env.DATABASE_URL).hostname;
 const storageEndpoint = new URL(env.S3_ENDPOINT);
@@ -20,6 +22,20 @@ assert.ok(
   ["127.0.0.1", "localhost"].includes(new URL(env.ML_URL).hostname),
   "Run the smoke test against a local Python backend",
 );
+const cache = createCache({
+  url: env.UPSTASH_REDIS_REST_URL,
+  token: env.UPSTASH_REDIS_REST_TOKEN,
+  environment: env.HOPPIN_ENV,
+});
+const cacheProbe = `smoke:${randomUUID()}`;
+try {
+  assert.equal(await cache.ping(), "PONG");
+  await cache.set(cacheProbe, { status: "ok" }, 60);
+  assert.deepEqual(await cache.get(cacheProbe), { status: "ok" });
+  console.log("Development Redis cache round-trip passed");
+} finally {
+  await cache.delete(cacheProbe);
+}
 const db = connect(env.DATABASE_URL);
 const ml = createMLClient(env.ML_URL, env.ML_SERVICE_TOKEN);
 const storage = createStorage({

@@ -5,7 +5,7 @@ These are the implemented routes. Readiness requires the configured database and
 | Surface | Method and path | Behavior |
 | --- | --- | --- |
 | Next.js | GET /api/health | Liveness. Returns 200 with status ok. |
-| Next.js | GET /api/ready | Checks the web database, private storage bucket and FastAPI readiness. Returns 200 ready or 503 unavailable. |
+| Next.js | GET /api/ready | Checks the web database, Upstash Redis, private storage bucket and FastAPI readiness. Returns 200 ready or 503 unavailable. |
 | Next.js | GET, POST, PUT, PATCH, DELETE /api/auth/* | Same-origin proxy to Neon-managed Better Auth. |
 | Next.js | GET /api/account | Returns the verified session user. Signed-out requests return 401. |
 | Next.js | POST /api/account | Synchronizes the application profile using the verified session. |

@@ -22,7 +22,7 @@ Run commands from the root. Keep changes to generated files with the changes tha
 
 Install the browser once with `bun run playwright install chromium --only-shell`. Stop the dev server before running Playwright, or set HOPPIN_E2E_PORT to an available port. Run a fresh production build before E2E. Full integration needs the migrated Neon branch and native backend. CI checks the offline auth boundary without credentials. On an isolated Neon development branch, set HOPPIN_AUTH_TEST=1 to exercise sign-up, sign-in, sign-out and profile sync with a synthetic account. The test leaves the synthetic managed account and profile in that branch. Never point integration tests at shared or production environments.
 
-For the optional GitHub Actions live integration run, configure the repository secrets HOPPIN_CI_DATABASE_URL, HOPPIN_CI_S3_ENDPOINT, HOPPIN_CI_S3_REGION, HOPPIN_CI_S3_BUCKET, HOPPIN_CI_S3_ACCESS_KEY and HOPPIN_CI_S3_SECRET_KEY for a dedicated Neon CI branch. HOPPIN_CI_AUTH_URL is optional. Use the branch's private bucket with the development CORS origins from the storage guide. Select the integration input when manually running Hoppin CI.
+For the optional GitHub Actions live integration run, configure the repository secrets HOPPIN_CI_DATABASE_URL, HOPPIN_CI_S3_ENDPOINT, HOPPIN_CI_S3_REGION, HOPPIN_CI_S3_BUCKET, HOPPIN_CI_S3_ACCESS_KEY and HOPPIN_CI_S3_SECRET_KEY for a dedicated Neon CI branch. Also configure HOPPIN_CI_UPSTASH_REDIS_REST_URL and HOPPIN_CI_UPSTASH_REDIS_REST_TOKEN for the development cache namespace. HOPPIN_CI_AUTH_URL is optional. Use the branch's private bucket with the development CORS origins from the storage guide. Select the integration input when manually running Hoppin CI.
 
 ## Review workflow
 

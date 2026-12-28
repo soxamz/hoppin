@@ -7,9 +7,13 @@ test("Hoppin serves the home page", async ({ page }) => {
   await expect(page.getByRole("heading")).toBeVisible();
 });
 test("web can reach the private backend", async ({ request }) => {
-  process.loadEnvFile(".env");
   const response = await request.get("/api/ready");
-  if (!process.env.DATABASE_URL || !process.env.S3_ENDPOINT) {
+  if (
+    !process.env.DATABASE_URL ||
+    !process.env.S3_ENDPOINT ||
+    !process.env.UPSTASH_REDIS_REST_URL ||
+    !process.env.UPSTASH_REDIS_REST_TOKEN
+  ) {
     expect(response.status()).toBe(503);
     return;
   }
@@ -17,7 +21,6 @@ test("web can reach the private backend", async ({ request }) => {
 });
 
 test("account routes enforce the auth configuration", async ({ request }) => {
-  process.loadEnvFile(".env");
   if (!process.env.NEON_AUTH_BASE_URL) {
     expect((await request.get("/api/auth/get-session")).status()).toBe(503);
     expect((await request.get("/api/account")).status()).toBe(503);

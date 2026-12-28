@@ -1,0 +1,2 @@
+# Each command explicitly loads its environment from the monorepo root.
+env = false

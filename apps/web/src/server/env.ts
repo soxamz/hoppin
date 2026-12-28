@@ -1,6 +1,9 @@
 import { z } from "zod";
 
 const environment = z.object({
+  HOPPIN_ENV: z.enum(["development", "production"]),
+  UPSTASH_REDIS_REST_URL: z.url({ protocol: /^https$/ }),
+  UPSTASH_REDIS_REST_TOKEN: z.string().min(1),
   DATABASE_URL: z.url(),
   ML_URL: z.url(),
   ML_SERVICE_TOKEN: z.string().min(32),

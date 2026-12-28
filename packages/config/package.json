@@ -1,5 +1,9 @@
 {
   "name": "@hoppin/config",
   "private": true,
-  "version": "0.0.0"
+  "version": "0.0.0",
+  "exports": {
+    "./env": "./env.ts",
+    "./tsconfig.json": "./tsconfig.json"
+  }
 }

@@ -1,10 +1,10 @@
 # Neon Auth
 
-Hoppin uses the existing Neon project with managed Better Auth. Authentication and PostgreSQL must point to the same development branch. The production branch is reserved for a future release.
+Hoppin uses the existing Neon project with managed Better Auth. Authentication and PostgreSQL must point to the same selected Neon branch. Development and production have different Auth endpoints and cookie secrets. Production release remains planned.
 
 ## Environment
 
-Set these server-side values in the ignored root .env file.
+Set these server-side values in the ignored root .env.development.local or .env.production.local file.
 
 | Variable | Purpose |
 | --- | --- |

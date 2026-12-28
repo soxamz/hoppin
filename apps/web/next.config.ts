@@ -1,9 +1,8 @@
-import { existsSync } from "node:fs";
 import path from "node:path";
 import type { NextConfig } from "next";
+import { loadHoppinEnv } from "../../packages/config/env";
 
-const envFile = path.resolve(__dirname, "../../.env");
-if (existsSync(envFile)) process.loadEnvFile(envFile);
+loadHoppinEnv();
 
 const nextConfig: NextConfig = {
   experimental: {

@@ -1,5 +1,6 @@
 import { createMLClient } from "@hoppin/contracts";
 import { connect } from "@hoppin/db";
+import { createCache } from "@hoppin/redis";
 import { createStorage } from "@hoppin/storage";
 import { serverEnv } from "./env";
 
@@ -8,6 +9,11 @@ function initialize() {
   const db = connect(env.DATABASE_URL);
   return {
     db,
+    cache: createCache({
+      url: env.UPSTASH_REDIS_REST_URL,
+      token: env.UPSTASH_REDIS_REST_TOKEN,
+      environment: env.HOPPIN_ENV,
+    }),
     ml: createMLClient(env.ML_URL, env.ML_SERVICE_TOKEN),
     storage: createStorage({
       endpoint: env.S3_ENDPOINT,

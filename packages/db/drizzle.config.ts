@@ -1,7 +1,7 @@
-import { existsSync } from "node:fs";
 import { defineConfig } from "drizzle-kit";
+import { loadHoppinEnv } from "../config/env";
 
-if (existsSync("../../.env")) process.loadEnvFile("../../.env");
+loadHoppinEnv();
 export default defineConfig({
   dialect: "postgresql",
   schema: "./src/schema/index.ts",

@@ -1,6 +1,6 @@
 # Neon Object Storage
 
-Hoppin stores user media in the private `hoppin` bucket on the same Neon branch as its database and managed Auth. Database rows and objects branch together. The development branch is configured. The production branch will be provisioned through the release process.
+Hoppin stores user media in the private `hoppin` bucket on the same Neon branch as its database and managed Auth. Database rows and objects branch together. Both environment buckets are configured on their respective branches. Production schema migration and deployment are separate release steps.
 
 ## Configuration
 
@@ -16,17 +16,17 @@ The application retains its existing S3 environment variables in both TypeScript
 
 The runtime credential requires `storage:read` and `storage:write`. Keep credentials in server environment files. The web, FastAPI and its worker subprocess must use the same database and storage branch.
 
-The root [Neon configuration](../neon.ts) declares managed Auth and the private bucket. When provisioning a development branch, review the target and the Neon configuration plan before applying it. Copy that branch's S3 values into the ignored root .env file. The Neon plugin or Console can also create the bucket and credential.
+The root [Neon configuration](../neon.ts) declares managed Auth and the private bucket. When provisioning a development branch, review the target and the Neon configuration plan before applying it. Copy that branch's S3 values into the corresponding ignored root .env.development.local or .env.production.local file. The Neon plugin or Console can also create the bucket and credential.
 
 ### Browser CORS
 
-Development allows the configured localhost origins. To configure a new development bucket or replace its origin list, run this from the root with the target branch's credentials.
+The local development and production configurations allow localhost origins. To configure a new development bucket or replace its origin list, run this from the root with the target branch's credentials.
 
 ```sh
 bun run storage:cors http://localhost:3000 http://127.0.0.1:3000
 ```
 
-Pass the complete set of allowed origins. Production needs its own HTTPS origins and credentials. CORS permits browser transfers but does not replace room authorization or signed URL verification.
+Pass the complete set of allowed origins. Before deploying production, replace the production bucket's local allowed origins with its HTTPS app origins using bun run storage:cors:prod. CORS permits browser transfers but does not replace room authorization or signed URL verification.
 
 ## Application and worker integration
 

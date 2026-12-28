@@ -1,0 +1,4 @@
+{
+  "extends": "@hoppin/config/tsconfig.json",
+  "include": ["src/**/*.ts"]
+}

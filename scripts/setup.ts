@@ -1,34 +1,44 @@
 import { randomBytes } from "node:crypto";
-import { writeFile } from "node:fs/promises";
+import { rename, writeFile } from "node:fs/promises";
+
+const template = await Bun.file(".env.example").text();
+const developmentPath = ".env.development.local";
+const productionPath = ".env.production.local";
 
 if (await Bun.file(".env").exists()) {
-  const original = await Bun.file(".env").text();
+  if (await Bun.file(developmentPath).exists()) {
+    throw new Error(
+      "Both .env and .env.development.local exist. Reconcile the files before setup.",
+    );
+  }
+  await rename(".env", developmentPath);
+  console.log("Moved the legacy .env to .env.development.local.");
+}
+
+const defaults = template
+  .split(/\r?\n/)
+  .filter((line) => /^[A-Z0-9_]+=/.test(line));
+for (const path of [developmentPath, productionPath]) {
+  const file = Bun.file(path);
+  const exists = await file.exists();
+  const original = exists ? await file.text() : template;
   let content = original;
-  for (const key of ["ML_SERVICE_TOKEN", "NEON_AUTH_COOKIE_SECRET"]) {
-    const line = new RegExp(`^${key}=.*$`, "m");
-    const existing = content.match(line)?.[0];
-    if (!existing) {
-      content = `${content.trimEnd()}\n${key}=${randomBytes(32).toString("hex")}\n`;
-    } else if (!existing.slice(key.length + 1).trim()) {
-      const secret = randomBytes(32).toString("hex");
-      content = content.replace(line, `${key}=${secret}`);
+  for (const line of defaults) {
+    const key = line.split("=", 1)[0];
+    const pattern = new RegExp(`^${key}=.*$`, "m");
+    if (!pattern.test(content)) {
+      content = `${content.trimEnd()}\n${line}\n`;
     }
   }
-  if (content !== original) await writeFile(".env", content, { mode: 0o600 });
-  console.log(
-    "Kept existing .env values and generated any missing service secrets.",
-  );
-} else {
-  const template = await Bun.file(".env.example").text();
-  await writeFile(
-    ".env",
-    template.replace(
-      /^(ML_SERVICE_TOKEN|NEON_AUTH_COOKIE_SECRET)=$/gm,
-      (key) => key + randomBytes(32).toString("hex"),
-    ),
-    { flag: "wx", mode: 0o600 },
-  );
-  console.log(
-    "Created local .env with random service and authentication secrets.",
-  );
+  for (const key of ["ML_SERVICE_TOKEN", "NEON_AUTH_COOKIE_SECRET"]) {
+    const pattern = new RegExp(`^${key}=[^\\S\\r\\n]*$`, "m");
+    content = content.replace(
+      pattern,
+      () => `${key}=${randomBytes(32).toString("hex")}`,
+    );
+  }
+  if (!exists || content !== original) {
+    await writeFile(path, content, { mode: 0o600, flag: exists ? "w" : "wx" });
+  }
+  console.log(`Configured ${path}. Existing credentials were retained.`);
 }

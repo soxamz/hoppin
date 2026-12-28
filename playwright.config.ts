@@ -1,5 +1,7 @@
 import { defineConfig } from "@playwright/test";
+import { loadHoppinEnv } from "./packages/config/env";
 
+loadHoppinEnv("development");
 const port = Number(process.env.HOPPIN_E2E_PORT ?? "3000");
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
   throw new Error("Invalid HOPPIN_E2E_PORT");

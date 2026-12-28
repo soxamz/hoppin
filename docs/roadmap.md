@@ -3,7 +3,7 @@
 ## Working foundation
 
 - Bun workspaces, Turbo, Next.js, Neon Auth (managed Better Auth) with email/password, TanStack Query, Drizzle and local service clients.
-- Neon PostgreSQL and pgvector, private Neon Object Storage, signed upload and download helpers. Background jobs use the existing PostgreSQL table.
+- Neon PostgreSQL and pgvector, private Neon Object Storage, signed upload and download helpers, and a scoped Upstash Redis cache. Background jobs use the existing PostgreSQL table.
 - Internal FastAPI dispatch, native Python worker with scheduled maintenance, a room-scoped exact duplicate pipeline and scheduled room cleanup.
 - Generated API types, unit tests, local processing smoke test, browser tests and CI configuration.
 

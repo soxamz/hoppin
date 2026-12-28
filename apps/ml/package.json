@@ -2,6 +2,6 @@
   "name": "@hoppin/ml",
   "private": true,
   "scripts": {
-    "dev": "bun ../../scripts/uv.ts run --project . --env-file ../../.env --locked uvicorn hoppin_ml.main:app --reload --reload-dir src --host 127.0.0.1 --port 8000"
+    "dev": "bun ../../scripts/with-env.ts development bun ../../scripts/uv.ts run --project . --locked uvicorn hoppin_ml.main:app --reload --reload-dir src --host 127.0.0.1 --port 8000"
   }
 }
