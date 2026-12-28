@@ -6,7 +6,7 @@ Follow the [quick start](../README.md#run-locally). Use the repository root as y
 | --- | --- |
 | http://localhost:3000 | Next.js development or production web server |
 | http://127.0.0.1:8000 | Internal FastAPI service and local /docs |
-| http://127.0.0.1:9000 | S3-compatible SeaweedFS service, port 8333 inside Compose |
+| http://127.0.0.1:9000 | Optional local SeaweedFS emulator, port 8333 inside Compose |
 | 127.0.0.1 port 5432 | Optional local PostgreSQL 17 with vector extension |
 | 127.0.0.1 port 6379 | Redis DB 0 for the app, DB 1 for Celery |
 
@@ -17,7 +17,7 @@ The root `.env.example` is the configuration inventory. Run `bun run setup` once
 - DATABASE_URL selects the app and migration database. REDIS_URL and CELERY_BROKER_URL have distinct responsibilities.
 - ML_URL and ML_SERVICE_TOKEN are exclusively server-side. Rotate the token on both sides together.
 - NEON_AUTH_BASE_URL is the managed Auth URL for the selected Neon branch. NEON_AUTH_COOKIE_SECRET signs the web session cache and is generated independently from the ML token. Leave the Auth URL blank for isolated offline development and CI. Remove the obsolete BETTER_AUTH_URL and BETTER_AUTH_SECRET.
-- S3_ENDPOINT must be reachable by the browser for signed transfers. Keep S3_BUCKET, S3_REGION, S3_ACCESS_KEY and S3_SECRET_KEY consistent with the storage service. Never expose the secrets in public environment variables.
+- S3_ENDPOINT must be reachable by the browser for signed transfers. Use Neon Object Storage on the same branch as DATABASE_URL. Keep S3_BUCKET, S3_REGION, S3_ACCESS_KEY and S3_SECRET_KEY consistent with that branch. Infra startup passes the selected endpoint to every Python process and translates the loopback storage host only when running the local emulator. Never expose the secrets in public environment variables. See [storage](storage.md).
 
 ## Startup and diagnosis
 

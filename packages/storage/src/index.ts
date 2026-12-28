@@ -1,6 +1,7 @@
 import {
   DeleteObjectCommand,
   GetObjectCommand,
+  HeadBucketCommand,
   HeadObjectCommand,
   PutObjectCommand,
   S3Client,
@@ -47,6 +48,10 @@ export function createStorage({
   });
   const input = (Key: string) => ({ Bucket: bucket, Key });
   return {
+    ready: () =>
+      client.send(new HeadBucketCommand({ Bucket: bucket }), {
+        abortSignal: AbortSignal.timeout(5000),
+      }),
     // Authorize membership and check the room state before signing.
     upload: (key: string, expiresAt: Date | null) =>
       getSignedUrl(

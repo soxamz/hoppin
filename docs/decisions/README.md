@@ -12,7 +12,7 @@ Room retention, ownership, upload attribution, verification jobs and vectors nee
 
 ## 003 — Private S3 objects and room-local deduplication
 
-Store bytes under opaque UUIDs. A separate logical asset preserves uploader and filename. Exact matches can share one object inside a room. Cross-room reuse would couple unrelated retention policies. Local Compose uses [SeaweedFS](https://github.com/seaweedfs/seaweedfs) because the proposed MinIO images were unavailable during setup. Recheck conditional writes, CORS, multipart behavior and deletion against the selected production provider.
+Store bytes under opaque UUIDs. A separate logical asset preserves uploader and filename. Exact matches can share one object inside a room. Cross-room reuse would couple unrelated retention policies. Neon Object Storage is the managed provider, sharing a branch with database and Auth. Local Compose uses [SeaweedFS](https://github.com/seaweedfs/seaweedfs) for offline development and CI. The Neon development smoke test verifies private signed transfers, conditional writes, CORS and cleanup. Validate multipart behavior before supporting large uploads.
 
 ## 004 — Internal API and recoverable background jobs
 

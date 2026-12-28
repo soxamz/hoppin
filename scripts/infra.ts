@@ -1,15 +1,27 @@
 const databaseUrl = process.env.DATABASE_URL;
-if (!databaseUrl) throw new Error("Run bun run setup first.");
+const storageUrl = process.env.S3_ENDPOINT;
+if (!databaseUrl || !storageUrl) throw new Error("Run bun run setup first.");
 
 const database = new URL(databaseUrl);
-const local = ["localhost", "127.0.0.1"].includes(database.hostname);
+const storage = new URL(storageUrl);
+const loopback = ["localhost", "127.0.0.1"];
+const local = loopback.includes(database.hostname);
+if (local !== loopback.includes(storage.hostname)) {
+  throw new Error("Select a matching database and object storage environment.");
+}
 if (local) {
   database.hostname = "db";
   database.port = "5432";
+  storage.hostname = "storage";
+  storage.port = "8333";
 }
 
-// All Python processes must use exactly the database selected by the web app.
-const env = { ...process.env, DATABASE_URL: database.toString() };
+// All Python processes must use the same database and bucket as the web app.
+const env = {
+  ...process.env,
+  DATABASE_URL: database.toString(),
+  S3_ENDPOINT: storage.toString(),
+};
 async function compose(...args: string[]) {
   const child = Bun.spawn(
     [
@@ -28,6 +40,7 @@ async function compose(...args: string[]) {
 }
 
 await compose("build", "ml");
-if (local) await compose("up", "-d", "--wait", "db");
-await compose("up", "-d", "--wait", "redis", "storage", "ml", "worker", "beat");
+if (local) await compose("up", "-d", "--wait", "db", "storage");
+await compose("up", "-d", "--wait", "redis", "ml", "worker", "beat");
+if (!local) await compose("stop", "db", "storage");
 export {};

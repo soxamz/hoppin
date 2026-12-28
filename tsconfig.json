@@ -1,5 +1,10 @@
 {
   "extends": "./packages/config/tsconfig.json",
   "compilerOptions": { "types": ["bun"] },
-  "include": ["scripts/**/*.ts", "e2e/**/*.ts", "playwright.config.ts"]
+  "include": [
+    "scripts/**/*.ts",
+    "e2e/**/*.ts",
+    "playwright.config.ts",
+    "neon.ts"
+  ]
 }

@@ -21,18 +21,20 @@
     "db:check": "bun run --cwd packages/db check",
     "infra:up": "bun scripts/infra.ts",
     "infra:down": "docker compose --env-file .env -f infra/compose.yaml down",
+    "storage:cors": "bun packages/storage/configure-cors.ts",
     "ml:check": "bun scripts/uv.ts run --project apps/ml --locked ruff check apps/ml && bun scripts/uv.ts run --project apps/ml --locked ruff format --check apps/ml && bun scripts/uv.ts run --project apps/ml --locked pytest apps/ml/tests",
     "contracts": "bun scripts/uv.ts run --project apps/ml --locked python apps/ml/scripts/export_openapi.py && openapi-typescript packages/contracts/generated/openapi.json -o packages/contracts/generated/api.d.ts",
     "smoke": "bun scripts/smoke.ts",
     "e2e": "playwright test"
   },
   "devDependencies": {
-    "turbo": "^2.7.0",
     "@biomejs/biome": "2.4.2",
-    "typescript": "^5",
-    "@types/bun": "^1.3.0",
+    "@neon/config": "^1.20.0",
     "@playwright/test": "^1.58.0",
-    "openapi-typescript": "^7.10.0"
+    "@types/bun": "^1.3.0",
+    "openapi-typescript": "^7.10.0",
+    "turbo": "^2.7.0",
+    "typescript": "^5"
   },
   "trustedDependencies": [
     "sharp",

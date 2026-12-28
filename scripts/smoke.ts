@@ -9,12 +9,21 @@ import { createStorage, originalKey } from "../packages/storage/src";
 const env = serverEnv();
 const remoteDevelopment = process.argv.includes("--neon-dev");
 const databaseHost = new URL(env.DATABASE_URL).hostname;
+const storageEndpoint = new URL(env.S3_ENDPOINT);
+const loopback = ["127.0.0.1", "localhost"];
+const localStorage = loopback.includes(storageEndpoint.hostname);
+const localDatabase = loopback.includes(databaseHost);
+const neonStorage =
+  storageEndpoint.protocol === "https:" &&
+  /\.storage\..+\.aws\.neon\.tech$/.test(storageEndpoint.hostname);
 assert.ok(
-  databaseHost === "127.0.0.1" ||
-    (remoteDevelopment && databaseHost.endsWith(".aws.neon.tech")),
-  "Use local PostgreSQL or explicitly pass --neon-dev for an isolated Neon development branch",
+  (localDatabase && localStorage) ||
+    (remoteDevelopment &&
+      databaseHost.endsWith(".aws.neon.tech") &&
+      neonStorage),
+  "Use local PostgreSQL and storage, or explicitly pass --neon-dev for an isolated Neon development branch and bucket",
 );
-for (const url of [env.REDIS_URL, env.ML_URL, env.S3_ENDPOINT]) {
+for (const url of [env.REDIS_URL, env.ML_URL]) {
   assert.equal(
     new URL(url).hostname,
     "127.0.0.1",
@@ -58,12 +67,53 @@ try {
     const objectId = randomUUID();
     const key = originalKey(roomId, objectId);
     keys.push(key);
-    const put = await fetch(await storage.upload(key, expiresAt), {
+    const uploadUrl = await storage.upload(key, expiresAt);
+    const origin = "http://localhost:3000";
+    if (neonStorage) {
+      const preflight = await fetch(uploadUrl, {
+        method: "OPTIONS",
+        headers: {
+          Origin: origin,
+          "Access-Control-Request-Method": "PUT",
+          "Access-Control-Request-Headers": "if-none-match",
+        },
+      });
+      assert.ok(preflight.ok, "Browser upload preflight failed");
+      assert.equal(
+        preflight.headers.get("Access-Control-Allow-Origin"),
+        origin,
+      );
+      const denied = await fetch(uploadUrl, {
+        method: "OPTIONS",
+        headers: {
+          Origin: "https://untrusted.example.com",
+          "Access-Control-Request-Method": "PUT",
+          "Access-Control-Request-Headers": "if-none-match",
+        },
+      });
+      assert.equal(denied.headers.get("Access-Control-Allow-Origin"), null);
+    }
+    const put = await fetch(uploadUrl, {
       method: "PUT",
-      headers: { "If-None-Match": "*" },
+      headers: neonStorage
+        ? { "If-None-Match": "*", Origin: origin }
+        : { "If-None-Match": "*" },
       body: content,
     });
     assert.equal(put.status, 200, "Signed upload failed");
+    if (neonStorage) {
+      assert.equal(put.headers.get("Access-Control-Allow-Origin"), origin);
+    }
+    const overwrite = await fetch(uploadUrl, {
+      method: "PUT",
+      headers: { "If-None-Match": "*" },
+      body: "different content",
+    });
+    assert.equal(
+      overwrite.status,
+      412,
+      "A completed object must not be overwritten",
+    );
     assert.equal((await storage.inspect(key)).ContentLength, content.length);
     const raw = await fetch(`${env.S3_ENDPOINT}/${env.S3_BUCKET}/${key}`);
     assert.ok(!raw.ok, "Object should require authorization");

@@ -3,7 +3,7 @@
 ## Working foundation
 
 - Bun workspaces, Turbo, Next.js, Neon Auth (managed Better Auth) with email/password, TanStack Query, Drizzle and local service clients.
-- PostgreSQL and pgvector migration, Redis cache and broker, S3-compatible storage, signed upload and download helpers.
+- Neon PostgreSQL and pgvector, private Neon Object Storage, Redis cache and broker, signed upload and download helpers. Local database and storage emulators remain available for CI.
 - Internal FastAPI dispatch, Celery worker, Beat maintenance, a room-scoped exact duplicate pipeline and scheduled room cleanup.
 - Generated API types, unit tests, local processing smoke test, browser tests and CI configuration.
 

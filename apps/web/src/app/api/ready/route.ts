@@ -4,11 +4,12 @@ import { services } from "@/server/services";
 export async function GET() {
   await connection();
   try {
-    const { db, cache, ml } = services();
+    const { db, cache, ml, storage } = services();
     const [, , ready] = await Promise.all([
       db.execute(sql`select id from rooms limit 0`),
       cache.ping(),
       ml.GET("/ready"),
+      storage.ready(),
     ]);
     if (ready.data?.status === "ready")
       return Response.json({ status: "ready" });

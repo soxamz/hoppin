@@ -14,7 +14,8 @@ flowchart LR
     Beat[Celery Beat] --> Queue
     Queue --> Worker[Celery worker]
     Worker --> DB
-    Worker --> Bucket[(Private S3)]
+    Worker --> Bucket[(Neon private Object Storage)]
+    Web -->|Generate signed capabilities| Bucket
     Browser -. signed transfers planned .-> Bucket
 ```
 
@@ -44,4 +45,4 @@ Permanent rooms require authenticated ownership. A conversion must resolve reten
 | API returns 202 | The request was queued. Check PostgreSQL for completion. |
 | Room deadline passes | New access must fail immediately. Physical deletion is asynchronous. |
 
-See [privacy](privacy.md) for production requirements. Local Compose uses shared development credentials. It is unsuitable for public traffic.
+The database and object storage use the same Neon branch. Local CI uses Docker PostgreSQL and SeaweedFS in isolation. See [storage](storage.md) and [privacy](privacy.md) for configuration and production requirements.

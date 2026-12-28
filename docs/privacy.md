@@ -18,4 +18,4 @@ Treat document contents, extracted text, embeddings, thumbnails and hashes as se
 
 ## Deployment review
 
-Use separate scoped credentials for services, restricted networks, TLS, rate limiting, tested backups and an explicit retention policy. Verify deletion of versions and backups against stated promises. Local cleanup targets current objects in an unversioned bucket and database rows. It cannot revoke copies already downloaded by users. Test access after expiry, guest revocation, cross-room IDs and in-flight writes before accepting real media.
+Use separate scoped credentials for services, restricted networks, TLS, rate limiting, tested backups and an explicit retention policy. Verify deletion of versions, history, branch snapshots and backups against stated promises. Cleanup removes objects and database rows from the active Neon branch. A development branch or retained history may still have an earlier copy. It cannot revoke copies already downloaded by users. Test access after expiry, guest revocation, cross-room IDs and in-flight writes before accepting real media.
