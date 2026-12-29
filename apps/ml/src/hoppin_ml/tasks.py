@@ -8,7 +8,13 @@ from uuid import UUID
 import psycopg
 
 from .config import settings, storage
-from .pipelines.exact_duplicates import fingerprint
+from .pipelines.exact_duplicates import (
+    DISCARD_JOB_KIND,
+    HASH_DEADLINE_SECONDS,
+    JOB_KIND,
+    MAX_JOB_ATTEMPTS,
+    compute_sha256,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -26,7 +32,7 @@ def claim_next():
                 SELECT j.id
                 FROM processing_jobs j
                 JOIN rooms r ON r.id=j.room_id
-                WHERE j.status='queued' AND j.kind='sha256' AND j.attempts<3
+                WHERE j.status='queued' AND j.kind=%s AND j.attempts<%s
                 AND r.status='active' AND (r.expires_at IS NULL OR r.expires_at>now())
                 ORDER BY j.updated_at, j.id
                 LIMIT 1 FOR UPDATE OF j SKIP LOCKED
@@ -36,25 +42,30 @@ def claim_next():
             WHERE j.id=n.id AND o.id=j.object_id AND o.room_id=j.room_id
             RETURNING j.id, j.room_id, o.id, o.size_bytes, j.attempts
             """,
+            (JOB_KIND, MAX_JOB_ATTEMPTS),
         ).fetchone()
 
 
-def verify(job: tuple[UUID, UUID, UUID, int, int]):
-    job_id, room, obj, size, attempt = job
+def process_exact_duplicate_job(job: tuple[UUID, UUID, UUID, int, int]):
+    job_id, room_id, object_id, expected_size_bytes, attempt = job
     cfg = settings()
-    key = f"rooms/{room}/objects/{obj}/original"
+    key = f"rooms/{room_id}/objects/{object_id}/original"
     try:
-        body = storage().get_object(Bucket=cfg.s3_bucket, Key=key)["Body"]
-        with closing(body):
-            digest = fingerprint(body, size, deadline=monotonic() + 240)
+        file_stream = storage().get_object(Bucket=cfg.s3_bucket, Key=key)["Body"]
+        with closing(file_stream):
+            file_sha256 = compute_sha256(
+                file_stream,
+                expected_size_bytes,
+                deadline=monotonic() + HASH_DEADLINE_SECONDS,
+            )
         with connect() as db:
-            # Serialize concurrent uploads in the same room only during the merge.
+            # Serialize concurrent uploads in the same room_id only during the merge.
             active = db.execute(
                 """
                 SELECT 1 FROM rooms WHERE id=%s AND status='active'
                 AND (expires_at IS NULL OR expires_at>now()) FOR UPDATE
             """,
-                (room,),
+                (room_id,),
             ).fetchone()
             if not active:
                 return
@@ -67,34 +78,35 @@ def verify(job: tuple[UUID, UUID, UUID, int, int]):
             ).fetchone()
             if not claimed:
                 return
-            existing = db.execute(
+            matching_object = db.execute(
                 """
                 SELECT id FROM asset_objects WHERE room_id=%s AND sha256=%s AND id<>%s
             """,
-                (room, digest, obj),
+                (room_id, file_sha256, object_id),
             ).fetchone()
-            if existing:
+            if matching_object:
                 db.execute(
                     "UPDATE assets SET object_id=%s WHERE object_id=%s",
-                    (existing[0], obj),
+                    (matching_object[0], object_id),
                 )
                 db.execute(
-                    "UPDATE processing_jobs SET kind='discard_duplicate' WHERE id=%s",
-                    (job_id,),
+                    "UPDATE processing_jobs SET kind=%s WHERE id=%s",
+                    (DISCARD_JOB_KIND, job_id),
                 )
             else:
                 db.execute(
-                    "UPDATE asset_objects SET sha256=%s WHERE id=%s", (digest, obj)
+                    "UPDATE asset_objects SET sha256=%s WHERE id=%s",
+                    (file_sha256, object_id),
                 )
     except Exception:
         with connect() as db:
             db.execute(
                 """
-                UPDATE processing_jobs SET status=CASE WHEN attempts>=3 THEN 'failed'::job_status
+                UPDATE processing_jobs SET status=CASE WHEN attempts>=%s THEN 'failed'::job_status
                 ELSE 'queued'::job_status END, updated_at=now()
                 WHERE id=%s AND status='running' AND attempts=%s
             """,
-                (job_id, attempt),
+                (MAX_JOB_ATTEMPTS, job_id, attempt),
             )
         raise
 
@@ -104,15 +116,21 @@ def maintain():
     with connect() as db:
         if not db.execute("SELECT to_regclass('public.processing_jobs')").fetchone()[0]:
             return
-        db.execute("""
-            UPDATE processing_jobs SET status=CASE WHEN attempts>=3 THEN 'failed'::job_status
+        db.execute(
+            """
+            UPDATE processing_jobs SET status=CASE WHEN attempts>=%s THEN 'failed'::job_status
             ELSE 'queued'::job_status END, updated_at=now()
-            WHERE status='running' AND kind='sha256' AND updated_at<now()-interval '5 minutes'
-        """)
-        duplicates = db.execute("""
-            SELECT room_id,object_id FROM processing_jobs WHERE kind='discard_duplicate'
+            WHERE status='running' AND kind=%s AND updated_at<now()-interval '5 minutes'
+        """,
+            (MAX_JOB_ATTEMPTS, JOB_KIND),
+        )
+        duplicates = db.execute(
+            """
+            SELECT room_id,object_id FROM processing_jobs WHERE kind=%s
             AND status='succeeded' LIMIT 100
-        """).fetchall()
+        """,
+            (DISCARD_JOB_KIND,),
+        ).fetchall()
         expired = db.execute("""
             SELECT id FROM rooms WHERE expires_at<=now() OR status='deleting'
             ORDER BY expires_at LIMIT 100
