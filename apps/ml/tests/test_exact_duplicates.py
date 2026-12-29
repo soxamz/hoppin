@@ -22,13 +22,16 @@ def test_hash():
 
 @pytest.mark.parametrize("size", [2, 4])
 def test_changed_size(size):
+    file_stream = BytesIO(b"abc")
     with pytest.raises(ValueError):
-        compute_sha256(BytesIO(b"abc"), size)
+        compute_sha256(file_stream, size)
 
 
 def test_hash_deadline():
+    file_stream = BytesIO(b"abc")
+    expired_deadline = monotonic() - 1
     with pytest.raises(TimeoutError):
-        compute_sha256(BytesIO(b"abc"), 3, deadline=monotonic() - 1)
+        compute_sha256(file_stream, 3, deadline=expired_deadline)
 
 
 def test_same_size_different_contents():
