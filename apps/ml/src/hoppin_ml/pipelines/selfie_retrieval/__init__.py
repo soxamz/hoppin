@@ -8,6 +8,7 @@ planned for face grouping without taking ownership of that pipeline.
 from .interfaces import FacePipeline, FaceRepository
 from .config import FaceModelConfig, FaceModelPaths
 from .types import FaceEmbedding, FaceMatch
+from .validation import ImageLimits, ImageValidationError, load_image
 
 __all__ = [
     "FaceEmbedding",
@@ -16,4 +17,7 @@ __all__ = [
     "FaceMatch",
     "FacePipeline",
     "FaceRepository",
+    "ImageLimits",
+    "ImageValidationError",
+    "load_image",
 ]
