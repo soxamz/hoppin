@@ -85,6 +85,39 @@ for (const width of [390, 1366]) {
     expect(errors).toEqual([]);
   });
 }
+test("landing controls recover from failed transitions and globe textures", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    Object.defineProperty(document, "startViewTransition", {
+      value(change: () => void) {
+        change();
+        return { finished: Promise.reject(new Error("Transition skipped")) };
+      },
+    });
+  });
+  await page.route(/\/landing\/pics\/(globe|satlas)\.webp$/, (route) =>
+    route.abort(),
+  );
+  await page.goto("/");
+  await expect(page.locator(".whirl")).toHaveClass(/loaded/);
+  const theme = page.locator("[data-act=theme]");
+  await theme.click();
+  await expect(page.locator(".hoppin")).not.toHaveClass(/dark/);
+  await theme.click();
+  await expect(page.locator(".hoppin")).toHaveClass(/dark/);
+  await expect(page.locator("html")).not.toHaveClass(/themeReveal/);
+
+  await page.locator("#explore").scrollIntoViewIfNeeded();
+  await expect(page.locator(".world")).toHaveClass(/staticPhoto/);
+  await expect(page.locator(".world canvas")).toBeHidden();
+  await page.locator(".locationCard").click();
+  await expect(page.locator("#viewer")).toBeVisible();
+  expect(errors).toEqual([]);
+});
 test("only known sample codes open a demo album", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".whirl")).toHaveClass(/loaded/);

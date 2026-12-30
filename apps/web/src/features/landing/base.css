@@ -410,6 +410,13 @@ html.themeReveal::view-transition-new(root) {
   opacity: 0;
   animation: none;
 }
+:where(.hoppin) .world.staticPhoto:before {
+  background: url("/landing/pics/7.webp") center / cover;
+  opacity: 1;
+}
+:where(.hoppin) .world.staticPhoto canvas {
+  display: none;
+}
 :where(.hoppin) .world:after {
   content: "";
   position: absolute;

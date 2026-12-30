@@ -40,7 +40,7 @@ function extraLink(id: string) {
             .map(
               (hex) =>
                 (hex.slice(1).match(/../g) ?? [])
-                  .map((x) => parseInt(x, 16))
+                  .map((x) => Number.parseInt(x, 16))
                   .join(" ") +
                 "\t" +
                 hex,

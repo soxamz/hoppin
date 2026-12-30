@@ -97,7 +97,13 @@ export function mountJourney({ openAlbum, action, pickRoom }) {
     (entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
       globe.disconnect();
-      mountPlanet($(".world canvas"), pickRoom, ctrl.signal);
+      const world = $(".world");
+      mountPlanet($("canvas", world), pickRoom, ctrl.signal).catch(() => {
+        if (ctrl.signal.aborted || !world.isConnected) return;
+        world.classList.add("staticPhoto");
+        $(".atlas .discover p").textContent =
+          "Open the sample room to explore the trip.";
+      });
     },
     { rootMargin: "100% 0px" },
   );

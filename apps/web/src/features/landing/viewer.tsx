@@ -134,7 +134,7 @@ function Extra({ id, href }: { id: string; href?: string }) {
                 </div>
               ))}
               <label className="splitBy">
-                Split between
+                <span>Split between</span>
                 <select
                   id="party"
                   value={count}

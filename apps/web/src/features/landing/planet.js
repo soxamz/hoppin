@@ -43,7 +43,7 @@ function shader(el, map) {
     gl.shaderSource(sh, src);
     gl.compileShader(sh);
     if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS))
-      throw Error(gl.getShaderInfoLog(sh));
+      throw new Error(gl.getShaderInfoLog(sh));
     gl.attachShader(program, sh);
     gl.deleteShader(sh);
   }
@@ -154,7 +154,6 @@ function raster(el, map) {
     },
     free() {},
     draw(turn, pitch) {
-      pitch = 0.115;
       if (n !== el.width || pitch !== p0) {
         n = el.width;
         p0 = pitch;
@@ -171,8 +170,8 @@ function raster(el, map) {
             }
             const [u, v] = uv(a, b, pitch);
             index[i] =
-              Math.min(th - 1, (v * th) | 0) * tw +
-              ((((1 + u) * tw) | 0) & (tw - 1));
+              Math.min(th - 1, Math.trunc(v * th)) * tw +
+              (Math.trunc((1 + u) * tw) & (tw - 1));
           }
       }
       const dx = Math.floor(turn * tw);
@@ -196,9 +195,9 @@ export async function mountPlanet(el, pickRoom, signal) {
   try {
     mapPromise ??= makeMap("/landing/pics/globe.webp").catch(() => makeMap());
     map = await mapPromise;
-  } catch {
+  } catch (error) {
     mapPromise = null;
-    return;
+    throw error;
   }
   if (signal.aborted || !el.isConnected) return;
   let renderer;

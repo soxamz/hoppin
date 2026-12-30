@@ -44,7 +44,33 @@ function pickRoom(pic: Item) {
   if (motion())
     card.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 180 });
 }
-export function Landing({ children }: { children: ReactNode }) {
+function toggleTheme() {
+  const el = document.querySelector(".hoppin");
+  if (!el) return;
+  const button = el.querySelector("[data-act=theme]");
+  const change = () => {
+    const dark = el.classList.toggle("dark");
+    button?.setAttribute("aria-label", dark ? "Light theme" : "Dark theme");
+    try {
+      localStorage.setItem("hoppin-theme", dark ? "dark" : "light");
+    } catch {}
+  };
+  const box = button?.getBoundingClientRect();
+  if (!motion() || !document.startViewTransition || !box) {
+    change();
+    return;
+  }
+  const html = document.documentElement;
+  if (html.classList.contains("themeReveal")) return;
+  html.style.setProperty(
+    "--point",
+    `${box.x + box.width / 2}px ${box.y + box.height / 2}px`,
+  );
+  html.classList.add("themeReveal");
+  const cleanup = () => html.classList.remove("themeReveal");
+  document.startViewTransition(change).finished.then(cleanup, cleanup);
+}
+export function Landing({ children }: Readonly<{ children: ReactNode }>) {
   const sheet = useRef<HTMLDialogElement>(null);
   const [album, setAlbum] = useState<Album | null>(null);
   const [panel, setPanel] = useState("");
@@ -59,35 +85,7 @@ export function Landing({ children }: { children: ReactNode }) {
   const action = useCallback(
     (name: string, id = "") => {
       if (name === "theme") {
-        const el = document.querySelector(".hoppin");
-        if (!el) return;
-        const change = () => {
-          const dark = el.classList.toggle("dark");
-          el.querySelector("[data-act=theme]")?.setAttribute(
-            "aria-label",
-            dark ? "Light theme" : "Dark theme",
-          );
-          try {
-            localStorage.setItem("hoppin-theme", dark ? "dark" : "light");
-          } catch {}
-        };
-        const box = el
-          .querySelector("[data-act=theme]")
-          ?.getBoundingClientRect();
-        if (!motion() || !document.startViewTransition || !box) {
-          change();
-          return;
-        }
-        const html = document.documentElement;
-        if (html.classList.contains("themeReveal")) return;
-        html.style.setProperty(
-          "--point",
-          `${box.x + box.width / 2}px ${box.y + box.height / 2}px`,
-        );
-        html.classList.add("themeReveal");
-        document
-          .startViewTransition(change)
-          .finished.finally(() => html.classList.remove("themeReveal"));
+        toggleTheme();
         return;
       }
       if (name === "copyCode") {
@@ -234,7 +232,7 @@ export function Landing({ children }: { children: ReactNode }) {
               yet.
             </p>
             <label>
-              Room name
+              <span>Room name</span>
               <input
                 name="name"
                 maxLength={60}
@@ -243,7 +241,7 @@ export function Landing({ children }: { children: ReactNode }) {
               />
             </label>
             <label>
-              Room duration
+              <span>Room duration</span>
               <select
                 value={duration}
                 onChange={(e) => setDuration(+e.target.value)}
@@ -295,8 +293,7 @@ export function Landing({ children }: { children: ReactNode }) {
                 .trim()
                 .toLowerCase()
                 .split(/[/?#]/)
-                .filter(Boolean)
-                .pop();
+                .findLast(Boolean);
               if (!rooms.some((r) => r.code === code)) {
                 setError("Try a sample code such as sea729.");
                 return;
@@ -309,7 +306,7 @@ export function Landing({ children }: { children: ReactNode }) {
               access from the room owner.
             </p>
             <label>
-              Code or invitation link
+              <span>Code or invitation link</span>
               <input
                 name="code"
                 required
