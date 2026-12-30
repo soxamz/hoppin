@@ -6,10 +6,13 @@ planned for face grouping without taking ownership of that pipeline.
 """
 
 from .interfaces import FacePipeline, FaceRepository
+from .config import FaceModelConfig, FaceModelPaths
 from .types import FaceEmbedding, FaceMatch
 
 __all__ = [
     "FaceEmbedding",
+    "FaceModelConfig",
+    "FaceModelPaths",
     "FaceMatch",
     "FacePipeline",
     "FaceRepository",
