@@ -1,11 +1,22 @@
 "use client";
+import {
+  Add01Icon,
+  ArrowRight01Icon,
+  Folder01Icon,
+  QrCodeIcon,
+  ViewIcon,
+  ViewOffIcon,
+} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { authClient } from "@/lib/auth/client";
-import { Arrow, Mark, Picture } from "../landing/elements";
+import { Arrow } from "../landing/elements";
+import { Brand, Frame, Theme } from "../workspace/frame";
+import { Prints } from "./prints";
 import { readAccount, useAccount } from "./session";
-import "../landing/base.css";
+
 import "./access.css";
 
 const screens = {
@@ -17,43 +28,6 @@ const screens = {
   account: ["Your", "account.", ""],
 } as const;
 type Mode = keyof typeof screens;
-function Photo({ mode }: { mode: Mode }) {
-  const [exposure, setExposure] = useState(78);
-  const sunset = mode === "sign-up" || mode === "welcome";
-  return (
-    <figure className="lightTable">
-      <div
-        style={{
-          filter: `brightness(${0.18 + exposure / 95}) saturate(${exposure / 70})`,
-        }}
-      >
-        <Picture
-          id={sunset ? "x97" : "x91"}
-          large
-          alt={
-            sunset ? "Surfers riding a turquoise wave" : "Positano at sunset"
-          }
-        />
-      </div>
-      <figcaption>
-        <span>{sunset ? "Surf club" : "Italian summer"}</span>
-        <label>
-          Exposure{" "}
-          <input
-            aria-label="Photo exposure"
-            type="range"
-            min="0"
-            max="100"
-            value={exposure}
-            onChange={(e) => setExposure(e.target.valueAsNumber)}
-          />
-          <output>{exposure}%</output>
-        </label>
-      </figcaption>
-    </figure>
-  );
-}
-
 const emailSchema = z.email();
 function value(data: FormData, key: string) {
   return String(data.get(key) ?? "");
@@ -107,6 +81,7 @@ async function submit(mode: Mode, data: FormData) {
 }
 function Credentials({ mode }: { mode: Mode }) {
   const [resume, setResume] = useState(false);
+  const [length, setLength] = useState(0);
   const [visible, setVisible] = useState(false);
   const [sync, setSync] = useState(false);
   const [reset, setReset] = useState(false);
@@ -142,7 +117,7 @@ function Credentials({ mode }: { mode: Mode }) {
       }
       if (mode === "sign-up")
         location.replace(resume ? "/welcome?next=create" : "/welcome");
-      else location.replace(resume ? "/#resume" : "/#desk");
+      else location.replace(resume ? "/#resume" : "/dashboard");
       return "";
     },
     gcTime: 0,
@@ -219,6 +194,7 @@ function Credentials({ mode }: { mode: Mode }) {
             <input
               id="password"
               name="password"
+              onChange={(e) => setLength(e.target.value.length)}
               type={visible ? "text" : "password"}
               required
               autoComplete={signin ? "current-password" : "new-password"}
@@ -233,9 +209,20 @@ function Credentials({ mode }: { mode: Mode }) {
               aria-label={visible ? "Hide password" : "Show password"}
               onClick={() => setVisible(!visible)}
             >
-              {visible ? "Hide" : "Show"}
+              <HugeiconsIcon
+                icon={visible ? ViewOffIcon : ViewIcon}
+                size={19}
+              />
             </button>
           </div>
+        </div>
+      )}
+      {(signup || recovery) && length > 0 && (
+        <div className="passHint" data-ok={length >= 8}>
+          <span>
+            <i style={{ width: `${Math.min(100, length * 12.5)}%` }} />
+          </span>
+          {length >= 8 ? "Minimum length met" : `${8 - length} more to reach 8`}
         </div>
       )}
       {signin && (
@@ -254,8 +241,9 @@ function Credentials({ mode }: { mode: Mode }) {
         <Arrow />
       </button>
       <p>
-        {signin ? "New to Hoppin? " : ""}
+        {signin ? "New to Hoppin? " : signup ? "Already have an account? " : ""}
         <a
+          className="inlineLink"
           href={`${signin ? "/sign-up" : "/sign-in"}${resume ? "?next=create" : ""}`}
         >
           {signin ? "Create an account" : "Back to sign in"}
@@ -264,7 +252,15 @@ function Credentials({ mode }: { mode: Mode }) {
     </form>
   );
 }
-function Member({ name, email }: { name: string; email: string }) {
+function Member({
+  name,
+  email,
+  welcome,
+}: {
+  name: string;
+  email: string;
+  welcome: boolean;
+}) {
   const client = useQueryClient();
   const [resume, setResume] = useState(false);
   useEffect(
@@ -280,30 +276,40 @@ function Member({ name, email }: { name: string; email: string }) {
       location.replace("/");
     },
   });
+  const create = {
+    title: resume ? "Continue creating your room" : "Create a room",
+    icon: Add01Icon,
+    href: resume ? "/#resume" : "/dashboard#create",
+  };
+  const browse = { title: "My rooms", icon: Folder01Icon, href: "/dashboard" };
+  const join = {
+    title: "Join with a code",
+    icon: QrCodeIcon,
+    href: "/dashboard#join",
+  };
+  const choices = resume ? [create, browse, join] : [browse, create, join];
   return (
     <div className="member">
       <p>
-        {name} · {email}
+        {welcome
+          ? "Welcome, " +
+            name +
+            ". Explore the sample workspace or start a room on this device."
+          : email}
       </p>
-      <a href={resume ? "/#resume" : "/#create"}>
-        <strong>
-          {resume ? "Continue creating your room" : "Create a room"}
-        </strong>{" "}
-        <Arrow />
-      </a>
-      <a href="/#join">
-        <strong>Join with a code</strong> <Arrow />
-      </a>
-      <a href="/#desk">
-        <strong>Explore sample rooms</strong> <Arrow />
-      </a>
-      <p>Room creation and joining are previews. Your account is live.</p>
+      {choices.map((choice) => (
+        <a key={choice.href} href={choice.href}>
+          <HugeiconsIcon icon={choice.icon} size={21} />
+          <span>{choice.title}</span>
+          <HugeiconsIcon icon={ArrowRight01Icon} size={18} />
+        </a>
+      ))}
       <button
         type="button"
         disabled={logout.isPending}
         onClick={() => logout.mutate()}
       >
-        Sign out
+        {logout.isPending ? "Signing out…" : "Sign out"}
       </button>
       {logout.isError && <p role="alert">Couldn’t sign out. Please retry.</p>}
     </div>
@@ -312,27 +318,30 @@ function Member({ name, email }: { name: string; email: string }) {
 export function Access({ mode }: { mode: Mode }) {
   const account = useAccount();
   const privatePage = mode === "welcome" || mode === "account";
-  const showMember =
-    !account.isError && !!account.data && mode !== "reset-password";
-  const screen = showMember && mode !== "welcome" ? "account" : mode;
+  const member =
+    !account.isError && mode !== "reset-password" ? account.data : null;
+  const screen = member && mode !== "welcome" ? "account" : mode;
   const [title, accent] = screens[screen];
   return (
-    <div className="hoppin access dark" suppressHydrationWarning>
-      <script>{`try { if (localStorage.getItem("hoppin-theme") === "light") document.currentScript.parentElement.classList.remove("dark") } catch {}`}</script>
+    <Frame variant="access">
       <header>
-        <a className="logo" href="/">
-          <Mark />
-          Hoppin
-        </a>
-        {!showMember && (
-          <a href="/#join">
-            Join as a guest <Arrow />
-          </a>
-        )}
+        <Brand />
+        <div>
+          <Theme />
+          {member ? (
+            <a className="softLink" href="/dashboard">
+              My rooms <Arrow />
+            </a>
+          ) : (
+            <a className="softLink" href="/#join">
+              Join as a guest <Arrow />
+            </a>
+          )}
+        </div>
       </header>
       <main>
-        <Photo mode={screen} />
-        <section>
+        <Prints key={screen} mode={screen} />
+        <section className="entryPanel" aria-label="Account access">
           {account.isPending ? (
             <p aria-live="polite">Checking your session…</p>
           ) : (
@@ -340,22 +349,36 @@ export function Access({ mode }: { mode: Mode }) {
               <h1>
                 {title} <em>{accent}</em>
               </h1>
-              {showMember && account.data ? (
-                <Member {...account.data} />
+              {member ? (
+                <Member {...member} welcome={mode === "welcome"} />
               ) : privatePage ? (
-                <p>
-                  {account.isError
-                    ? "Account service unavailable."
-                    : "Sign in to continue."}{" "}
-                  <a href="/sign-in">Sign in</a>
-                </p>
+                <div className="member">
+                  <p>
+                    {account.isError
+                      ? "Account service unavailable."
+                      : "Sign in to continue."}
+                  </p>
+                  <a href="/sign-in">
+                    Sign in <Arrow />
+                  </a>
+                  <a href="/dashboard">
+                    Explore sample rooms <Arrow />
+                  </a>
+                </div>
               ) : (
-                <Credentials mode={mode} />
+                <>
+                  <Credentials mode={mode} />
+                  {mode === "sign-in" && (
+                    <a className="previewShortcut" href="/dashboard">
+                      Explore the sample workspace <Arrow />
+                    </a>
+                  )}
+                </>
               )}
             </>
           )}
         </section>
       </main>
-    </div>
+    </Frame>
   );
 }

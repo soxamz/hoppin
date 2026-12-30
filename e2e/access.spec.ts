@@ -88,6 +88,8 @@ test("sign-in errors, recovery and returning owner", async ({ page }) => {
   await page.getByText("Save password").click();
   await expect(page.getByText(/Password updated/)).toBeVisible();
   await credentials(page);
-  await expect(page.locator("#sheet")).toBeVisible();
-  await expect(page.getByText("Manage account")).toBeVisible();
+  await expect(page).toHaveURL(/dashboard$/);
+  await expect(
+    page.getByRole("link", { name: "Manage account" }),
+  ).toBeVisible();
 });

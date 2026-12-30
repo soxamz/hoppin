@@ -1,0 +1,125 @@
+html:has(.studio) {
+  scrollbar-gutter: auto;
+  background: #faf9f5;
+}
+html:has(.studio.dark) {
+  background: #070708;
+  color-scheme: dark;
+}
+.studio {
+  --panel: #fff;
+  --wash: #eeede7;
+  --mutedInk: #63635f;
+  --field: #f0efe9;
+  --depth: 0 8px 38px #2b20120d;
+  --edge: clamp(20px, 4.45vw, 100px);
+  min-height: 100svh;
+}
+.studio.dark {
+  --panel: #151517;
+  --paper: #070708;
+  --wash: #1a1a1e;
+  --field: #17171a;
+  --mutedInk: #aaaab2;
+  --depth: 0 10px 40px #0002;
+}
+.studio .logo {
+  display: inline-flex;
+  align-items: center;
+  font-size: 30px;
+}
+.studio .round {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: 50%;
+  background: var(--wash);
+  color: var(--ink);
+  transition:
+    color 0.24s,
+    background 0.24s;
+}
+.studio .round:hover {
+  background: var(--accent);
+  color: var(--blue);
+}
+.studio.dark .themeSwitch svg:last-child,
+.studio:not(.dark) .themeSwitch svg:first-child {
+  display: none;
+}
+.studio .themeSwitch svg {
+  animation: dialIn 0.4s var(--ease);
+}
+@keyframes dialIn {
+  from {
+    transform: rotate(-80deg) scale(0.65);
+  }
+}
+.studio .btn,
+.studio .softLink {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border-radius: 40px;
+  font-weight: 500;
+}
+.studio .softLink {
+  background: var(--wash);
+  padding: 0 18px;
+}
+.studio .softLink:hover {
+  background: var(--accent);
+  color: var(--blue);
+}
+.studio a {
+  text-decoration: none;
+}
+.studio button:focus-visible,
+.studio a:focus-visible {
+  outline-offset: 3px;
+}
+.studio .inlineLink {
+  color: var(--blue);
+  font-weight: 500;
+}
+.studio .inlineLink:hover {
+  text-decoration: underline;
+}
+@keyframes studioEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 600px) {
+  .studio .logo {
+    font-size: 25px;
+    gap: 4px;
+  }
+  .studio .logo svg {
+    width: 31px;
+    height: 30px;
+  }
+  .studio .round {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html .studio:is(.access, .workspace) :is(*, #viewer *),
+  html .studio *::before,
+  html .studio *::after {
+    animation: none;
+    transition: none;
+    scroll-behavior: auto;
+  }
+}
