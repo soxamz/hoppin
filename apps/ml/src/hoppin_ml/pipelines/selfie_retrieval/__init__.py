@@ -1,0 +1,23 @@
+"""Public interfaces for room-scoped selfie photo retrieval.
+
+Face detection and embedding generation are deliberately supplied by an
+adapter. This keeps the feature compatible with the shared face pipeline
+planned for face grouping without taking ownership of that pipeline.
+"""
+
+from .config import FaceModelConfig, FaceModelPaths
+from .interfaces import FacePipeline, FaceRepository
+from .types import FaceEmbedding, FaceMatch
+from .validation import ImageLimits, ImageValidationError, load_image
+
+__all__ = [
+    "FaceEmbedding",
+    "FaceModelConfig",
+    "FaceModelPaths",
+    "FaceMatch",
+    "FacePipeline",
+    "FaceRepository",
+    "ImageLimits",
+    "ImageValidationError",
+    "load_image",
+]
