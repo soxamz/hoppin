@@ -1,0 +1,797 @@
+:where(.hoppin) #viewer {
+  background: #101b33;
+  color: #fff;
+  max-height: none;
+  max-width: none;
+  width: 100vw;
+  height: 100dvh;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+:where(.hoppin) #viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  animation: fade 0.25s both;
+}
+:where(.hoppin) .screenBar,
+:where(.hoppin) .screenBar > div,
+:where(.hoppin) .dock {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+:where(.hoppin) .screenBar {
+  padding: 20px 24px;
+}
+:where(.hoppin) .screenBar .label {
+  min-width: 0;
+  flex: 1;
+}
+:where(.hoppin) .screenBar .label small {
+  color: #cddbf1;
+}
+:where(.hoppin) .screenBar .label strong {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+:where(.hoppin) .screenBar .btn,
+:where(.hoppin) #viewer .ico {
+  background: #ffffff16;
+  color: white;
+}
+:where(.hoppin) .screenBar .btn:hover,
+:where(.hoppin) #viewer .ico:hover {
+  background: #ffffff30;
+}
+:where(.hoppin) #media {
+  display: grid;
+  position: relative;
+  min-height: 0;
+  touch-action: pan-y;
+}
+:where(.hoppin) #media > .ico {
+  position: absolute;
+  top: 48%;
+  backdrop-filter: blur(9px);
+}
+:where(.hoppin) #media > [data-act="backFile"] {
+  left: 24px;
+}
+:where(.hoppin) #media > [data-act="nextFile"] {
+  right: 24px;
+}
+:where(.hoppin) .stageMedia {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+:where(.hoppin) .heroPic,
+:where(.hoppin) .stageMedia video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+:where(.hoppin) .heroPic {
+  cursor: zoom-in;
+}
+:where(.hoppin) .stageMedia.zoomed {
+  overflow: auto;
+  display: block;
+  touch-action: auto;
+}
+:where(.hoppin) .zoomed .heroPic {
+  width: 200%;
+  height: 200%;
+  cursor: zoom-out;
+}
+:where(.hoppin) .elapsed {
+  color: white;
+}
+:where(.hoppin) .stageMedia pre,
+:where(.hoppin) .stageMedia iframe {
+  background: white;
+  color: #213555;
+  position: absolute;
+  inset: 0;
+  width: min(84%, 720px);
+  margin: auto;
+  height: 100%;
+  border: none;
+}
+:where(.hoppin) .stageMedia pre {
+  padding: 6%;
+  font:
+    17px / 1.65 HoppinSans,
+    sans-serif;
+  white-space: pre-wrap;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+:where(.hoppin) .dock {
+  margin: auto;
+  max-width: 95vw;
+  padding: 31px 15px 25px;
+  gap: 8px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+:where(.hoppin) .mini {
+  height: 56px;
+  width: 46px;
+  flex: none;
+  border-radius: 8px;
+  background: #fff1;
+}
+:where(.hoppin) .mini img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+:where(.hoppin) .mini.selected {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+/* Trip artifacts use the same hit targets as the surrounding prints. */
+:where(.hoppin) .tripCard {
+  overflow: hidden;
+  cursor: pointer;
+}
+:where(.hoppin) .tripCard.extra .fileMark {
+  background: #15152eab;
+}
+:where(.hoppin) .leaf.tripCard .fileMark {
+  top: auto;
+  bottom: 6%;
+  background: #12192ba8;
+  font-size: clamp(7px, 0.65vw, 10px);
+  padding: 2px 4px;
+}
+:where(.hoppin) .leaf.tripCard.book::after {
+  width: 12%;
+}
+:where(.hoppin) .tripCard > * {
+  pointer-events: none;
+}
+:where(.hoppin) .tripCard .fileMark,
+:where(.hoppin) .clipMark b {
+  position: absolute;
+  right: 7%;
+  bottom: 8%;
+  padding: 4px 7px;
+  font:
+    520 11px / 1.1 HoppinSans,
+    sans-serif;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: rgba(10, 18, 36, 0.7);
+  border-radius: 6px;
+  z-index: 2;
+  font-variant-numeric: tabular-nums;
+}
+:where(.hoppin) .tripCard .fileMark {
+  top: 6%;
+  bottom: auto;
+  left: 6%;
+  right: auto;
+  font-size: 10px;
+  letter-spacing: 0.015em;
+  border-radius: 5px;
+  color: white;
+  background: #e54929;
+}
+:where(.hoppin) .tripCard.event .fileMark {
+  background: #252852;
+}
+:where(.hoppin) .tripCard.checklist .fileMark {
+  background: #2451bb;
+}
+:where(.hoppin) .tripCard.book::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 15%;
+  aspect-ratio: 1;
+  background: linear-gradient(
+    45deg,
+    #e5c083 6%,
+    #ffedb5 48%,
+    #b3cfe8 50%,
+    #d1e6f3
+  );
+  border-bottom-left-radius: 24%;
+  box-shadow: -2px 4px 7px #58422138;
+  transform-origin: top right;
+  transition: transform 0.32s var(--ease);
+  pointer-events: none;
+}
+:where(.hoppin) .print.book::after,
+:where(.hoppin) .mini.book::after {
+  display: none;
+}
+:where(.hoppin) .clipMark {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(transparent 55%, #0004);
+  display: grid;
+  place-items: center;
+}
+:where(.hoppin) .clipMark i {
+  width: clamp(29px, 22%, 52px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #101a2d61;
+  box-shadow:
+    inset 0 0 0 1px #fff8,
+    0 2px 10px #10132317;
+}
+:where(.hoppin) .clipMark i::before,
+:where(.hoppin) .mini.movie::after {
+  content: "";
+  display: block;
+  width: 33%;
+  aspect-ratio: 0.88;
+  background: white;
+  clip-path: polygon(6% 0, 100% 50%, 6% 100%);
+  margin-left: 8%;
+}
+:where(.hoppin) .leaf .clipMark b,
+:where(.hoppin) .leaf .fileMark {
+  font-size: clamp(8px, 0.7vw, 11px);
+  padding: 3px 5px;
+}
+:where(.hoppin) .leaf .clipMark b {
+  background: transparent;
+  text-shadow: 0 1px 4px #000;
+  right: 3%;
+  bottom: 3%;
+}
+:where(.hoppin) .print .clipMark {
+  inset: 5% 4% 20%;
+}
+:where(.hoppin) .print .clipMark b {
+  bottom: 5%;
+  right: 5%;
+  font-size: 9px;
+}
+:where(.hoppin) .print .fileMark {
+  left: 9%;
+  top: 8%;
+}
+:where(.hoppin) .squarePic.tripCard,
+:where(.hoppin) .leaf.tripCard {
+  cursor: pointer;
+}
+:where(.hoppin) .squarePic.tripCard.book,
+:where(.hoppin) .squarePic.tripCard.extra {
+  background: var(--mat, #fff1cb);
+}
+:where(.hoppin) .squarePic.media-citrus {
+  --mat: #124fb6;
+}
+:where(.hoppin) .squarePic.media-menu {
+  --mat: #ffebc3;
+}
+:where(.hoppin) .squarePic.media-split {
+  --mat: #a1e1c1;
+}
+:where(.hoppin) .squarePic.media-reef {
+  --mat: #003a51;
+}
+:where(.hoppin) .squarePic.media-preset {
+  --mat: #522059;
+}
+:where(.hoppin) .squarePic.tripCard.event {
+  background: #fa663e;
+}
+:where(.hoppin) .squarePic.tripCard.checklist {
+  background: #a7c8ee;
+}
+:where(.hoppin) .squarePic.tripCard.extra .fileMark {
+  bottom: 7%;
+  right: 6%;
+  top: auto;
+  left: auto;
+}
+:where(.hoppin) .squarePic.tripCard.checklist img.av {
+  left: auto;
+  right: 6%;
+}
+:where(.hoppin) .squarePic.tripCard:not(.movie) img:first-child {
+  object-fit: cover;
+}
+:where(.hoppin) .squarePic.tripCard[aria-hidden="false"] {
+  container-type: size;
+}
+@container (aspect-ratio > 1.46) {
+  :where(.hoppin) .squarePic.tripCard:not(.movie) img:first-child {
+    object-fit: contain;
+  }
+}
+@container (aspect-ratio < 0.96) {
+  :where(.hoppin) .squarePic.tripCard:not(.movie) img:first-child {
+    object-fit: contain;
+  }
+}
+:where(.hoppin) .scrubFrames {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100%, 144.445cqh);
+  height: max(100%, 69.231cqw);
+  background-size: 1200% 100%;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+:where(.hoppin) .scrubFrames.scrubbing {
+  opacity: 1;
+}
+:where(.hoppin) .scrubFrames.scrubbing + .clipMark::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #fff;
+  transform-origin: left;
+  transform: scaleX(var(--through, 0));
+}
+:where(.hoppin) .squarePic .clipMark i {
+  transition: opacity 0.2s;
+}
+:where(.hoppin) .scrubFrames.scrubbing + .clipMark i {
+  opacity: 0;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :where(.hoppin) .squarePic.book:hover:after,
+  :where(.hoppin) .squarePic.book:focus-visible:after {
+    transform: scale(1.42);
+  }
+}
+@media (max-width: 739px) {
+  :where(.hoppin) .squarePic .fileMark,
+  :where(.hoppin) .squarePic .clipMark b {
+    font-size: 9px;
+    padding: 3px 5px;
+  }
+  :where(.hoppin) .squarePic .clipMark b {
+    bottom: 7px;
+    right: 7px;
+  }
+  :where(.hoppin) .squarePic.tripCard .fileMark {
+    font-size: 8px;
+    padding: 3px 4px;
+    top: 4%;
+    left: 4%;
+  }
+  :where(.hoppin) .squarePic.tripCard.event img:first-child {
+    object-fit: contain;
+    object-position: 50% 100%;
+  }
+  :where(.hoppin) .squarePic.tripCard.event img.av {
+    left: auto;
+    right: 6%;
+  }
+  :where(.hoppin) .squarePic.tripCard.event img.av {
+    bottom: 22%;
+  }
+  :where(.hoppin) .leaf .clipMark i {
+    width: 25%;
+  }
+}
+/* Detail view and filmstrip. */
+:where(.hoppin) #viewer.showingFile :is(.heroPic, [data-act="zoom"]) {
+  display: none;
+}
+:where(.hoppin) #viewer .saveSample {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+:where(.hoppin) #viewer .mini.tripCard {
+  position: relative;
+}
+:where(.hoppin) .mini.movie::after {
+  width: 24%;
+  position: absolute;
+  left: 35%;
+  top: 34%;
+  filter: drop-shadow(0 2px 3px #000);
+}
+:where(.hoppin) .tripView {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  container-type: size;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+:where(.hoppin) .tripView.movie video {
+  width: 100%;
+  max-height: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+:where(.hoppin) .tripView.movie .loadingStill {
+  position: absolute;
+  width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  pointer-events: none;
+}
+:where(.hoppin) .tripView.movie p {
+  position: relative;
+  max-width: 30ch;
+  background: #1b2131;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 9px;
+}
+:where(.hoppin) .tripView.book {
+  align-content: center;
+  gap: 12px;
+}
+:where(.hoppin) .bookPages {
+  position: relative;
+  cursor: pointer;
+  width: min(84cqw, calc((100cqh - 60px) * 0.75), 640px);
+  aspect-ratio: 3 / 4;
+  perspective: 1200px;
+}
+:where(.hoppin) .bookPages img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  box-shadow: 0 15px 36px #0003;
+}
+:where(.hoppin) .bookPages img:last-child {
+  transform-origin: left;
+  transition:
+    transform 0.42s var(--ease),
+    opacity 0.23s;
+}
+:where(.hoppin) [data-page="0"] .bookPages img:last-child {
+  opacity: 0;
+  transform: rotateY(-50deg);
+  pointer-events: none;
+}
+:where(.hoppin) .turnPage,
+:where(.hoppin) .dayPass a {
+  min-height: 40px;
+  border-radius: 24px;
+  background: #ffffff18;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fff;
+  font:
+    480 14px HoppinSans,
+    sans-serif;
+  text-decoration: none;
+}
+:where(.hoppin) .turnPage:hover:not(:disabled) {
+  background: #fff3;
+  color: white;
+}
+:where(.hoppin) .dayPass {
+  width: min(79cqw, 360px);
+  background: #fff0d0;
+  color: #20244a;
+  border-radius: 21px;
+  overflow: hidden;
+  text-align: center;
+  align-self: safe center;
+}
+:where(.hoppin) .dayPass img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  margin-bottom: -2px;
+}
+:where(.hoppin) .dayPass > div {
+  background: #fff0d0;
+  position: relative;
+  padding: 8px 14px 20px;
+}
+:where(.hoppin) .dayPass h2 {
+  font-size: clamp(29px, 7cqw, 39px);
+}
+:where(.hoppin) .dayPass h2 em {
+  color: inherit;
+}
+:where(.hoppin) .dayPass p {
+  margin: 13px auto;
+  color: #474566;
+  font-size: 15px;
+}
+:where(.hoppin) .dayPass a {
+  background: #272957;
+  min-height: 44px;
+}
+:where(.hoppin) .dayPass small {
+  display: block;
+  font-size: 12px;
+  margin-top: 11px;
+  color: #676073;
+}
+:where(.hoppin) .packing {
+  background: #fff9e7;
+  border-radius: 9px;
+  color: #194094;
+  width: min(77cqw, 400px);
+  padding: clamp(18px, 5cqh, 38px) clamp(16px, 6cqw, 40px);
+  align-self: safe center;
+}
+:where(.hoppin) .packing h2 {
+  font: italic 400 clamp(38px, 8cqw, 59px) / 1.1 var(--hand);
+  letter-spacing: -0.03em;
+  margin: 4px 0 16px;
+}
+:where(.hoppin) .packing label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: clamp(41px, 8cqh, 55px);
+  box-shadow: inset 0 -1px #345da62b;
+  color: #173c84;
+  font-size: 16px;
+}
+:where(.hoppin) .packing input[type="checkbox"] {
+  margin: 0;
+  width: 20px;
+  height: 20px;
+  accent-color: #2057cc;
+  flex: none;
+  color-scheme: light;
+}
+:where(.hoppin) .packing label span {
+  position: relative;
+}
+:where(.hoppin) .packing label span::after {
+  content: "";
+  position: absolute;
+  top: 51%;
+  left: -3px;
+  right: -3px;
+  height: 1.5px;
+  background: #194094;
+  transform: scaleX(0) rotate(-2deg);
+  transform-origin: left;
+}
+:where(.hoppin) .packing input:checked + span {
+  color: #637493;
+}
+:where(.hoppin) .packing input:checked + span::after {
+  transform: scaleX(1) rotate(-2deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(.hoppin) .packing label span::after {
+    transition: transform 0.23s var(--ease);
+  }
+  :where(.hoppin) .dayPass > div {
+    animation: unfoldTicket 0.42s var(--ease);
+    transform-origin: top;
+  }
+}
+@keyframes unfoldTicket {
+  from {
+    transform: perspective(700px) rotateX(-65deg);
+    opacity: 0.3;
+  }
+}
+:where(.hoppin) .packing output,
+:where(.hoppin) .packing strong {
+  display: block;
+  font:
+    500 14px HoppinSans,
+    sans-serif;
+  color: #435f8d;
+}
+:where(.hoppin) .packing output {
+  margin-top: 22px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(.hoppin) .tripView:not(.movie) > :first-child {
+    animation: printReveal 0.33s var(--ease) both;
+  }
+}
+@keyframes printReveal {
+  from {
+    opacity: 0;
+    transform: translateY(7px) rotate(-1deg);
+  }
+}
+@container (height < 518px) {
+  :where(.hoppin) .dayPass img {
+    max-height: 41cqh;
+    object-position: 50% 41%;
+  }
+  :where(.hoppin) .dayPass p {
+    font-size: 14px;
+    margin: 8px auto;
+  }
+  :where(.hoppin) .packing label {
+    min-height: 39px;
+  }
+}
+@container (height < 340px) and (width > 480px) {
+  :where(.hoppin) .dayPass {
+    width: 76cqw;
+    display: grid;
+    grid-template-columns: 40% 60%;
+    align-items: center;
+  }
+  :where(.hoppin) .dayPass img {
+    max-height: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  :where(.hoppin) .dayPass > div {
+    padding: 10px;
+  }
+  :where(.hoppin) .dayPass h2 {
+    font-size: 26px;
+  }
+  :where(.hoppin) .packing {
+    width: 72cqw;
+    padding: 14px 22px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 14px;
+  }
+  :where(.hoppin) .packing h2 {
+    font-size: 30px;
+    margin-bottom: 6px;
+    grid-column: 1 / -1;
+  }
+  :where(.hoppin) .packing output {
+    margin-top: 12px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  :where(.hoppin) #viewer.showingFile .screenBar {
+    display: flex;
+    flex-wrap: nowrap;
+    padding: 4px 10px;
+  }
+  :where(.hoppin) #viewer.showingFile .screenBar > div {
+    width: auto;
+  }
+  :where(.hoppin) #viewer.showingFile .dock {
+    padding: 8px 12px;
+  }
+  :where(.hoppin) #viewer.showingFile .mini {
+    height: 34px;
+    width: 28px;
+  }
+}
+:where(.hoppin) .extraSheet {
+  width: min(78cqw, 375px);
+  align-self: safe center;
+  overflow: hidden;
+  color: #18224c;
+  background: #fff7e6;
+  border-radius: 18px;
+  font:
+    400 15px / 1.45 HoppinSans,
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+:where(.hoppin) .extraSheet > img {
+  width: 100%;
+  max-height: 39cqh;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+}
+:where(.hoppin) .extraSheet > div {
+  padding: 18px clamp(14px, 4cqw, 26px) 23px;
+}
+:where(.hoppin) .extraSheet h3 {
+  font:
+    400 26px / 1.1 HoppinDisplay,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 0 0 6px;
+}
+:where(.hoppin) .extraSheet p {
+  font: inherit;
+  color: inherit;
+  margin: 0 0 5px;
+}
+:where(.hoppin) .extraSheet p + h3 {
+  margin-top: 18px;
+}
+:where(.hoppin) .extraSheet a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 22px;
+  min-height: 44px;
+  color: white;
+  background: #222953;
+  margin-top: 18px;
+  font-weight: 500;
+  text-decoration: none;
+}
+:where(.hoppin) .extraSheet .pair,
+:where(.hoppin) .splitBy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding: 4px 0;
+}
+:where(.hoppin) .extraSheet strong {
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+:where(.hoppin) .extraSheet output {
+  display: block;
+  margin-top: 12px;
+  font-size: 17px;
+  color: #1b478e;
+  text-align: center;
+  user-select: text;
+}
+:where(.hoppin) .extraSheet select {
+  color-scheme: light;
+  min-height: 38px;
+  background: #ece4d4;
+  color: #1b244c;
+  border: 0;
+  padding: 6px;
+  border-radius: 10px;
+  width: auto;
+  font-size: 14px;
+}
+:where(.hoppin) .extraSheet .chips {
+  display: flex;
+  gap: 3px;
+}
+:where(.hoppin) .extraSheet .chips button {
+  height: 48px;
+  flex: 1;
+  border-radius: 7px;
+  transition: box-shadow 0.2s;
+}
+:where(.hoppin) .extraSheet .chips button[aria-pressed="true"] {
+  box-shadow:
+    inset 0 0 0 2px #18224c,
+    inset 0 0 0 5px #fff7e6;
+}
+@container (max-height: 335px) and (min-width: 480px) {
+  :where(.hoppin) .extraSheet {
+    width: 76cqw;
+    display: grid;
+    grid-template-columns: 42% 58%;
+    align-items: center;
+  }
+  :where(.hoppin) .extraSheet > img {
+    height: auto;
+    max-height: none;
+  }
+}

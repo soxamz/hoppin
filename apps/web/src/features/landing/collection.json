@@ -1,0 +1,384 @@
+{
+  "carousel": [
+    "x44",
+    "peaks",
+    "vows",
+    "palette",
+    "x64",
+    "metro",
+    "bloom",
+    "diary",
+    "x41",
+    "turtle",
+    "pins",
+    "shore",
+    "x4",
+    "kyoto",
+    "paper",
+    "night",
+    0,
+    "dusk",
+    "palms",
+    "contact",
+    "x57",
+    "stickers",
+    "summit",
+    "ceremony"
+  ],
+  "notes": [
+    ["x91", "Positano, Italy"],
+    ["guide", "Our itinerary"],
+    ["harbour", "Port of call"],
+    ["sail", "To Capri"]
+  ],
+  "sharedShots": [
+    "x19",
+    "citrus",
+    "surf",
+    "packlist",
+    "gold",
+    "reef",
+    "menu",
+    "x30",
+    "preset",
+    "plunge",
+    "split",
+    "x72"
+  ],
+  "walks": [
+    ["neon55", "Tokyo nights", "x75", "One more stop"],
+    ["tide84", "Surf club", "x97", "The last wave"],
+    ["dove87", "Lina & Theo", "x93", "The first dance"],
+    ["hike56", "Into the Alps", 3, "The long way home"]
+  ],
+  "keepsakes": {
+    "guide": {
+      "name": "Amalfi.pdf",
+      "label": "Amalfi travel guide",
+      "format": "PDF",
+      "type": "book"
+    },
+    "sail": {
+      "name": "Ferry to Capri.ics",
+      "label": "Ferry to Capri calendar invitation",
+      "format": "ICS",
+      "type": "event"
+    },
+    "packlist": {
+      "name": "Packing list.txt",
+      "label": "Packing checklist",
+      "format": "TXT",
+      "type": "checklist"
+    },
+    "surf": {
+      "name": "Salt water.mp4",
+      "label": "Salt water",
+      "format": "MP4",
+      "type": "movie",
+      "poster": "x47"
+    },
+    "gold": {
+      "name": "Golden hour.mp4",
+      "label": "Golden hour",
+      "format": "MP4",
+      "type": "movie",
+      "poster": "x74"
+    },
+    "palms": {
+      "label": "Island time",
+      "poster": "x17",
+      "name": "Island time.mp4",
+      "type": "movie",
+      "format": "MP4"
+    },
+    "summit": {
+      "label": "Higher ground",
+      "poster": "x61",
+      "name": "Higher ground.mp4",
+      "type": "movie",
+      "format": "MP4"
+    },
+    "night": {
+      "label": "After hours",
+      "poster": "x79",
+      "name": "After hours.mp4",
+      "type": "movie",
+      "format": "MP4"
+    },
+    "turtle": {
+      "label": "Into blue",
+      "poster": "x21",
+      "name": "Into blue.mp4",
+      "type": "movie",
+      "format": "MP4"
+    },
+    "metro": {
+      "label": "Last train",
+      "poster": "x15",
+      "name": "Last train.mp4",
+      "type": "movie",
+      "format": "MP4"
+    },
+    "vows": {
+      "label": "Just married",
+      "poster": "x60",
+      "name": "Just married.mp4",
+      "type": "movie",
+      "format": "MP4"
+    },
+    "harbour": {
+      "label": "Port of call",
+      "poster": "x96",
+      "name": "Port of call.mp4",
+      "type": "movie",
+      "format": "MP4"
+    },
+    "plunge": {
+      "label": "Take the leap",
+      "poster": "x33",
+      "name": "Take the leap.mp4",
+      "type": "movie",
+      "format": "MP4"
+    },
+    "peaks": {
+      "name": "Dolomites.pdf",
+      "label": "Dolomites · Trail notes",
+      "format": "PDF",
+      "type": "book",
+      "title": "Dolomites",
+      "section": "Trail notes",
+      "subtitle": "Our mornings in the mountains",
+      "entries": [
+        [
+          "First light",
+          "Meet on the terrace for coffee while the peaks turn pink."
+        ],
+        [
+          "By the lake",
+          "Bring a sketchbook. We’ll draw the reflection from the end of the jetty."
+        ],
+        ["Last stop", "Find the blue door in the village for apple cake."]
+      ]
+    },
+    "bloom": {
+      "name": "In bloom.pdf",
+      "label": "In bloom · Field journal",
+      "format": "PDF",
+      "type": "book",
+      "title": "In bloom",
+      "section": "Field journal",
+      "subtitle": "A pocket garden",
+      "entries": [
+        [
+          "Oleander",
+          "Three pink blossoms above the harbour wall. Sketch the long narrow leaves."
+        ],
+        [
+          "Jasmine",
+          "White stars at dusk. Follow the scent up the stone steps."
+        ],
+        [
+          "Poppies",
+          "Red petals on the path to the vineyard. Photograph them against the sky."
+        ]
+      ]
+    },
+    "shore": {
+      "name": "Tides.pdf",
+      "label": "Tides · Beach guide",
+      "format": "PDF",
+      "type": "book",
+      "title": "Tides",
+      "section": "Beach guide",
+      "subtitle": "Our favourite coves",
+      "entries": [
+        ["Pebble beach", "Come early for still water and a breakfast picnic."],
+        [
+          "The arch",
+          "Walk around the headland for the best view of the rocks."
+        ],
+        ["West beach", "Pack a blanket and watch the horizon turn gold."]
+      ]
+    },
+    "kyoto": {
+      "name": "Kyoto.pdf",
+      "label": "Kyoto · City walk",
+      "format": "PDF",
+      "type": "book",
+      "title": "Kyoto",
+      "section": "City walk",
+      "subtitle": "One slow afternoon",
+      "entries": [
+        ["The river", "Start at the bridge. Follow the water past the cafés."],
+        [
+          "The market",
+          "Share a skewer of rice dumplings and find a postcard for home."
+        ],
+        [
+          "The lanes",
+          "Look for paper lanterns and the little shop selling blue ceramics."
+        ]
+      ]
+    },
+    "dusk": {
+      "name": "Blue hour.pdf",
+      "label": "Blue hour · Photo brief",
+      "format": "PDF",
+      "type": "book",
+      "title": "Blue hour",
+      "section": "Photo brief",
+      "subtitle": "A roll of film after sunset",
+      "entries": [
+        [
+          "Reflections",
+          "Find a window facing the sky. Frame the street in its reflection."
+        ],
+        [
+          "Motion",
+          "Follow one passing bicycle as the lights streak behind it."
+        ],
+        [
+          "Portraits",
+          "Use a shop window for soft light. Take a picture of each other."
+        ]
+      ]
+    },
+    "ceremony": {
+      "name": "Us, always.pdf",
+      "label": "Us, always · Order of events",
+      "format": "PDF",
+      "type": "book",
+      "title": "Us, always",
+      "section": "Order of events",
+      "subtitle": "Lina & Theo",
+      "entries": [
+        [
+          "4.00 pm",
+          "Gather in the courtyard. Choose a flower and sign the guest book."
+        ],
+        [
+          "5.00 pm",
+          "Join us under the olive trees for our vows and a group photo."
+        ],
+        [
+          "7.30 pm",
+          "Dinner in the garden, cake on the terrace and dancing until late."
+        ]
+      ]
+    },
+    "citrus": {
+      "name": "Limone.pdf",
+      "label": "Limone · Lemon granita",
+      "format": "PDF",
+      "type": "book",
+      "title": "Limone",
+      "section": "Lemon granita",
+      "subtitle": "A recipe for six",
+      "entries": [
+        [
+          "Ingredients",
+          "Four lemons, 120 g sugar, 500 ml water and a sprig of mint."
+        ],
+        [
+          "Make the syrup",
+          "Warm the sugar and water until clear. Cool, then stir in lemon juice and zest."
+        ],
+        [
+          "Freeze",
+          "Pour into a shallow tray. Scrape with a fork every half hour until fluffy. Serve with mint."
+        ]
+      ]
+    },
+    "menu": {
+      "name": "A tavola.pdf",
+      "label": "A tavola · Dinner menu",
+      "format": "PDF",
+      "type": "book",
+      "title": "A tavola",
+      "section": "Dinner menu",
+      "subtitle": "Our long table by the sea",
+      "entries": [
+        [
+          "To share",
+          "Rosemary focaccia, grilled peaches, basil and ripe tomatoes."
+        ],
+        [
+          "From the kitchen",
+          "Handmade pasta with lemon, zucchini and fresh ricotta."
+        ],
+        [
+          "One more bite",
+          "Almond cake with apricots, followed by tiny cups of espresso."
+        ]
+      ]
+    },
+    "reef": {
+      "name": "Below.pdf",
+      "label": "Below · Dive log",
+      "format": "PDF",
+      "type": "book",
+      "title": "Below",
+      "section": "Dive log",
+      "subtitle": "A morning under water",
+      "entries": [
+        ["The shallows", "Silver fish moved in one ribbon above the sand."],
+        [
+          "The reef",
+          "Counted three kinds of sea stars and a tiny crab hiding under a ledge."
+        ],
+        [
+          "Back on shore",
+          "Mira drew the route. Eli marked the spot where we saw the octopus."
+        ]
+      ]
+    },
+    "palette": {
+      "name": "Riviera.gpl",
+      "label": "Riviera",
+      "format": "GPL",
+      "type": "extra"
+    },
+    "diary": {
+      "name": "Travel journal.md",
+      "label": "Travel journal",
+      "format": "MD",
+      "type": "extra"
+    },
+    "pins": {
+      "name": "Bay of Naples.kml",
+      "label": "Bay of Naples",
+      "format": "KML",
+      "type": "extra"
+    },
+    "paper": {
+      "name": "Paper crane.svg",
+      "label": "Paper crane",
+      "format": "SVG",
+      "type": "extra"
+    },
+    "contact": {
+      "name": "Casa Luna.vcf",
+      "label": "Casa Luna",
+      "format": "VCF",
+      "type": "extra"
+    },
+    "stickers": {
+      "name": "Travel stamps.zip",
+      "label": "Travel stamps",
+      "format": "ZIP",
+      "type": "extra"
+    },
+    "split": {
+      "name": "Trip expenses.csv",
+      "label": "Trip expenses",
+      "format": "CSV",
+      "type": "extra"
+    },
+    "preset": {
+      "name": "Sunset camera.json",
+      "label": "Sunset camera",
+      "format": "JSON",
+      "type": "extra"
+    }
+  }
+}

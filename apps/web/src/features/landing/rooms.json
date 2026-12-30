@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Italian summer",
+    "code": "sea729",
+    "photos": [
+      "x91",
+      "x33",
+      "x44",
+      "x64",
+      "x17",
+      "x19",
+      "x97",
+      "x57",
+      "x31",
+      "x74",
+      "x96",
+      7
+    ]
+  },
+  {
+    "name": "Into the Alps",
+    "code": "hike56",
+    "photos": [0, "x61", 3, 1, 20, "x11", 21, 37]
+  },
+  {
+    "name": "Lina & Theo",
+    "code": "dove87",
+    "photos": ["x60", 12, 13, "x93", 11, 14, "x41", "x19"]
+  },
+  {
+    "name": "Night swim",
+    "code": "band72",
+    "photos": ["x65", 31, 32, "x79", "x8", "x101", 30, 33]
+  },
+  {
+    "name": "Studio visits",
+    "code": "arch20",
+    "photos": [17, 16, 18, 19, 36]
+  },
+  {
+    "name": "Surf club",
+    "code": "tide84",
+    "photos": ["x47", "x70", "x30", "x21", 34, "x97", 22]
+  },
+  {
+    "name": "Tokyo nights",
+    "code": "neon55",
+    "photos": ["x75", "x15", 30, "x101", "x4"]
+  }
+]

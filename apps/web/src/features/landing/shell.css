@@ -1,0 +1,142 @@
+.hoppin {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  overflow-x: clip;
+}
+.hoppin .skip {
+  z-index: 999;
+}
+.hoppin.dark .nightIcon,
+.hoppin:not(.dark) .dayIcon {
+  display: none;
+}
+.hoppin dialog {
+  border: 0;
+  margin: auto;
+  padding: 0;
+  max-height: none;
+}
+.hoppin dialog::backdrop {
+  background: #0008;
+}
+.hoppin #sheet {
+  width: min(440px, 92vw);
+  max-height: 90svh;
+  overflow: auto;
+  padding: 28px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 25px;
+  box-shadow: var(--pop);
+}
+.hoppin #sheet .dismiss {
+  float: right;
+  font-size: 24px;
+}
+.hoppin #sheet h2 {
+  font-size: 38px;
+  margin: 4px 0 20px;
+}
+.hoppin #sheet :is(nav, form),
+.hoppin .draft {
+  display: grid;
+  gap: 14px;
+  margin-block: 18px;
+}
+.hoppin #sheet nav button {
+  justify-content: start;
+  min-height: 40px;
+  gap: 14px;
+}
+.hoppin #sheet nav button svg {
+  margin-left: auto;
+}
+.hoppin #sheet nav img {
+  height: 42px;
+  width: 48px;
+  border-radius: 9px;
+}
+.hoppin #sheet :is(input, select) {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  min-height: 46px;
+  margin-top: 6px;
+  padding: 10px 14px;
+  color: var(--ink);
+}
+.hoppin #sheet .btn {
+  width: 100%;
+}
+.hoppin #sheet a {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--blue);
+}
+.hoppin #sheet p {
+  font-size: 15px;
+}
+.hoppin .draft {
+  background: var(--secondary);
+  padding: 14px;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.hoppin .notice:not(:empty) {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 200;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 24px;
+  padding: 12px 22px;
+}
+.hoppin .bookPages {
+  display: block;
+}
+.hoppin #viewer .heroPic {
+  max-width: none;
+}
+.hoppin #viewer .screenBar {
+  min-width: 0;
+}
+.hoppin #viewer .screenBar > div {
+  margin-left: auto;
+}
+.hoppin #viewer .ico {
+  z-index: 3;
+}
+.hoppin .extraSheet img,
+.hoppin .dayPass img {
+  height: auto;
+}
+.hoppin #viewer .stageMedia.zoomed {
+  transform: scale(1.8);
+}
+.hoppin .skyTime .dialset .heroBtn span {
+  display: inline;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hoppin *,
+  .hoppin *::before,
+  .hoppin *::after {
+    transition-duration: 0s;
+    animation-duration: 0s;
+  }
+}
+
+.hoppin fieldset.whirl {
+  margin: 0;
+}
+.hoppin fieldset {
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+}
+html:has(.hoppin.dark) {
+  background: black;
+  color-scheme: dark;
+}
