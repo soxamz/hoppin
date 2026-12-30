@@ -9,10 +9,14 @@
 | legacy_auth.* | Historical local credentials and sessions preserved by migration 0001. The application does not use them. |
 | rooms | Internal UUID and unique human-facing code. Temporary rooms require a deadline later than creation. Permanent rooms require an owner and no deadline. |
 | room_members | Either an account ID or a hashed guest credential with expiry. Roles are admin, contributor or viewer. Room ownership lives on rooms. |
+| room_activity | Room-scoped, host-only event text and timestamps. Deleted with the room. |
+| room_attempts | Hashed limiter keys, counts and one-minute deadlines. Expired rows are pruned when new windows open. |
 | asset_objects | Physical object and flexible JSON metadata. SHA-256 is null until verified, then unique within its room. |
 | assets | Logical upload, original filename and optional uploader. Composite foreign keys keep uploader and object in the same room. |
 | processing_jobs | Unique object and kind, attempt count, timestamps and state. The current executable kind is sha256. |
 | faces | Reserved room-scoped 128-dimensional vectors and model ID. No feature currently writes these. |
+
+Migration 0002 adds a cover index, member display names, access states and per-member pins. A signed-in host has both a matching owner_id and an active membership. A guest host holds an active admin grant in an ownerless temporary room. Admission starts pending. Revocation keeps a tombstone until room deletion so an old grant cannot be reused.
 
 The effective access predicate starts with `status = 'active' AND (expires_at IS NULL OR expires_at > now())`. It must also require valid membership or verified ownership and the action-specific permission. Database constraints do not implement application authorization.
 
@@ -25,4 +29,4 @@ Asset object keys follow `rooms/{room UUID}/objects/{object UUID}/original`. Use
 3. Run `bun run db:check`, then `bun run db:migrate` on a local database. Validate a clean install and changes to existing data. Review the Python queries in `tasks.py`.
 4. Include snapshots, journal and SQL in the same change. Never rewrite an applied migration. Prefer additive changes and a forward fix. Coordinate removal of old columns across both applications.
 
-Future migrations should accompany the features they support. Upload sessions, quotas, variants, near-duplicate groups, activity history and processing consent are still pending.
+Future migrations should accompany the features they support. Upload sessions, quotas, variants, near-duplicate groups and processing consent are still pending.

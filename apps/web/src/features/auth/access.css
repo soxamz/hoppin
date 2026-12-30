@@ -397,3 +397,24 @@
     font-size: 23px;
   }
 }
+
+.guestEntry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+@media (max-width: 460px) {
+  .guestEntry {
+    gap: 6px;
+  }
+  .guestEntry a svg {
+    display: none;
+  }
+  .guestEntry a.softLink {
+    font-size: 12px;
+    padding: 0 9px;
+  }
+  .access .logo {
+    font-size: 25px;
+  }
+}

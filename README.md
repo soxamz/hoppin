@@ -1,8 +1,10 @@
 # Hoppin
 
-Private rooms for sharing photos, videos and documents. The product builds on [Sharengo](https://github.com/soxamz/sharengo). Temporary sharing is the default. Account owners will also be able to keep rooms permanently.
+Private rooms for sharing photos, videos and documents. The product builds on [Sharengo](https://github.com/soxamz/sharengo). Temporary sharing is the default. Signed-in owners can also keep rooms permanently.
 
-**Current stage — working infrastructure.** The web home page, Neon Auth email/password API, internal processing API, signed S3 transfers, exact duplicate worker and scheduled cleanup run locally. The gallery, room creation, public upload flow and learned models are still planned. See [delivery status](docs/roadmap.md) before choosing a task.
+**Current stage — private rooms and invitations.** Start in [My rooms](http://localhost:3000/rooms) as a guest or [sign in](http://localhost:3000/sign-in) for persistent ownership. Run `bun run db:migrate` against your isolated development branch after pulling. Open the invitation in a separate browser profile to test admission. Localhost links and QR codes point to the current device.
+
+The landing page and /preview use sample content. The internal processing API, signed S3 transfers, duplicate worker and scheduled cleanup run locally. Public uploads, the private gallery and learned models are still planned. See [delivery status](docs/roadmap.md) before choosing a task.
 
 ## Run locally
 

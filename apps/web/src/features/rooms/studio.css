@@ -1,0 +1,777 @@
+.roomStudio {
+  padding-bottom: 42px;
+}
+.roomStudio main {
+  max-width: 1340px;
+}
+.roomStudio .btn,
+.liveDesk .btn {
+  border-radius: 36px;
+  min-height: 48px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+.makeRoom {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  align-items: center;
+  gap: 6%;
+  min-height: calc(100svh - 144px);
+}
+.postScene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 32px;
+  min-height: 490px;
+  height: clamp(500px, 76svh, 820px);
+  background: #272331;
+  container-type: size;
+}
+.sceneColor {
+  position: absolute;
+  inset: -15%;
+  width: 130%;
+  height: 130%;
+  filter: blur(54px) saturate(1.2);
+  opacity: 0.8;
+  z-index: -2;
+  animation: studioEnter 0.65s var(--ease);
+}
+.postScene:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #fff1, #0c12315c 70%, #080c28ba);
+  z-index: -1;
+}
+.souvenir {
+  background: #fffaf0;
+  width: min(70cqw, 64cqh);
+  color: #18336d;
+  rotate: -6deg;
+  border-radius: 2.6%;
+  padding: 2.6%;
+  box-shadow:
+    0 3px 4px #10133026,
+    0 26px 54px #0a0e294f;
+  transition: rotate 0.6s var(--ease);
+  margin-bottom: 9cqh;
+  animation: studioEnter 0.65s var(--ease);
+}
+.souvenir:hover {
+  rotate: -3deg;
+}
+.souvenirPicture {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 1.5%;
+  background: #202946;
+}
+.souvenirPicture img {
+  width: 100%;
+  height: 100%;
+  animation: develop 0.65s var(--ease);
+}
+@keyframes develop {
+  from {
+    opacity: 0.4;
+    transform: scale(1.07);
+  }
+}
+.inkSeal {
+  position: absolute;
+  top: 5%;
+  right: 5%;
+  background: #2654ed;
+  border: 1px dashed #fffc;
+  box-shadow: 0 0 0 4px #2654ed;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 15%;
+  aspect-ratio: 1;
+  color: white;
+  rotate: 12deg;
+}
+.inkSeal svg {
+  width: 68%;
+  height: auto;
+}
+.souvenirLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5%;
+  padding: 5% 1% 2%;
+  font-size: clamp(11px, 2.2cqw, 16px);
+}
+.souvenirLabel em {
+  color: #254eca;
+  font-size: clamp(24px, 6.8cqw, 54px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.24;
+  padding-inline: 3px;
+}
+.souvenirLabel span {
+  flex: none;
+}
+.sceneControls {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  position: absolute;
+  bottom: 4%;
+  color: white;
+  font-size: 13px;
+}
+.sceneControls button {
+  width: 40px;
+  height: 40px;
+  border-radius: 100%;
+  background: #17162166;
+  color: white;
+}
+.sceneControls button:hover:not(:disabled) {
+  color: white;
+  background: #171621ad;
+}
+.sceneControls span {
+  text-align: center;
+  min-width: 104px;
+}
+.roomFields {
+  width: min(100%, 435px);
+  display: grid;
+  gap: 22px;
+  margin: auto;
+  animation: studioEnter 0.5s var(--ease);
+}
+.roomFields h1,
+.awaitRoom h1 {
+  font-size: clamp(46px, 4.65vw, 68px);
+  margin-bottom: 9px;
+}
+.roomFields label,
+.roomFields legend {
+  font-size: 15px;
+  font-weight: 480;
+  display: grid;
+  gap: 9px;
+}
+.roomFields input,
+.inviteSlip input {
+  border-radius: 16px;
+  padding: 0 17px;
+  min-height: 52px;
+  width: 100%;
+  min-width: 0;
+  background: var(--field);
+  font-size: 16px;
+}
+.roomFields input:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--blue);
+}
+.roomFields fieldset {
+  min-width: 0;
+}
+.periodChoice {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 4px;
+  background: var(--field);
+  margin-top: 10px;
+  position: relative;
+  isolation: isolate;
+  border-radius: 24px;
+}
+.periodChoice span {
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  background: var(--ink);
+  width: calc(25% - 2px);
+  border-radius: 23px;
+  transition: transform 0.44s var(--ease);
+  z-index: -1;
+}
+.periodChoice button {
+  min-height: 38px;
+  font-size: 13px;
+  border-radius: 28px;
+}
+.periodChoice button[aria-pressed="true"]:not(:disabled) {
+  color: var(--paper);
+}
+.privacyLine {
+  width: 100%;
+  font-size: 15px;
+  min-height: 38px;
+}
+.privacyLine i {
+  background: var(--wash);
+  margin-left: auto;
+  width: 46px;
+  height: 27px;
+  border-radius: 16px;
+  position: relative;
+  transition: background 0.26s;
+}
+.privacyLine i:after {
+  content: "";
+  height: 21px;
+  width: 21px;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 5px #0002;
+  transition: transform 0.3s var(--ease);
+}
+.privacyLine[aria-checked="true"] i {
+  background: #2852ed;
+}
+.privacyLine[aria-checked="true"] i:after {
+  transform: translateX(19px);
+}
+.pinLine {
+  animation: studioEnter 0.32s var(--ease);
+  margin-top: 10px;
+}
+.roomStudio p {
+  font-size: 14px;
+}
+.roomStudio [role="alert"],
+.liveDesk [role="alert"] {
+  color: var(--destructive);
+}
+.roomFields .btn {
+  min-height: 52px;
+  font-size: 16px;
+}
+.letterPocket {
+  width: min(70cqw, 69cqh);
+  aspect-ratio: 1.5;
+  position: relative;
+  rotate: -7deg;
+  background: #1234a5;
+  border-radius: 6% / 9%;
+  margin-top: 21%;
+  box-shadow: 0 24px 50px #02082c77;
+  animation: studioEnter 0.7s var(--ease);
+}
+.letterPocket:before {
+  content: "";
+  position: absolute;
+  inset: -48% 0 82%;
+  clip-path: polygon(0 76%, 50% 0, 100% 76%, 100% 100%, 0 100%);
+  background: #1234a5;
+}
+.entrySlip,
+.letterFront {
+  position: absolute;
+  display: grid;
+  place-items: center;
+}
+.entrySlip {
+  inset: -32% 7% 10%;
+  padding-bottom: 24%;
+  color: #244de0;
+  background: #fffaf0;
+  border-radius: 5%;
+  rotate: 4deg;
+  animation: unseal 1s var(--ease);
+  transition: translate 0.4s var(--ease);
+  font-size: min(3.8cqw, 3.8cqh);
+}
+.entrySlip svg {
+  width: 1.6em;
+  height: auto;
+}
+.entrySlip em {
+  font-size: 2.45em;
+  color: #244de0;
+}
+.entrySlip span {
+  letter-spacing: 0.13em;
+}
+.letterPocket:hover .entrySlip {
+  translate: 0 -6%;
+}
+@keyframes unseal {
+  from {
+    translate: 0 34%;
+    rotate: 0deg;
+  }
+}
+.letterFront {
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.letterPocket:after {
+  content: "";
+  position: absolute;
+  top: 38%;
+  left: 42%;
+  width: 16%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fffaf0;
+  box-shadow: 0 4px 9px #0004;
+}
+.letterFront svg {
+  position: absolute;
+  width: 10%;
+  color: #2751e3;
+  height: auto;
+  top: 43%;
+  z-index: 2;
+}
+.letterFront:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    from 54deg at 50% 46%,
+    #385bdb,
+    #143dcc 25%,
+    #315cf1 25%,
+    #254ee7 46%,
+    #1d43bf 46%,
+    #5279f9
+  );
+  clip-path: polygon(0 0, 50% 45%, 100% 0, 100% 100%, 0 100%);
+}
+.awaitRoom {
+  min-height: 70svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+  gap: 20px;
+}
+.awaitRoom > div {
+  color: var(--blue);
+  background: var(--accent);
+  padding: 22px;
+  border-radius: 100%;
+}
+.mailBeat {
+  animation: mailPulse 2.4s ease-out infinite;
+}
+@keyframes mailPulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--accent);
+  }
+  100% {
+    box-shadow: 0 0 0 34px transparent;
+  }
+}
+.openedRoom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(285px, 30%);
+  align-items: start;
+  gap: clamp(32px, 6vw, 98px);
+  padding-top: 3vh;
+  animation: studioEnter 0.55s var(--ease);
+}
+.openedRoom[data-owner="false"] {
+  grid-template-columns: minmax(0, 880px);
+  justify-content: center;
+}
+.roomPanorama {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  align-items: end;
+  padding: clamp(24px, 3vw, 46px);
+  min-height: clamp(250px, 38vh, 460px);
+  color: white;
+  border-radius: 26px;
+  overflow: hidden;
+}
+.roomPanorama img,
+.roomPanorama:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.roomPanorama:after {
+  content: "";
+  background:
+    linear-gradient(transparent 4%, #1019316b 42%, #080c20e6),
+    linear-gradient(25deg, #070c22a6, transparent 72%);
+  z-index: -1;
+}
+.roomPanorama h1 {
+  font-size: clamp(42px, 5vw, 72px);
+  margin-top: 8px;
+}
+.roomPanorama .pinAction,
+.liveTile .pinAction {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #0d102175;
+  color: white;
+  backdrop-filter: blur(10px);
+  border-radius: 50%;
+  width: 39px;
+  height: 39px;
+}
+.roomPanorama .pinAction:hover,
+.liveTile .pinAction:hover {
+  color: white;
+  background: #1847dc;
+}
+.inviteSlip {
+  position: sticky;
+  top: 32px;
+  background: #fff9e9;
+  color: #15274c;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  border-radius: 24px;
+  box-shadow: 0 16px 45px #20170213;
+  padding: 24px;
+  rotate: 1.8deg;
+  transition: rotate 0.5s var(--ease);
+  overflow: hidden;
+  margin: 4px;
+}
+.inviteSlip:hover,
+.inviteSlip:focus-within {
+  rotate: 0deg;
+}
+.inviteSlip p {
+  color: #455573;
+  text-align: center;
+  max-width: 25ch;
+}
+.inviteSlip input {
+  color: #182b53;
+  background: white;
+}
+.inviteSlip > svg {
+  border-radius: 14px;
+}
+.slipTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #254fe5;
+  width: 100%;
+  font: italic 400 31px / 1.1 var(--hand);
+  margin-bottom: 6px;
+}
+.ticketTear {
+  position: relative;
+  width: calc(100% + 48px);
+  height: 20px;
+  background:
+    radial-gradient(circle at left, var(--paper) 10px, transparent 11px),
+    radial-gradient(circle at right, var(--paper) 10px, transparent 11px);
+}
+.ticketTear:after {
+  content: "";
+  position: absolute;
+  inset: 50% 18px 0;
+  border-top: 2px dashed #daccac;
+}
+.inviteSlip .btn {
+  width: 100%;
+}
+.inviteSlip .roomCode {
+  font-size: 23px;
+  letter-spacing: 0.11em;
+  font-weight: 500;
+}
+.inviteSlip > span {
+  font-size: 13px;
+  min-height: 18px;
+}
+.liveTabs,
+.accessActions,
+.who,
+.personRow,
+.roomHistory > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.liveTabs {
+  margin: 26px 0 12px;
+}
+.liveTabs button,
+.accessActions select {
+  padding: 11px 16px;
+  border-radius: 24px;
+  color: var(--mutedInk);
+}
+.liveTabs button[aria-pressed="true"],
+.accessActions select {
+  color: var(--ink);
+  background: var(--wash);
+}
+.liveTabs button.inlineLink {
+  color: var(--blue);
+  margin-left: auto;
+}
+.personRow,
+.roomHistory > div {
+  justify-content: space-between;
+  padding: 14px 0;
+  animation: studioEnter 0.35s var(--ease);
+  overflow-wrap: anywhere;
+}
+.who {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.who .userDot {
+  flex: none;
+}
+.who svg {
+  width: 23px;
+}
+.who small {
+  display: block;
+}
+.personRow .softLink,
+.accessActions select {
+  min-height: 38px;
+  padding: 8px 13px;
+  font-size: 13px;
+}
+.removePerson {
+  color: var(--destructive);
+  min-height: 40px;
+}
+.roomBody > .removePerson {
+  margin-top: 32px;
+}
+.roomBody > p {
+  margin: 16px 0;
+}
+.guestNote {
+  margin-top: 28px;
+  display: grid;
+  gap: 12px;
+}
+.roomStudio dialog {
+  background: var(--panel);
+  color: var(--ink);
+  width: min(92vw, 430px);
+  margin: auto;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: var(--depth);
+}
+.roomStudio dialog[open] {
+  display: grid;
+  gap: 20px;
+  animation: studioEnter 0.35s var(--ease);
+}
+.roomStudio dialog::backdrop {
+  background: #0908199c;
+  backdrop-filter: blur(6px);
+}
+.roomStudio dialog h2 {
+  font-size: 38px;
+}
+.roomStudio dialog .btn {
+  background: #bd2b41;
+}
+@media (max-width: 880px) {
+  .makeRoom {
+    gap: 4%;
+    grid-template-columns: 1fr 1.05fr;
+  }
+  .postScene {
+    min-height: 410px;
+    height: 62svh;
+  }
+  .souvenir {
+    width: 74cqw;
+  }
+  .openedRoom {
+    gap: 22px;
+  }
+}
+@media (max-width: 740px) {
+  .makeRoom,
+  .openedRoom {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: min(100%, 520px);
+    margin: auto;
+    align-items: stretch;
+    padding-top: 3px;
+  }
+  .roomFields {
+    gap: 16px;
+    width: 100%;
+  }
+  .roomFields h1 {
+    font-size: 43px;
+    margin: 0;
+  }
+  .periodChoice button {
+    font-size: clamp(11px, 3.1vw, 13px);
+  }
+  .postScene {
+    height: clamp(178px, 28svh, 250px);
+    min-height: 0;
+    border-radius: 20px;
+  }
+  .souvenir {
+    width: min(48cqw, 80cqh);
+    padding: 2%;
+    margin: 0;
+  }
+  .souvenirLabel {
+    font-size: 9px;
+  }
+  .souvenirLabel em {
+    font-size: 17px;
+  }
+  .sceneControls {
+    width: 100%;
+    justify-content: space-between;
+    top: 0;
+    bottom: 0;
+    padding: 0 4%;
+  }
+  .sceneControls span {
+    position: absolute;
+    clip-path: inset(100%);
+  }
+  .arrival {
+    height: clamp(138px, 22svh, 200px);
+  }
+  .letterPocket {
+    margin-top: 8cqh;
+    width: 83cqh;
+  }
+  .inviteSlip {
+    position: static;
+    rotate: 0deg;
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    padding: 18px;
+    gap: 10px 14px;
+    justify-items: center;
+  }
+  .slipTop,
+  .ticketTear {
+    display: none;
+  }
+  .inviteSlip > svg {
+    width: clamp(98px, 29vw, 150px);
+    height: auto;
+    grid-row: 1 / 4;
+  }
+  .inviteSlip .roomCode {
+    font-size: 18px;
+  }
+  .inviteSlip p {
+    font-size: 12px;
+  }
+  .inviteSlip .btn {
+    min-height: 38px;
+    font-size: 13px;
+    padding: 0 10px;
+  }
+  .inviteSlip > span {
+    min-height: 0;
+  }
+  .inviteSlip input {
+    grid-column: 1 / -1;
+  }
+  .roomPanorama {
+    min-height: 196px;
+  }
+  .roomBody {
+    display: contents;
+  }
+  .roomPanorama {
+    order: -2;
+  }
+  .inviteSlip {
+    order: -1;
+  }
+  .liveTabs,
+  .roomBody > p,
+  .roomBody > .removePerson,
+  .guestNote {
+    margin: 0;
+  }
+  .personRow {
+    padding: 0;
+  }
+  .accessActions {
+    gap: 9px;
+  }
+  .liveTabs {
+    gap: 0;
+  }
+  .liveTabs button {
+    padding: 10px 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roomStudio * {
+    transition: none;
+    animation: none;
+  }
+}
+
+.roomStudio .roomPanorama .pinAction {
+  color: white;
+  background: #10142091;
+}
+.roomStudio .roomPanorama .pinAction[aria-pressed="true"] {
+  background: #284efa;
+}
+.roomStudio .roomPanorama .pinAction:hover {
+  background: #1743d0;
+}
+@media (max-width: 740px) {
+  .arrival .letterPocket {
+    margin-top: 18cqh;
+    width: 76cqh;
+  }
+  .souvenir {
+    width: min(48cqw, 75cqh);
+  }
+}
+
+.inviteSlip .localNotice {
+  grid-column: 1 / -1;
+  color: #475673;
+  font-size: 12px;
+  text-align: center;
+  order: 5;
+}
+@media (max-width: 740px) {
+  .inviteSlip > span {
+    grid-column: 1 / -1;
+  }
+}

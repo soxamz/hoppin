@@ -35,6 +35,7 @@ export const rooms = pgTable(
     status: roomStatus().notNull().default("active"),
     expiresAt: time("expires_at"),
     pinHash: text("pin_hash"),
+    cover: integer().notNull().default(0),
     createdAt: created(),
   },
   (t) => [
@@ -59,9 +60,14 @@ export const roomMembers = pgTable(
     guestTokenHash: text("guest_token_hash").unique(),
     expiresAt: time("expires_at"),
     role: text().notNull(),
+    displayName: text("display_name").notNull().default("Guest"),
+    access: text().notNull().default("active"),
+    pinnedAt: time("pinned_at"),
     createdAt: created(),
   },
   (t) => [
+    check("member_access", sql`${t.access} in ('pending','active','revoked')`),
+    index("member_user").on(t.userId),
     unique().on(t.roomId, t.userId),
     unique().on(t.roomId, t.id),
     check(
@@ -156,4 +162,25 @@ export const faces = pgTable(
     }).onDelete("cascade"),
     index("faces_room_model").on(t.roomId, t.model),
   ],
+);
+
+export const roomActivity = pgTable(
+  "room_activity",
+  {
+    id: id(),
+    roomId: roomId(),
+    message: text().notNull(),
+    createdAt: created(),
+  },
+  (t) => [index("room_timeline").on(t.roomId, t.createdAt)],
+);
+
+export const roomAttempts = pgTable(
+  "room_attempts",
+  {
+    key: text().primaryKey(),
+    attempts: integer().notNull(),
+    until: time("until").notNull(),
+  },
+  (t) => [index("attempt_expiry").on(t.until)],
 );

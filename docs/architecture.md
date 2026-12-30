@@ -19,7 +19,7 @@ flowchart LR
 
 ## What runs today
 
-The web app proxies managed Neon Auth and exposes account, liveness and readiness routes. The database and its Auth URL belong to the same Neon branch. Upstash Redis provides a short-lived cache with a mandatory environment-specific key prefix. CI runs credential-free tests by default, with an opt-in isolated Neon integration run. A server-only service registry constructs clients lazily, so rendering the home page does not need a database. FastAPI checks service credentials before waking the worker. The [smoke test](../scripts/smoke.ts) acts as a synthetic trusted uploader while room and upload routes are under development.
+The web app proxies managed Neon Auth and exposes account, room, liveness and readiness routes. The database and its Auth URL belong to the same Neon branch. Upstash Redis provides a short-lived cache with a mandatory environment-specific key prefix. CI runs credential-free tests by default, with an opt-in isolated Neon integration run. A server-only service registry constructs clients lazily, so rendering the home page does not need a database. FastAPI checks service credentials before waking the worker. The [smoke test](../scripts/smoke.ts) acts as a synthetic trusted uploader while upload routes are under development.
 
 1. The test inserts an expiring room, signs distinct object keys and uploads identical synthetic bytes. It checks object sizes and rejects anonymous reads.
 2. One PostgreSQL transaction per upload creates the object row, logical asset and queued job. The client sends the job ID to FastAPI after commit. Repeated sends are intentional.

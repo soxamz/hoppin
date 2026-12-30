@@ -6,6 +6,11 @@ const user = {
   email: "mira@example.com",
   emailVerified: true,
 };
+test.beforeEach(async ({ context }) => {
+  await context.route("**/api/rooms", (route) =>
+    route.fulfill({ json: { rooms: [], events: [] } }),
+  );
+});
 async function credentials(page: Page) {
   await page.locator("input[name=email]").fill(user.email);
   await page.locator("input[name=password]").fill("example-only");

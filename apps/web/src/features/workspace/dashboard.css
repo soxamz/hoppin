@@ -1031,3 +1031,51 @@
 .deskTitle small {
   overflow-wrap: anywhere;
 }
+
+.liveDesk .coverGroup {
+  display: block;
+}
+.liveDesk .coverGroup img {
+  object-fit: cover;
+}
+.liveDesk .pendingDraft {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  background: var(--accent);
+  padding: 22px;
+  border-radius: 21px;
+  margin: 0 0 32px;
+}
+.pendingDraft > div {
+  min-width: 0;
+  margin-right: auto;
+}
+.pendingDraft h3 {
+  font-size: 30px;
+}
+.pendingDraft p {
+  font-size: 14px;
+}
+.liveDesk .changeFeed > p {
+  font-size: 14px;
+  margin-top: 16px;
+}
+.liveDesk .deskTitle .btn {
+  border-radius: 30px;
+}
+.liveDesk .deskTools {
+  margin-bottom: 18px;
+}
+.liveDesk .changeFeed a > span {
+  overflow-wrap: anywhere;
+}
+.liveDesk .changeFeed a > small {
+  flex: none;
+}
+@media (max-width: 470px) {
+  .liveDesk .deskHead nav a {
+    padding: 12px 10px;
+  }
+}

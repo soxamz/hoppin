@@ -283,6 +283,8 @@ function Member({
       client.clear();
       try {
         sessionStorage.removeItem("hoppin-room-name");
+        sessionStorage.removeItem("hoppin-room-options");
+        sessionStorage.removeItem(`hoppin:draft:${id}:options`);
         sessionStorage.removeItem(`hoppin:draft:${id}`);
       } catch {}
       notifySessionChange();
@@ -325,7 +327,14 @@ export function Access({ mode }: { mode: Mode }) {
     <Frame variant="access">
       <header>
         <Brand />
-        <Theme />
+        <div className="guestEntry">
+          <Theme />
+          {mode === "sign-in" && (
+            <a className="softLink" href="/rooms">
+              Continue as guest <Arrow />
+            </a>
+          )}
+        </div>
       </header>
       <main>
         <Prints mode={mode} />

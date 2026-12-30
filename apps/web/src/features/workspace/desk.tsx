@@ -2,6 +2,7 @@ import {
   Clock01Icon,
   FavouriteIcon,
   Folder01Icon,
+  PinIcon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useEffect, useState } from "react";
@@ -48,9 +49,11 @@ export function useRoute() {
 
 export function DeskHead({
   owner,
+  live = false,
   active,
 }: {
   owner?: string;
+  live?: boolean;
   active: string;
 }) {
   return (
@@ -63,8 +66,11 @@ export function DeskHead({
             href={`#${key}`}
             aria-current={active === key ? "page" : undefined}
           >
-            <HugeiconsIcon icon={icon} size={18} />
-            {name}
+            <HugeiconsIcon
+              icon={live && key === "favorites" ? PinIcon : icon}
+              size={18}
+            />
+            {live && key === "favorites" ? "Pinned" : name}
           </a>
         ))}
       </nav>
