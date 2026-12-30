@@ -1,0 +1,2682 @@
+:where(.hoppin) .study {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 84px 1fr 74px;
+  min-height: 690px;
+  height: 100svh;
+  overflow: hidden;
+  --edge: clamp(28px, 4.7vw, 96px);
+  background: var(--paper);
+}
+:where(.hoppin) .labHead,
+:where(.hoppin) .guide {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  margin: 0;
+  padding: 0 var(--edge);
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto 1fr;
+}
+:where(.hoppin) .labHead > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+:where(.hoppin) .labHead > div {
+  gap: 12px;
+  justify-self: end;
+}
+:where(.hoppin) .labHead > .logo,
+:where(.hoppin) .guide > button:first-child {
+  justify-self: start;
+}
+:where(.hoppin) .labHead .pill {
+  font-size: 14px;
+  gap: 9px;
+}
+:where(.hoppin) .labHead .logo {
+  font-size: 30px;
+}
+:where(.hoppin) .guide {
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  color: var(--sub);
+}
+:where(.hoppin) .guide > button {
+  font-size: 14px;
+}
+:where(.hoppin) .guide > button:last-child {
+  justify-self: end;
+}
+:where(.hoppin) .stage {
+  position: relative;
+  width: 100%;
+  display: grid;
+  align-items: center;
+  min-height: 0;
+}
+:where(.hoppin) .story {
+  position: relative;
+  z-index: 4;
+  pointer-events: none;
+}
+:where(.hoppin) .story h1 {
+  font: 400 clamp(72px, min(7vw, 11.7svh), 148px) / 0.99 var(--display);
+  letter-spacing: -0.064em;
+  animation: labEnter 0.77s var(--ease) both;
+}
+:where(.hoppin) .story em {
+  display: inline-block;
+  line-height: 0.97;
+  letter-spacing: -0.022em;
+  white-space: nowrap;
+  padding-right: 0.06em;
+  animation: labEnter 0.88s 0.07s var(--ease) both;
+}
+:where(.hoppin) .story p {
+  font:
+    400 clamp(16px, 1.22vw, 21px) / 1.48 HoppinSans,
+    sans-serif;
+  letter-spacing: -0.023em;
+  max-width: 38ch;
+  margin-top: clamp(21px, 3.1svh, 38px);
+  text-wrap: balance;
+  animation: labEnter 0.9s 0.12s var(--ease) both;
+}
+:where(.hoppin) .story > div {
+  display: flex;
+  gap: 11px;
+  margin-top: clamp(24px, 3.55svh, 42px);
+  animation: labEnter 0.93s 0.17s var(--ease) both;
+}
+:where(.hoppin) .story .btn {
+  pointer-events: auto;
+  min-height: 51px;
+  border-radius: 28px;
+  padding: 0 22px;
+  font-size: 15px;
+  gap: 12px;
+}
+:where(.hoppin) .story .heroBtn {
+  gap: 23px;
+}
+@keyframes labEnter {
+  from {
+    opacity: 0;
+    translate: 0 19px;
+  }
+}
+:where(.hoppin) .orbit .stage {
+  justify-items: center;
+}
+:where(.hoppin) .orbit .story {
+  text-align: center;
+  padding-bottom: 1.5vh;
+}
+:where(.hoppin) .orbit .story h1 {
+  font-size: clamp(58px, min(6.3vw, 10svh), 126px);
+}
+:where(.hoppin) .orbit .story p {
+  margin-inline: auto;
+  max-width: 37ch;
+}
+:where(.hoppin) .orbit .story > div {
+  justify-content: center;
+}
+:where(.hoppin) .whirl {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  isolation: isolate;
+}
+:where(.hoppin) .leaf {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  will-change: transform;
+  cursor: grab;
+  display: block;
+  border-radius: 7%;
+  box-shadow:
+    0 7px 18px -8px #33220f45,
+    0 1px 3px -2px #46281840;
+}
+:where(.hoppin) .leaf[hidden] {
+  display: none;
+}
+:where(.hoppin) .whirl:not(.loaded) {
+  opacity: 0;
+  pointer-events: none;
+}
+:where(.hoppin) .whirl.loaded {
+  opacity: 1;
+}
+:where(.hoppin) .whirl .leaf {
+  background-image: var(--orbit-sheet);
+  background-size: 600% 400%;
+  background-repeat: no-repeat;
+}
+:where(.hoppin) .whirl:not(.grabbing) .leaf {
+  cursor: zoom-in;
+}
+:where(.hoppin) .grabbing,
+:where(.hoppin) .grabbing * {
+  cursor: grabbing;
+}
+:where(.hoppin) .screen,
+:where(.hoppin) .fadeFilm {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+:where(.hoppin) .screen {
+  z-index: -1;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: ew-resize;
+  overflow: hidden;
+}
+:where(.hoppin) .fadeFilm {
+  background:
+    linear-gradient(0deg, #080e17cf, #080e1720 60%, #080e1777),
+    linear-gradient(90deg, #1012157d, transparent 74%);
+}
+:where(.hoppin) .readout button {
+  border: 1px solid #ffffff54;
+  box-shadow: none;
+  background: #27272430;
+  backdrop-filter: blur(18px);
+}
+:where(.hoppin) .readout button:hover {
+  background: #fff3;
+}
+:where(.hoppin) .readout,
+:where(.hoppin) .readout > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+:where(.hoppin) .readout {
+  margin-bottom: 15px;
+}
+:where(.hoppin) .readout > div {
+  gap: 10px;
+}
+:where(.hoppin) .readout button {
+  border-radius: 50%;
+  width: 39px;
+  height: 39px;
+}
+:where(.hoppin) .count {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  margin-left: 6px;
+}
+:where(.hoppin) .filmLabel em {
+  color: #fff;
+  font-size: 34px;
+}
+:where(.hoppin) .filmLabel span {
+  font-size: 14px;
+  border-left: 1px solid #fff6;
+  padding-left: 14px;
+  margin-left: 4px;
+}
+:where(.hoppin) .mailArt {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.12;
+  max-width: 79svh;
+  justify-self: center;
+  perspective: 1100px;
+
+  user-select: none;
+}
+:where(.hoppin) .letter {
+  position: absolute;
+  top: 42%;
+  width: 70%;
+  height: 50%;
+  left: 15%;
+  border-radius: 10px;
+  background: linear-gradient(#1d3eaa, #557ffd);
+  transform: rotate(-7deg);
+  transition: transform 0.48s var(--ease);
+  box-shadow:
+    0 1px 2px #05163a55,
+    0 4px 8px #221b3626,
+    0 32px 44px -17px #332c484a;
+  container-type: inline-size;
+  isolation: isolate;
+}
+:where(.hoppin) .flap {
+  position: absolute;
+  width: 100%;
+  height: 86%;
+  top: 0.4%;
+  left: 0;
+  transform-origin: top;
+  transform: perspective(1000px) rotateX(179.9deg);
+  transition:
+    transform 0.37s 0s var(--ease),
+    z-index 0s 0.15s;
+  z-index: -1;
+  filter: drop-shadow(0 1px 1px #0003);
+}
+:where(.hoppin) .flap > div {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 6%, 53% 91%, 50% 92%, 47% 91%, 0 6%);
+  background: linear-gradient(4deg, #4b70ef 0%, #193eab);
+}
+:where(.hoppin) .paperFront {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  border-radius: inherit;
+  overflow: hidden;
+  background: linear-gradient(30deg, #113cce, #6788ff);
+  clip-path: polygon(0 0, 47% 55%, 52% 55%, 100% 0, 100% 100%, 0 100%);
+}
+:where(.hoppin) .paperFront:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(-36deg, #3154cc 50%, #7f99ff);
+  clip-path: polygon(100% 0, 100% 100%, 28% 100%);
+}
+:where(.hoppin) .paperFront:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(172deg, #6386ff, #214de0);
+  clip-path: polygon(0% 99%, 48% 46%, 52% 46%, 100% 99%, 100% 100%, 0 100%);
+}
+:where(.hoppin) .mailArt .paperFront,
+:where(.hoppin) .mailArt .flap,
+:where(.hoppin) .mailArt .letter,
+:where(.hoppin) .mailArt .print {
+  backface-visibility: hidden;
+  will-change: transform;
+}
+:where(.hoppin) .mailArt .flap {
+  backface-visibility: visible;
+  filter: none;
+}
+:where(.hoppin) .mailArt .letter:not(.folding):not(.closed) {
+  transition: transform 0.22s ease-out;
+}
+:where(.hoppin) .mailArt .letter {
+  transform: rotate(-7deg);
+}
+:where(.hoppin) .whirl {
+  transition:
+    translate 0.28s ease-out,
+    opacity 0.22s ease-out;
+}
+:where(.hoppin) .prints {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  touch-action: pan-y;
+}
+:where(.hoppin) .print {
+  width: 57%;
+  height: 110%;
+  position: absolute;
+  top: -65%;
+  left: 21%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-items: stretch;
+  justify-content: start;
+  padding: 2cqw;
+  background: #fffdf6;
+  border-radius: 1.2cqw;
+  box-shadow:
+    0 3px 9px #351d1836,
+    0 1px 2px #0003;
+  transform-origin: 50% 90%;
+  transform: translate(calc(var(--shift) * 14%), calc(var(--deep) * 7%))
+    rotate(calc(6deg + var(--shift) * 12deg));
+  transition:
+    transform 0.435s var(--ease),
+    scale 0.34s var(--ease);
+  cursor: grab;
+  overflow: hidden;
+}
+:where(.hoppin) .print img {
+  height: 83%;
+  pointer-events: none;
+  object-position: center 53%;
+}
+:where(.hoppin) .print span {
+  font: italic 400 6cqw / 1.5 var(--hand);
+  color: #323859;
+}
+:where(.hoppin) .letter.closed .print {
+  transform: translateY(48%) scale(0.73);
+  pointer-events: none;
+  transition-delay: 0s;
+  rotate: 0deg;
+}
+:where(.hoppin) .letter.closed .flap {
+  transform: perspective(1000px) rotateX(0deg);
+  transition-delay: 0.2s, 0.35s;
+  z-index: 14;
+}
+:where(.hoppin) .closed .flap > div {
+  background: linear-gradient(#4773ff, #204ac8);
+}
+:where(.hoppin) .letter.folding:not(.closed) .print {
+  transition-delay: 0.24s, 0s;
+}
+:where(.hoppin) .seal {
+  position: absolute;
+  z-index: 19;
+  left: 42%;
+  top: 47%;
+  border-radius: 50%;
+  width: 16%;
+  aspect-ratio: 1;
+  box-shadow:
+    0 3px 8px #09195a61,
+    0 1px 1px #0004,
+    inset 0 2px 2px #fff;
+  background: #fffcf1;
+  color: #264ddf;
+  transition:
+    translate 0.37s var(--ease),
+    rotate 0.44s var(--ease),
+    scale 0.5s var(--ease);
+}
+:where(.hoppin) .seal svg {
+  width: 55%;
+  height: auto;
+}
+:where(.hoppin) .seal:before {
+  position: absolute;
+  inset: 7%;
+  content: "";
+  border-radius: inherit;
+  border: 1px dashed #254fe260;
+}
+:where(.hoppin) .closed .seal {
+  translate: 0 58%;
+}
+:where(.hoppin) .postmark {
+  position: absolute;
+  z-index: 17;
+  right: 4%;
+  bottom: 4%;
+  width: 25%;
+  color: #dde3ff;
+  rotate: 8deg;
+}
+:where(.hoppin) .postmark svg {
+  width: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+:where(.hoppin) .postmark text {
+  font:
+    500 15px HoppinSans,
+    sans-serif;
+  stroke: none;
+  fill: currentColor;
+}
+:where(.hoppin) .address {
+  position: absolute;
+  z-index: 17;
+  left: 7%;
+  bottom: 9%;
+  font: italic 400 8cqw / 1 var(--hand);
+  color: #fff;
+}
+:where(.hoppin) .address span {
+  font:
+    400 2.9cqw / 1.3 HoppinSans,
+    sans-serif;
+  display: block;
+  margin-top: 5%;
+}
+
+@media (max-width: 1060px) {
+  :where(.hoppin) .study {
+    --edge: 3.6vw;
+  }
+  :where(.hoppin) .story .btn {
+    padding: 0 16px;
+    gap: 9px;
+    font-size: 14px;
+  }
+  :where(.hoppin) .study .pill svg {
+    display: none;
+  }
+  :where(.hoppin) .orbit .story h1 {
+    font-size: min(7.6vw, 9.4svh);
+  }
+}
+@media (max-width: 900px) {
+  :where(.hoppin) .labHead .pill {
+    padding-right: 12px;
+    font-size: 13px;
+  }
+  :where(.hoppin) .labHead > div {
+    gap: 5px;
+  }
+  :where(.hoppin) .story .btn {
+    font-size: 13px;
+    padding: 0 13px;
+    min-height: 46px;
+  }
+  :where(.hoppin) .story p {
+    max-width: 34ch;
+  }
+  :where(.hoppin) .orbit .story p {
+    max-width: 32ch;
+  }
+  :where(.hoppin) .orbit .story h1 {
+    font-size: 8vw;
+  }
+  :where(.hoppin) .guide > button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 739px) {
+  :where(.hoppin) .study {
+    grid-template-rows: 112px 1fr 56px;
+    --edge: 5vw;
+    min-height: 720px;
+  }
+  :where(.hoppin) .labHead {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 62px 50px;
+  }
+  :where(.hoppin) .labHead .logo {
+    font-size: 24px;
+    gap: 3px;
+  }
+  :where(.hoppin) .labHead .logo svg {
+    width: 30px;
+  }
+  :where(.hoppin) .labHead .pill {
+    min-height: 36px;
+    padding: 3px 12px 3px 3px;
+  }
+  :where(.hoppin) .labHead .pill img {
+    width: 28px;
+    height: 28px;
+  }
+  :where(.hoppin) .labHead .ico {
+    min-height: 36px;
+    height: 36px;
+    width: 36px;
+  }
+  :where(.hoppin) .story h1,
+  :where(.hoppin) .orbit .story h1 {
+    font-size: min(12.8vw, 8.05svh, 69px);
+    line-height: 1.05;
+  }
+  :where(.hoppin) .orbit .story h1 {
+    font-size: min(13.8vw, 7.25svh);
+  }
+  :where(.hoppin) .story p,
+  :where(.hoppin) .orbit .story p {
+    font-size: 15px;
+    line-height: 1.43;
+    max-width: 34ch;
+    margin: 18px auto 0;
+    text-align: center;
+  }
+  :where(.hoppin) .story > div {
+    justify-content: center;
+    gap: 8px;
+    margin-top: 21px;
+  }
+  :where(.hoppin) .story .btn {
+    font-size: 13px;
+    min-height: 46px;
+    padding: 0 13px;
+    gap: 7px;
+  }
+  :where(.hoppin) .story .btn svg {
+    width: 16px;
+  }
+  :where(.hoppin) .orbit .story {
+    padding: 0;
+  }
+  :where(.hoppin) .guide {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    font-size: 13px;
+  }
+  :where(.hoppin) .guide > button {
+    display: none;
+  }
+  :where(.hoppin) .mailArt {
+    grid-row: 2;
+    grid-column: 1;
+    max-width: min(92vw, 47svh, 470px);
+    width: 100%;
+  }
+
+  :where(.hoppin) .address {
+    text-align: left;
+  }
+  :where(.hoppin) .readout {
+    margin-bottom: 13px;
+  }
+  :where(.hoppin) .readout > div {
+    gap: 6px;
+  }
+  :where(.hoppin) .readout button {
+    width: 34px;
+    height: 34px;
+  }
+  :where(.hoppin) .filmLabel em {
+    font-size: 24px;
+  }
+  :where(.hoppin) .filmLabel span {
+    display: none;
+  }
+  :where(.hoppin) .count {
+    font-size: 12px;
+    margin-left: 3px;
+  }
+}
+@media (max-width: 365px) {
+  :where(.hoppin) .story .btn {
+    padding: 0 11px;
+    font-size: 12px;
+  }
+  :where(.hoppin) .story p,
+  :where(.hoppin) .orbit .story p {
+    max-width: 31ch;
+    font-size: 14px;
+  }
+  :where(.hoppin) .labHead .pill {
+    font-size: 12px;
+  }
+}
+@media (min-width: 740px) and (max-height: 800px) {
+  :where(.hoppin) .orbit .story h1 {
+    font-size: min(6.2vw, 9.1svh);
+  }
+  :where(.hoppin) .orbit .story p,
+  :where(.hoppin) .story > div {
+    margin-top: 20px;
+  }
+  :where(.hoppin) .orbit .story p {
+    font-size: 16px;
+  }
+}
+:where(.hoppin) .orbit .whirl {
+  clip-path: inset(-10px 0 -10px);
+  mask-image: linear-gradient(transparent, #000 5%, #000 95%, transparent);
+}
+@keyframes develop {
+  from {
+    opacity: 0.4;
+  }
+}
+:where(.hoppin) .letter.closed .print {
+  transform: translateY(60%) scale(0.69);
+}
+@media (max-width: 739px) {
+  :where(.hoppin) .orbit .whirl {
+    mask-image: none;
+  }
+}
+@media (max-width: 739px) and (max-height: 725px) {
+  :where(.hoppin) .study {
+    min-height: 625px;
+    grid-template-rows: 104px 1fr 48px;
+  }
+  :where(.hoppin) .story p {
+    margin-top: 14px;
+  }
+  :where(.hoppin) .story > div {
+    margin-top: 16px;
+  }
+  :where(.hoppin) .orbit .story p {
+    max-width: 31ch;
+  }
+  :where(.hoppin) .orbit .story h1 {
+    font-size: 12.2vw;
+  }
+
+  :where(.hoppin) .story .btn {
+    min-height: 43px;
+  }
+}
+
+:where(.hoppin) .study.orbit .whirl {
+  clip-path: inset(-15px 0);
+  mask-image: none;
+}
+:where(.hoppin) .orbit .leaf:focus-visible {
+  z-index: 25;
+}
+:where(.hoppin) .letter .confetti {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.5cqw;
+  height: 2.7cqw;
+  border-radius: 3px;
+  z-index: 30;
+  pointer-events: none;
+}
+
+:where(.hoppin) .mailArt.packed .letter {
+  transform: translateY(-29%) rotate(-5deg);
+}
+:where(.hoppin) .letter:not(.closed) .flap {
+  filter: none;
+}
+@media (max-width: 739px) {
+  :where(.hoppin) .mailArt.packed .letter {
+    transform: translateY(-22%) rotate(-5deg);
+  }
+}
+:where(.hoppin) .letter.closed .print {
+  transform: translateY(44%) scale(0.66);
+}
+@media (max-width: 739px) and (max-height: 725px) {
+  :where(.hoppin) .orbit .story h1 {
+    font-size: min(12.2vw, 50px);
+  }
+}
+@media (min-width: 740px) and (max-width: 990px) and (max-height: 740px) {
+  :where(.hoppin) .orbit .story h1 {
+    font-size: 7vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.hoppin) .study * {
+    animation: none;
+    transition: none;
+  }
+}
+/* A short press and ripple on the real seal keeps the automatic cue aligned
+   with the hit target at every envelope size. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(.hoppin) .seal.pressCue {
+    animation: stampPress 0.39s cubic-bezier(0.22, 0.76, 0.3, 1);
+  }
+  :where(.hoppin) .seal.pressCue::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 1.6px #fff9e9,
+      0 0 12px 3px #c3ddff85;
+    animation: stampRipple 0.48s 0.07s ease-out both;
+  }
+  :where(.hoppin) .letter.folding + .gestureNote {
+    animation: mailHint 0.62s ease both;
+  }
+  :where(.hoppin) .letter.folding:not(.closed) .print {
+    transition-delay: calc(0.12s + var(--deep) * 0.031s), 0s;
+  }
+}
+@keyframes stampPress {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.075);
+  }
+  39% {
+    transform: scale(0.86);
+  }
+  69% {
+    transform: scale(1.055);
+  }
+}
+@keyframes stampRipple {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  17% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.92);
+  }
+}
+@keyframes mailHint {
+  0%,
+  55% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+:where(.hoppin) .tourLinks {
+  display: flex;
+  gap: 34px;
+}
+:where(.hoppin) .labHead [data-act="tourMenu"] {
+  display: none;
+}
+:where(.hoppin) .tourIn h2 {
+  font-size: clamp(56px, 5.5vw, 102px);
+  line-height: 1.04;
+  letter-spacing: -0.056em;
+}
+:where(.hoppin) .tourIn h2 em {
+  font-size: 1.13em;
+}
+:where(.hoppin) .tourIn p {
+  font-size: clamp(16px, 1.25vw, 22px);
+  line-height: 1.52;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(.hoppin) .tourIn.arrived h2,
+  :where(.hoppin) .tourIn.arrived .intro p,
+  :where(.hoppin) .tourIn.arrived .tryCode {
+    animation: labEnter 0.85s var(--ease) backwards;
+  }
+  :where(.hoppin) .tourIn.arrived .intro p {
+    animation-delay: 0.1s;
+  }
+  :where(.hoppin) .tourIn.arrived .tryCode {
+    animation-delay: 0.18s;
+  }
+}
+:where(.hoppin) #how.postStep,
+:where(.hoppin) .questions {
+  width: min(85%, 1490px);
+  margin: auto;
+  padding: clamp(90px, 10vw, 196px) 0;
+  display: grid;
+  grid-template-columns: 45% 55%;
+  align-items: center;
+  gap: 0;
+}
+:where(.hoppin) .postStep .intro {
+  padding-left: 2vw;
+}
+:where(.hoppin) .intro p {
+  max-width: 34ch;
+  margin: 28px 0 29px;
+}
+:where(.hoppin) .letterArea {
+  width: 100%;
+  position: relative;
+}
+:where(.hoppin) .letterArea .mailArt {
+  width: 100%;
+  max-width: 100%;
+}
+:where(.hoppin) .postStep .gestureNote {
+  right: 2%;
+}
+:where(.hoppin) .tryCode {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+:where(.hoppin) .tryCode button:first-child {
+  border-radius: 13px;
+  box-shadow: var(--shadow);
+  padding: 15px 17px;
+  font-size: 15px;
+  gap: 9px;
+  background: var(--card);
+}
+:where(.hoppin) .tryCode strong {
+  color: var(--blue);
+  font-weight: 480;
+}
+:where(.hoppin) .tryCode button:first-child:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+:where(.hoppin) .gather {
+  color: var(--ink);
+  padding: clamp(72px, 7.2vw, 148px) 5vw;
+  overflow: hidden;
+}
+:where(.hoppin) .gather h2 em {
+  color: var(--blue);
+}
+:where(.hoppin) .captionBand,
+:where(.hoppin) .photoTable {
+  width: min(100%, 1520px);
+  margin: auto;
+}
+:where(.hoppin) .captionBand {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding-inline: 2.3vw;
+}
+:where(.hoppin) .captionBand p {
+  max-width: 35ch;
+  color: var(--sub);
+  margin: 0 1.5vw 7px 40px;
+}
+:where(.hoppin) .tileStage {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 31vw, 548px);
+  margin: clamp(36px, 4vw, 80px) 0 33px;
+}
+:where(.hoppin) .squarePic {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #222;
+  touch-action: pan-y pinch-zoom;
+  isolation: isolate;
+}
+:where(.hoppin) .squarePic img:first-child {
+  width: 100%;
+  height: 100%;
+}
+:where(.hoppin) .squarePic {
+  cursor: zoom-in;
+  transition: none;
+}
+:where(.hoppin) .squarePic img.av {
+  position: absolute;
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  bottom: 12px;
+  left: 12px;
+  box-shadow:
+    0 0 0 1px white,
+    0 2px 8px #0006;
+}
+/* A single travelling ring tracks the active photographer. */
+:where(.hoppin) .filters {
+  --face: clamp(32px, 4.6svh, 42px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: min(100%, clamp(324px, 29vw, 420px));
+  margin: auto;
+  position: relative;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+:where(.hoppin) .filters::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 25%;
+  height: calc(var(--face) + 10px);
+  background: radial-gradient(
+    circle closest-side,
+    transparent calc(100% - 2px),
+    var(--blue) calc(100% - 1.5px),
+    var(--blue) calc(100% - 0.5px),
+    transparent
+  );
+  transform: translateX(calc(100% * var(--choice, 0)));
+  transition: transform 0.34s cubic-bezier(0.23, 0.8, 0.26, 1);
+  pointer-events: none;
+}
+:where(.hoppin) .filters button {
+  flex-direction: column;
+  gap: 9px;
+  padding: 5px 0 1px;
+  color: var(--sub);
+  font-size: 13px;
+  letter-spacing: -0.02em;
+  font-weight: 450;
+}
+:where(.hoppin) .portrait {
+  width: var(--face);
+  height: var(--face);
+  border-radius: 50%;
+  background: var(--secondary);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+:where(.hoppin) .portrait .av {
+  width: var(--face);
+  height: var(--face);
+  object-fit: cover;
+  pointer-events: none;
+}
+:where(.hoppin) .filters [aria-pressed="true"] {
+  color: var(--ink);
+}
+:where(.hoppin) .filters [aria-pressed="true"] .portrait {
+  background: #2b53e8;
+  color: white;
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  :where(.hoppin) .filters {
+    --face: 26px;
+  }
+  :where(.hoppin) .filters button {
+    font-size: 12px;
+    gap: 6px;
+  }
+}
+/* Give the fades physical space. WebKit can clip a negative inset at
+   the section boundary even if only horizontal overflow is clipped. */
+:where(.hoppin) .skyScene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: var(--air);
+  background: var(--paper);
+}
+:where(.hoppin) .skyTime {
+  min-height: 720px;
+  height: clamp(720px, 94svh, 1130px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: column;
+  text-align: center;
+  padding: clamp(68px, 9svh, 135px) 0 7vh;
+  --peak: #0b1832;
+  --tone: #344e81;
+  --light: #ffcbb1;
+  --sun: #fff8cb;
+  --words: white;
+  --hue: #9cc0ff;
+  --y: 29%;
+  --x: 22%;
+}
+:where(.hoppin) .skyTime[data-time="0"] {
+  --tone: #69aece;
+  --light: #ffe7b4;
+  --sun: #fff4b6;
+  --x: 17%;
+  --y: 15%;
+  --peak: #143445;
+  --words: #122e44;
+  --hue: #194d82;
+}
+:where(.hoppin) .skyTime[data-time="1"] {
+  --tone: #86a1cc;
+  --light: #ffb087;
+  --x: 25%;
+  --y: 29%;
+  --peak: #2b2344;
+  --words: #1b2143;
+  --hue: #283c7d;
+}
+:where(.hoppin) .skyTime[data-time="2"] {
+  --tone: #25376d;
+  --light: #ff8185;
+  --x: 68%;
+  --y: 36%;
+  --sun: #ffcb84;
+}
+:where(.hoppin) .skyTime[data-time="3"] {
+  --tone: #070b23;
+  --light: #4353a0;
+  --x: 82%;
+  --y: 17%;
+  --sun: #eaf4ff;
+  --peak: #080c1c;
+}
+:where(.hoppin) .vista {
+  position: absolute;
+  inset: var(--air) 0;
+  overflow: hidden;
+  z-index: -1;
+}
+:where(.hoppin) .skyWash,
+:where(.hoppin) .skyWash i,
+:where(.hoppin) .solarPosition {
+  position: absolute;
+  inset: 0;
+}
+/* Keep the sky and its two fades on the same layer during a change of time. */
+:where(.hoppin) .skyWash {
+  z-index: -2;
+  --edge-fade: linear-gradient(
+    to bottom,
+    transparent 2px,
+    #000 var(--air),
+    #000 calc(100% - var(--air)),
+    transparent calc(100% - 2px)
+  );
+  -webkit-mask-image: var(--edge-fade);
+  mask-image: var(--edge-fade);
+  --zenith: #69aece;
+  --horizon: #ffe7b4;
+  --valley: #143445;
+}
+:where(.hoppin) .skyWash,
+:where(.hoppin) .skyWash i {
+  background: linear-gradient(
+    var(--zenith) var(--air),
+    var(--horizon) calc(46% + 0.08 * var(--air)),
+    var(--valley) calc(92% - 0.84 * var(--air))
+  );
+  pointer-events: none;
+}
+/* Ease the paper into the sky in light mode. The slight curvature
+   spreads the transition without blurring the mountains or the type. */
+.hoppin:not(.dark) .skyWash {
+  --edge-fade: linear-gradient(
+    transparent 3px,
+    #000 14px,
+    #000 calc(100% - 14px),
+    transparent calc(100% - 3px)
+  );
+  --haze: radial-gradient(
+    ellipse 212% 150% at 50% 150%,
+    transparent 42%,
+    #b3ceff08 48%,
+    #b6ceff30 56%,
+    #c2d6ff78 65%,
+    #dce5ffbc 74%,
+    #edeff9ec 83%,
+    #f9f8f5fe 93%,
+    var(--paper) 97%
+  );
+}
+.hoppin:not(.dark) .skyWash::before,
+.hoppin:not(.dark) .skyWash::after {
+  content: "";
+  position: absolute;
+  inset: -1px -3px auto;
+  height: calc(var(--air) * 1.12 + 2px);
+  z-index: 1;
+  background: var(--haze);
+}
+.hoppin:not(.dark) .skyWash::after {
+  top: auto;
+  bottom: -1px;
+  transform: scaleY(-1);
+}
+:where(.hoppin) .skyWash i {
+  opacity: 0;
+  transition: opacity 0.58s ease-in-out;
+}
+:where(.hoppin) .skyWash i:nth-child(1) {
+  --zenith: #86a1cc;
+  --horizon: #ffb087;
+  --valley: #2b2344;
+}
+:where(.hoppin) .skyWash i:nth-child(2) {
+  --zenith: #25376d;
+  --horizon: #ff8185;
+  --valley: #0b1832;
+}
+:where(.hoppin) .skyWash i:nth-child(3) {
+  --zenith: #070b23;
+  --horizon: #4353a0;
+  --valley: #080c1c;
+}
+:where(.hoppin) [data-time="1"] .skyWash i:first-child,
+:where(.hoppin) [data-time="2"] .skyWash i:nth-child(-n + 2),
+:where(.hoppin) [data-time="3"] .skyWash i {
+  opacity: 1;
+}
+:where(.hoppin) .solarPosition {
+  transform: translate3d(var(--x), var(--y), 0);
+  transition: transform 0.73s cubic-bezier(0.24, 0.7, 0.26, 1);
+}
+:where(.hoppin) .vista > svg {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 91%;
+  mask-image: linear-gradient(#000 92%, transparent);
+}
+:where(.hoppin) .vista path {
+  transition: fill 0.55s;
+}
+:where(.hoppin) .vista:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.185;
+  mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.94' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 140px;
+  mix-blend-mode: soft-light;
+}
+:where(.hoppin) .vista .sun {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% 0;
+  width: min(11vw, 16svh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 70px 22px color-mix(in srgb, var(--sun) 57%, transparent);
+  transition:
+    scale 0.64s var(--ease),
+    background-color 0.4s,
+    box-shadow 0.4s;
+}
+:where(.hoppin) .skyTime[data-time="3"] .sun {
+  scale: 0.55;
+}
+:where(.hoppin) .stardust {
+  opacity: 0;
+  transition: opacity 0.55s;
+}
+:where(.hoppin) .skyTime[data-time="3"] .stardust {
+  opacity: 1;
+}
+:where(.hoppin) .stardust i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: white;
+  position: absolute;
+}
+:where(.hoppin) .skyTime:not(.inView) .birds svg,
+:where(.hoppin) .skyTime:is([data-time="2"], [data-time="3"]) .birds svg {
+  animation-play-state: paused;
+}
+:where(.hoppin) .birds {
+  position: absolute;
+  right: 22%;
+  top: 31%;
+  color: #151b3a;
+  transition:
+    translate 1s var(--ease),
+    opacity 0.8s;
+}
+:where(.hoppin) .birds svg {
+  position: absolute;
+  animation: soar 6s ease-in-out infinite alternate;
+}
+@keyframes soar {
+  to {
+    translate: -3vw -29px;
+    rotate: -13deg;
+  }
+}
+:where(.hoppin) [data-time="2"] .birds,
+:where(.hoppin) [data-time="3"] .birds {
+  translate: -58vw 0;
+  opacity: 0;
+}
+:where(.hoppin) .clockCopy h2,
+:where(.hoppin) .clockCopy p {
+  color: var(--words);
+  transition: color 0.38s;
+}
+:where(.hoppin) .clockCopy p {
+  margin: 20px auto 0;
+  max-width: 85vw;
+}
+:where(.hoppin) .clockCopy em {
+  color: var(--hue);
+  transition: color 0.38s;
+}
+:where(.hoppin) .scheduled {
+  font-size: 15px;
+  padding: 22px 0 26px;
+  color: #eee;
+}
+:where(.hoppin) .dialset .btn,
+:where(.hoppin) .endPage .btn {
+  background: #faf9f5;
+  color: #1b2542;
+  border-radius: 44px;
+  min-height: 50px;
+  padding-inline: 23px;
+}
+:where(.hoppin) #examples.findRooms {
+  width: min(89%, 1640px);
+  margin: auto;
+  padding: clamp(80px, 9vw, 170px) 0 0;
+  text-align: center;
+}
+:where(.hoppin) .findRooms > p {
+  margin: 18px auto 38px;
+}
+:where(.hoppin) .doors {
+  display: flex;
+  gap: 12px;
+  height: clamp(400px, 42vw, 715px);
+}
+:where(.hoppin) .door {
+  isolation: isolate;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  transition: flex 0.86s var(--ease);
+  color: white;
+  background: #27231f;
+}
+:where(.hoppin) .door.openNow {
+  flex: 4.5;
+}
+:where(.hoppin) .slat,
+:where(.hoppin) .slat:after,
+:where(.hoppin) .slat img,
+:where(.hoppin) .knob {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+:where(.hoppin) .slat {
+  z-index: -1;
+}
+:where(.hoppin) .door:nth-child(1) {
+  --light: #ff501a50;
+  --shade: #300c4d;
+}
+:where(.hoppin) .door:nth-child(2) {
+  --light: #04f7e444;
+  --shade: #002776;
+}
+:where(.hoppin) .door:nth-child(3) {
+  --light: #ff975f61;
+  --shade: #6d0938;
+}
+:where(.hoppin) .door:nth-child(4) {
+  --light: #09ebc04a;
+  --shade: #003c46;
+}
+:where(.hoppin) .slat img {
+  filter: saturate(1.3) contrast(1.04);
+  transition: filter 0.48s;
+}
+:where(.hoppin) .openNow .slat img {
+  filter: saturate(1.17);
+}
+:where(.hoppin) .slat:after {
+  content: "";
+  background:
+    linear-gradient(145deg, #06082899, transparent 54%),
+    linear-gradient(0deg, var(--shade), transparent 61%),
+    linear-gradient(25deg, transparent 40%, var(--light));
+}
+:where(.hoppin) .knob,
+:where(.hoppin) .openRoom {
+  text-shadow: 0 1px 10px #09042288;
+}
+:where(.hoppin) .knob {
+  display: flex;
+  align-items: start;
+  justify-content: start;
+  padding: 26px;
+  flex-direction: column;
+  gap: 21px;
+  color: white;
+}
+:where(.hoppin) .knob:focus-visible {
+  outline-offset: -6px;
+  outline-color: #fff;
+}
+:where(.hoppin) .knob:hover:not(:disabled) {
+  color: #fff;
+}
+:where(.hoppin) .knob span {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+:where(.hoppin) .knob strong {
+  font: 400 clamp(28px, 2.8vw, 50px) / 1 var(--display);
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transition: opacity 0.36s;
+}
+:where(.hoppin) .openNow .knob strong {
+  opacity: 0;
+}
+:where(.hoppin) .openRoom {
+  position: absolute;
+  inset: auto auto 34px 34px;
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  translate: 0 26px;
+  transition:
+    opacity 0.2s,
+    translate 0.2s;
+}
+:where(.hoppin) .openRoom em {
+  font-size: 28px;
+  color: #fffae9;
+}
+:where(.hoppin) .openRoom button {
+  font-size: 15px;
+  padding: 12px 18px;
+  border-radius: 27px;
+  background: #fff;
+  color: #202940;
+}
+:where(.hoppin) .openNow .openRoom {
+  pointer-events: auto;
+  opacity: 1;
+  translate: 0;
+  transition:
+    opacity 0.48s 0.28s,
+    translate 0.55s 0.23s var(--ease);
+}
+:where(.hoppin) .openRoom:before {
+  content: attr(data-name);
+  font: 400 clamp(40px, 4.6vw, 86px) / 1 var(--display);
+  letter-spacing: -0.055em;
+}
+:where(.hoppin) .openRoom button {
+  margin-top: 12px;
+}
+:where(.hoppin) .questions {
+  align-items: start;
+  grid-template-columns: 44% 56%;
+}
+:where(.hoppin) .questions {
+  overflow-anchor: none;
+}
+:where(.hoppin) .qa {
+  text-align: left;
+}
+:where(.hoppin) .qa h3 {
+  margin: 0;
+  font: inherit;
+}
+:where(.hoppin) .ask {
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(13px, 2svh, 22px) 0;
+  font-size: clamp(17px, 1.36vw, 23px);
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+}
+:where(.hoppin) .ask span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  height: 28px;
+  width: 28px;
+  border-radius: 50%;
+  background: var(--secondary);
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+:where(.hoppin) .ask span::before,
+:where(.hoppin) .ask span::after {
+  content: "";
+  grid-area: 1 / 1;
+  height: 1.5px;
+  width: 12px;
+  background: currentColor;
+  border-radius: 4px;
+}
+:where(.hoppin) .ask span::after {
+  transform: rotate(90deg);
+  transition: transform 0.32s var(--ease);
+}
+:where(.hoppin) .ask[aria-expanded="true"] {
+  color: var(--blue);
+}
+:where(.hoppin) .ask[aria-expanded="true"] span {
+  background: var(--accent);
+  color: var(--blue);
+}
+:where(.hoppin) .ask[aria-expanded="true"] span::after {
+  transform: rotate(0deg);
+}
+:where(.hoppin) .answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.34s cubic-bezier(0.3, 0.05, 0.2, 1),
+    opacity 0.17s;
+}
+:where(.hoppin) .answer:not([inert]) {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 0.34s cubic-bezier(0.3, 0.05, 0.2, 1),
+    opacity 0.23s 0.09s;
+}
+:where(.hoppin) .answer > div {
+  overflow: hidden;
+  min-height: 0;
+}
+:where(.hoppin) .answer p {
+  max-width: 53ch;
+  margin: 0 6% 5px 0;
+  color: var(--sub);
+  text-wrap: pretty;
+}
+:where(.hoppin) .answer button {
+  padding: 9px 0 15px;
+  color: var(--blue);
+  gap: 6px;
+}
+:where(.hoppin) .answer button:focus-visible {
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.hoppin) .answer,
+  :where(.hoppin) .answer:not([inert]),
+  :where(.hoppin) .ask span::after,
+  :where(.hoppin) .filters::before {
+    transition: none;
+  }
+}
+/* Keep the call to action, navigation and wordmark on one grid. */
+:where(.hoppin) .endPage {
+  width: min(86%, 1540px, 170svh);
+  margin: auto;
+  padding: clamp(30px, 6svh, 72px) 0 max(5svh, env(safe-area-inset-bottom));
+  container-type: inline-size;
+}
+:where(.hoppin) .footLayout {
+  display: grid;
+  grid-template-columns: 1fr minmax(max-content, 17%) minmax(max-content, 17%);
+  align-items: start;
+  gap: 5%;
+}
+:where(.hoppin) .footInvite h2 {
+  font-size: clamp(34px, 4.65cqw, 68px);
+  margin-bottom: clamp(16px, 2.7svh, 28px);
+}
+:where(.hoppin) .footInvite em {
+  color: inherit;
+}
+:where(.hoppin) .footLayout nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  text-align: left;
+}
+:where(.hoppin) .footLayout h3 {
+  font:
+    500 clamp(15px, 1.46cqw, 19px) / 1.3 HoppinSans,
+    sans-serif;
+  letter-spacing: -0.025em;
+  margin: 5px 0 9px;
+}
+:where(.hoppin) .footLayout nav button {
+  color: #e0e8ff;
+  font-size: clamp(14px, 1.24cqw, 16px);
+  min-height: 36px;
+  text-align: left;
+}
+:where(.hoppin) .footLayout nav button:hover:not(:disabled) {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:where(.hoppin) .closing button:focus-visible {
+  outline-color: white;
+}
+:where(.hoppin) .bigWord {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  color: inherit;
+  font: 400 28.1cqw / 1.12 var(--display);
+  letter-spacing: -0.072em;
+  gap: 0;
+  margin-top: clamp(12px, 3.6svh, 60px);
+}
+:where(.hoppin) .bigWord span:first-child {
+  margin-left: -0.028em;
+}
+:where(.hoppin) .bigWord b {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  border-radius: 50%;
+  width: clamp(40px, 7.4cqw, 110px);
+  aspect-ratio: 1;
+  background: #ffffff21;
+  transition: background-color 0.25s;
+}
+:where(.hoppin) .bigWord b svg {
+  width: 46%;
+  height: 46%;
+}
+:where(.hoppin) .bigWord:hover b {
+  background: #ffffff36;
+}
+@media (max-width: 680px) and (orientation: portrait), (max-width: 540px) {
+  :where(.hoppin) .endPage {
+    width: 88%;
+    padding-block: 26px max(26px, env(safe-area-inset-bottom));
+  }
+  :where(.hoppin) .footLayout {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 16px;
+  }
+  :where(.hoppin) .footInvite {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+  :where(.hoppin) .footInvite h2 {
+    font-size: clamp(34px, 10vw, 47px);
+  }
+  :where(.hoppin) .footLayout nav {
+    padding-left: 3cqw;
+  }
+  :where(.hoppin) .footLayout h3 {
+    margin: 0 0 4px;
+  }
+  :where(.hoppin) .footLayout nav button {
+    font-size: clamp(13px, 3.45vw, 15px);
+    min-height: 42px;
+  }
+  :where(.hoppin) .bigWord {
+    font-size: 26.4cqw;
+    margin-top: 20px;
+  }
+}
+@media (max-height: 500px) and (min-width: 541px) {
+  :where(.hoppin) .endPage {
+    width: min(91%, 174svh);
+    padding-block: 14px 20px;
+  }
+  :where(.hoppin) .footLayout {
+    gap: 4%;
+  }
+  :where(.hoppin) .footInvite h2 {
+    font-size: 29px;
+    margin-bottom: 9px;
+  }
+  :where(.hoppin) .footLayout h3 {
+    margin: 0 0 3px;
+  }
+  :where(.hoppin) .footLayout nav button {
+    min-height: 30px;
+    font-size: 13px;
+  }
+  :where(.hoppin) .bigWord {
+    margin-top: 6px;
+    font-size: 25cqw;
+  }
+}
+:where(.hoppin) .bigWord span {
+  transform-origin: bottom;
+  transform: scaleY(var(--stretch, 1));
+  transition: transform 0.45s var(--ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(.hoppin) .arrived .bigWord span {
+    animation: letterrise 0.7s calc(var(--n) * 64ms) var(--ease) backwards;
+  }
+}
+@keyframes letterrise {
+  from {
+    opacity: 0;
+    translate: 0 50%;
+  }
+}
+:where(.hoppin) .bigWord:hover:not(:disabled) {
+  color: inherit;
+}
+@media (min-width: 740px) and (max-width: 960px) {
+  :where(.hoppin) .tourLinks {
+    gap: 15px;
+  }
+  :where(.hoppin) .tourLinks button {
+    font-size: 13px;
+  }
+  :where(.hoppin) #how.postStep {
+    width: 91%;
+    grid-template-columns: 46% 54%;
+  }
+  :where(.hoppin) .postStep .intro {
+    padding: 0;
+  }
+  :where(.hoppin) .postStep h2 {
+    font-size: 5.8vw;
+  }
+  :where(.hoppin) .tryCode button:first-child {
+    font-size: 13px;
+    gap: 5px;
+    padding: 12px;
+  }
+}
+@media (max-width: 739px) {
+  :where(.hoppin) .labHead {
+    grid-template-rows: 68px;
+  }
+  :where(.hoppin) .tourLinks {
+    display: none;
+  }
+  :where(.hoppin) .labHead [data-act="tourMenu"] {
+    display: flex;
+    border: 0;
+    box-shadow: none;
+    background: none;
+  }
+  :where(.hoppin) .study.orbit {
+    grid-template-rows: 68px 1fr 58px;
+    min-height: 600px;
+  }
+  :where(.hoppin) .tourIn h2 {
+    font-size: clamp(44px, 11.4vw, 65px);
+  }
+  :where(.hoppin) #how.postStep,
+  :where(.hoppin) .questions {
+    grid-template-columns: 1fr;
+    width: 89%;
+    padding: 70px 0;
+    text-align: center;
+    gap: 30px;
+  }
+  :where(.hoppin) .postStep .intro {
+    padding: 0;
+  }
+  :where(.hoppin) .intro p {
+    margin: 20px auto 24px;
+  }
+  :where(.hoppin) .tryCode {
+    justify-content: center;
+    gap: 7px;
+  }
+  :where(.hoppin) .tryCode button:first-child {
+    font-size: 14px;
+    padding: 14px 12px;
+  }
+  :where(.hoppin) .postStep .gestureNote {
+    right: 0;
+  }
+  :where(.hoppin) .captionBand {
+    display: block;
+    text-align: center;
+  }
+  :where(.hoppin) .captionBand p {
+    margin: 20px auto;
+  }
+  :where(.hoppin) .tileStage {
+    height: min(108vw, 560px);
+    margin: 29px 0 18px;
+  }
+  :where(.hoppin) .squarePic {
+    border-radius: 9px;
+  }
+  :where(.hoppin) .squarePic img.av {
+    width: 19px;
+    height: 19px;
+    bottom: 8px;
+    left: 8px;
+  }
+  :where(.hoppin) .gather {
+    padding: 68px 4vw;
+  }
+  :where(.hoppin) .skyTime {
+    min-height: 695px;
+    height: 90svh;
+    max-height: 850px;
+    padding: 69px 0 48px;
+  }
+  :where(.hoppin) .clockCopy p {
+    max-width: 83vw;
+    text-wrap: balance;
+    line-height: 1.37;
+  }
+  :where(.hoppin) .vista .sun {
+    width: 17vw;
+  }
+  :where(.hoppin) .skyTime[data-time="3"] .sun {
+    scale: 0.59;
+  }
+  :where(.hoppin) .skyTime .solarPosition {
+    transform: translate3d(var(--x), calc(var(--y) + min(115px, 16svh)), 0);
+  }
+  :where(.hoppin) .skyTime[data-time="2"] .solarPosition {
+    transform: translate3d(var(--x), calc(var(--y) + 4svh), 0);
+  }
+  :where(.hoppin) .birds {
+    top: 43%;
+    right: 25%;
+  }
+  :where(.hoppin) .vista > svg {
+    height: 77%;
+    width: 150%;
+    left: -25%;
+  }
+  :where(.hoppin) .scheduled {
+    font-size: 14px;
+    min-height: 82px;
+    display: grid;
+    place-content: center;
+  }
+  :where(.hoppin) .dialset .btn {
+    font-size: 13px;
+    min-height: 46px;
+  }
+  :where(.hoppin) .doors {
+    flex-direction: column;
+    height: 620px;
+    gap: 8px;
+  }
+  :where(.hoppin) .door {
+    border-radius: 15px;
+  }
+  :where(.hoppin) .knob {
+    padding: 17px 20px;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+  }
+  :where(.hoppin) .knob strong {
+    writing-mode: horizontal-tb;
+    font-size: 25px;
+  }
+  :where(.hoppin) .openNow .knob {
+    align-items: start;
+  }
+  :where(.hoppin) .openRoom {
+    bottom: 23px;
+    left: 21px;
+  }
+  :where(.hoppin) .openRoom em {
+    font-size: 25px;
+  }
+  :where(.hoppin) .openRoom button {
+    margin-top: 3px;
+  }
+  :where(.hoppin) .openRoom:before {
+    font-size: 42px;
+  }
+  :where(.hoppin) .questions {
+    gap: 20px;
+  }
+  :where(.hoppin) .ask {
+    font-size: 16px;
+    padding-block: 12px;
+  }
+}
+@media (max-width: 360px) {
+  :where(.hoppin) .study.orbit .labHead .logo {
+    font-size: 21px;
+  }
+  :where(.hoppin) .labHead .pill img {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  :where(.hoppin) .tryCode button:first-child {
+    font-size: 13px;
+    gap: 5px;
+  }
+  :where(.hoppin) .gather h2 {
+    font-size: 39px;
+  }
+}
+@media (min-width: 740px) and (max-width: 880px) {
+  :where(.hoppin) .labHead .logo {
+    font-size: 25px;
+  }
+  :where(.hoppin) .tourLinks {
+    gap: 11px;
+  }
+  :where(.hoppin) .labHead .ico {
+    width: 36px;
+  }
+  :where(.hoppin) .tourLinks button {
+    font-size: 12px;
+  }
+}
+:where(.hoppin) .skyScene,
+:where(.hoppin) .closing {
+  --air: clamp(74px, 15svh, 185px);
+}
+.hoppin footer.closing {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: var(--air) 0 0;
+  background: #2450e9;
+  color: #fffaf0;
+  overflow: hidden;
+}
+:where(.hoppin) .closing::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: -3px -3px auto;
+  height: calc(var(--air) + 4px);
+  background: linear-gradient(var(--paper) 5px, transparent);
+}
+.hoppin:not(.dark) .closing::before {
+  background: linear-gradient(
+    var(--paper) 6%,
+    #f8f8f7fb 13%,
+    #e7ecffd9 27%,
+    #c5d4ff80 49%,
+    #aac3ff30 71%,
+    transparent 96%
+  );
+}
+@media (min-height: 501px) and (max-height: 640px) and (min-width: 681px) {
+  :where(.hoppin) .endPage {
+    width: min(86%, 155svh);
+    padding-block: 3svh;
+  }
+  :where(.hoppin) .bigWord {
+    margin-top: 2svh;
+  }
+}
+:where(.hoppin) .study.orbit {
+  min-height: 0;
+  height: 100svh;
+  grid-template-rows: clamp(68px, 12svh, 84px) minmax(0, 1fr) clamp(
+      48px,
+      10.7svh,
+      74px
+    );
+}
+:where(.hoppin) .orbit .stage {
+  top: clamp(12px, 2.55svh, 32px);
+}
+:where(.hoppin) .orbit .guide {
+  grid-template-columns: 1fr;
+}
+@media (max-width: 739px) {
+  :where(.hoppin) .orbit .stage {
+    top: 1.45svh;
+  }
+}
+@media (max-height: 600px) {
+  :where(.hoppin) .orbit .stage {
+    top: 1svh;
+  }
+}
+:where(.hoppin) .orbit .guide button {
+  pointer-events: auto;
+  font-size: 13px;
+}
+:where(.hoppin) .orbit .story {
+  padding: 0 0 1.4svh;
+}
+:where(.hoppin) .orbit .story h1 {
+  font-size: clamp(38px, min(5.5vw, 7.6svh), 95px);
+  line-height: 1.02;
+}
+:where(.hoppin) .orbit .story p {
+  font-size: clamp(14px, min(1.14vw, 2.04svh), 17px);
+  line-height: 1.45;
+  max-width: 37ch;
+  margin: clamp(14px, 2.4svh, 26px) auto 0;
+}
+:where(.hoppin) .orbit .story h1,
+:where(.hoppin) .orbit .story > div {
+  width: fit-content;
+  margin-inline: auto;
+}
+:where(.hoppin) .orbit .story > div {
+  margin-top: clamp(16px, 2.6svh, 27px);
+  gap: 10px;
+}
+:where(.hoppin) .orbit .story .btn {
+  min-height: clamp(41px, 5.5svh, 46px);
+  font-size: clamp(13px, 1vw, 14px);
+  padding: 0 17px;
+  gap: 9px;
+}
+:where(.hoppin) .orbit .story .btn svg {
+  width: 16px;
+}
+:where(.hoppin) .dialset .btn,
+:where(.hoppin) .endPage .btn {
+  min-height: 44px;
+  font-size: 14px;
+  padding-inline: 19px;
+  box-shadow: none;
+}
+:where(.hoppin) .btn.soft:not(:disabled),
+:where(.hoppin) .tryCode button:first-child {
+  background: var(--card);
+  box-shadow: 0 2px 10px #20212a0a;
+}
+:where(.hoppin) .btn.soft:hover:not(:disabled),
+:where(.hoppin) .tryCode button:first-child:hover {
+  background: var(--secondary);
+  box-shadow: none;
+}
+:where(.hoppin)
+  input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"]),
+:where(.hoppin) select {
+  border: 0;
+  background: var(--card);
+  box-shadow: 0 1px 4px #2221;
+}
+:where(.hoppin)
+  input:not(
+    [type="checkbox"],
+    [type="radio"],
+    [type="file"],
+    [type="range"]
+  ):focus,
+:where(.hoppin) select:focus {
+  outline: none;
+  box-shadow: inset 0 -2px color-mix(in srgb, var(--ink) 45%, transparent);
+}
+:where(.hoppin) input[type="range"]:focus {
+  outline: none;
+}
+:where(.hoppin) .startHere h1 {
+  font-size: clamp(48px, 5.15vw, 80px);
+}
+:where(.hoppin) .title h1,
+:where(.hoppin) .masttext h1 {
+  font-size: clamp(40px, 4vw, 65px);
+}
+:where(.hoppin) #sheet .modalHead h2 {
+  font-size: 33px;
+}
+:where(.hoppin) .tourIn h2 {
+  font-size: clamp(42px, min(4.45vw, 7.8svh), 76px);
+  line-height: 1.04;
+}
+:where(.hoppin) .tourIn p {
+  font-size: clamp(15px, 1.08vw, 17px);
+  line-height: 1.5;
+}
+:where(.hoppin) #how.postStep,
+:where(.hoppin) #explore.atlas,
+:where(.hoppin) .questions,
+:where(.hoppin) #examples.findRooms,
+:where(.hoppin) .gather {
+  padding-block: clamp(32px, 6.4svh, 88px);
+}
+:where(.hoppin) #how.postStep,
+:where(.hoppin) .questions {
+  width: min(85%, 1320px);
+}
+:where(.hoppin) #how.postStep {
+  min-height: 0;
+  overflow-anchor: none;
+  margin-top: clamp(52px, 8svh, 112px);
+}
+@media (max-width: 739px) and (orientation: portrait) {
+  :where(.hoppin) #how.postStep {
+    margin-top: 0;
+  }
+}
+:where(.hoppin) .postStep .intro p {
+  margin-block: 21px 24px;
+}
+:where(.hoppin) .letterArea {
+  display: grid;
+  place-items: center;
+}
+:where(.hoppin) .letterArea .mailArt {
+  grid-area: 1 / 1;
+  max-width: min(84%, 76svh, 626px);
+  container-type: inline-size;
+}
+:where(.hoppin) .postStep .gestureNote {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  color: var(--blue);
+}
+:where(.hoppin) .gestureNote em {
+  position: absolute;
+  top: -1.8%;
+  left: 82%;
+  font-size: clamp(18px, 4.65cqw, 32px);
+  white-space: nowrap;
+  transform: translateX(-50%) rotate(6deg);
+  transition:
+    top 0.5s var(--ease),
+    left 0.5s var(--ease);
+}
+:where(.hoppin) .gestureNote svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.35;
+}
+:where(.hoppin) .gestureNote path {
+  transition: opacity 0.18s;
+}
+:where(.hoppin) .packed .towardPrint,
+:where(.hoppin) .mailArt:not(.packed) .towardSeal {
+  opacity: 0;
+}
+:where(.hoppin) .packed .gestureNote em {
+  left: 74%;
+  top: 6%;
+  transform: translateX(-50%) rotate(-5deg);
+}
+:where(.hoppin) .mailArt.packed .letter {
+  transform: translateY(-29%) rotate(-5deg);
+}
+:where(.hoppin) .mailArt.packed .towardSeal {
+  stroke: url(#seal-ink);
+}
+:where(.hoppin) .mailArt.packed .gestureNote svg {
+  filter: drop-shadow(0 0 1.5px #fff);
+}
+:where(.hoppin) .tryCode button:first-child {
+  font-size: 14px;
+  padding: 12px 14px;
+}
+:where(.hoppin) #explore.atlas {
+  width: min(86%, 1280px);
+}
+:where(.hoppin) .atlas .world {
+  width: min(95%, 71svh, 640px);
+}
+:where(.hoppin) .atlas .discover h2 {
+  font-size: clamp(46px, min(5.2vw, 8svh), 84px);
+}
+:where(.hoppin) .discover p {
+  margin-block: 18px 22px;
+}
+:where(.hoppin) .captionBand,
+:where(.hoppin) .photoTable {
+  max-width: min(1430px, 173svh);
+}
+:where(.hoppin) .tileStage {
+  height: min(31vw, 46svh, 480px);
+  margin: clamp(18px, 3.4svh, 36px) 0 clamp(14px, 2.6svh, 26px);
+}
+:where(.hoppin) .captionBand {
+  padding-inline: 7px;
+}
+:where(.hoppin) .skyTime {
+  min-height: 0;
+  height: min(96svh, 1120px);
+  padding: clamp(30px, 7svh, 92px) 0 clamp(24px, 6.5svh, 80px);
+}
+:where(.hoppin) .clockCopy p {
+  margin-top: 16px;
+}
+:where(.hoppin) .scheduled {
+  font-size: 14px;
+  padding: clamp(10px, 2.2svh, 22px) 0 clamp(14px, 2.8svh, 26px);
+}
+:where(.hoppin) #examples.findRooms {
+  width: min(88%, 1500px, 173svh);
+}
+:where(.hoppin) .findRooms > p {
+  margin: clamp(10px, 1.7svh, 18px) auto clamp(18px, 3.6svh, 36px);
+}
+:where(.hoppin) .doors {
+  height: min(41vw, 61svh, 670px);
+}
+:where(.hoppin) .door {
+  border-radius: 18px;
+}
+:where(.hoppin) .knob {
+  padding: clamp(14px, 2.55svh, 25px);
+  gap: 17px;
+}
+:where(.hoppin) .knob strong {
+  font-size: clamp(23px, min(2.3vw, 4.1svh), 42px);
+}
+:where(.hoppin) .openRoom {
+  left: clamp(22px, 2vw, 32px);
+  bottom: clamp(20px, 3.45svh, 32px);
+  gap: 6px;
+}
+:where(.hoppin) .openRoom:before {
+  font-size: clamp(34px, min(4vw, 6.5svh), 66px);
+}
+:where(.hoppin) .openRoom em {
+  font-size: clamp(20px, 2vw, 26px);
+}
+:where(.hoppin) .openRoom button {
+  font-size: 14px;
+  padding: 11px 16px;
+  margin-top: 10px;
+}
+:where(.hoppin) .questions {
+  align-items: start;
+}
+@media (min-width: 740px) and (max-height: 740px) {
+  :where(.hoppin) .orbit .story p {
+    font-size: 14px;
+    max-width: min(36ch, 46svh);
+  }
+  :where(.hoppin) .orbit .story .btn {
+    padding-inline: 14px;
+    font-size: 13px;
+  }
+  :where(.hoppin) .orbit .story h1 {
+    font-size: min(5.7vw, 7.35svh);
+  }
+  :where(.hoppin) .orbit .story > div {
+    gap: 8px;
+    margin-top: 14px;
+  }
+}
+@media (min-width: 740px) and (max-height: 630px) {
+  :where(.hoppin) .orbit .story .btn {
+    padding: 0 11px;
+    gap: 6px;
+    min-height: 39px;
+    font-size: 12.5px;
+  }
+  :where(.hoppin) .orbit .story h1 {
+    font-size: 7svh;
+  }
+  :where(.hoppin) .orbit .story p,
+  :where(.hoppin) .orbit .story > div {
+    margin-top: 12px;
+  }
+}
+@media (min-width: 740px) and (orientation: portrait) {
+  :where(.hoppin) .orbit .story h1 {
+    font-size: 6.7vw;
+  }
+  :where(.hoppin) .orbit .story p {
+    font-size: 15px;
+  }
+  :where(.hoppin) .doors {
+    height: min(48vw, 57svh);
+  }
+}
+@media (max-width: 739px) {
+  :where(.hoppin) .study.orbit {
+    grid-template-rows: 68px minmax(0, 1fr) min(58px, 7svh);
+  }
+  :where(.hoppin) .orbit .guide {
+    display: none;
+  }
+  :where(.hoppin) .orbit .story {
+    padding: 0;
+  }
+  :where(.hoppin) .orbit .story h1 {
+    font-size: min(10.9vw, 6svh, 51px);
+    line-height: 1.05;
+  }
+  :where(.hoppin) .orbit .story p {
+    max-width: min(35ch, 88vw);
+    font-size: 14px;
+    margin: clamp(12px, 2svh, 18px) auto 0;
+  }
+  :where(.hoppin) .orbit .story > div {
+    margin: clamp(13px, 2.2svh, 21px) auto 0;
+    gap: 8px;
+  }
+  :where(.hoppin) .orbit .story .btn {
+    font-size: 13px;
+    padding: 0 13px;
+    gap: 7px;
+    min-height: 44px;
+  }
+  :where(.hoppin) .title h1,
+  :where(.hoppin) .masttext h1 {
+    font-size: 38px;
+  }
+  :where(.hoppin) .tourIn h2,
+  :where(.hoppin) .atlas .discover h2,
+  :where(.hoppin) .gather h2 {
+    font-size: clamp(34px, min(10vw, 6.7svh), 52px);
+  }
+  :where(.hoppin) .tourIn p {
+    font-size: 15px;
+    line-height: 1.44;
+  }
+  :where(.hoppin) #how.postStep,
+  :where(.hoppin) .questions,
+  :where(.hoppin) #explore.atlas,
+  :where(.hoppin) #examples.findRooms,
+  :where(.hoppin) .gather {
+    padding-block: clamp(22px, 5svh, 54px);
+    width: 90%;
+  }
+  :where(.hoppin) #how.postStep {
+    gap: clamp(22px, 4.5svh, 46px);
+  }
+  :where(.hoppin) .intro p,
+  :where(.hoppin) .postStep .intro p {
+    margin: 14px auto 17px;
+  }
+  :where(.hoppin) .letterArea .mailArt {
+    max-width: min(87%, 48svh, 415px);
+  }
+  :where(.hoppin) .gather {
+    width: 100%;
+  }
+  :where(.hoppin) .captionBand p {
+    margin: 14px auto 0;
+  }
+  :where(.hoppin) .tileStage {
+    height: min(109vw, 51svh, 565px);
+    margin: 20px auto 15px;
+  }
+  :where(.hoppin) .scheduled {
+    min-height: 65px;
+    font-size: 13px;
+  }
+  :where(.hoppin) .skyTime {
+    height: min(95svh, 870px);
+    padding: 6svh 0;
+  }
+
+  :where(.hoppin) #explore.atlas {
+    padding-bottom: calc(5svh + 100px);
+    gap: 22px;
+  }
+  :where(.hoppin) .atlas .world {
+    width: min(85vw, 46svh, 440px);
+  }
+  :where(.hoppin) .atlas .discover p {
+    margin: 12px auto 0;
+  }
+  :where(.hoppin) .globePick {
+    bottom: 5svh;
+  }
+  :where(.hoppin) .findRooms > p {
+    margin: 10px auto 20px;
+  }
+  :where(.hoppin) .doors {
+    height: min(69svh, 650px);
+    gap: 8px;
+  }
+  :where(.hoppin) .door {
+    border-radius: 14px;
+  }
+  :where(.hoppin) .openRoom {
+    left: 19px;
+    bottom: 20px;
+  }
+  :where(.hoppin) .openRoom button {
+    margin-top: 4px;
+  }
+  :where(.hoppin) .knob {
+    padding: 0 18px;
+    gap: 14px;
+  }
+  :where(.hoppin) .openNow .knob {
+    padding-top: 18px;
+  }
+  :where(.hoppin) .knob strong {
+    font-size: 22px;
+  }
+  :where(.hoppin) .questions {
+    gap: 14px;
+  }
+}
+@media (max-width: 365px) and (max-height: 600px) {
+  :where(.hoppin) .study.orbit {
+    grid-template-rows: 68px minmax(0, 1fr) 12px;
+  }
+  :where(.hoppin) .tileStage {
+    height: 47svh;
+    margin: 15px auto 11px;
+  }
+  :where(.hoppin) .orbit .story {
+    padding-bottom: 9px;
+  }
+}
+@media (max-width: 365px) {
+  :where(.hoppin) .orbit .story .btn {
+    font-size: 12px;
+    gap: 6px;
+    padding: 0 10px;
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  :where(.hoppin) .study.orbit {
+    grid-template-rows: 56px minmax(0, 1fr) 12px;
+  }
+  :where(.hoppin) .orbit .story {
+    padding: 0;
+  }
+  :where(.hoppin) .orbit .story h1 {
+    font-size: min(5vw, 7.8svh);
+    line-height: 1;
+  }
+  :where(.hoppin) .orbit .story p {
+    font-size: 12px;
+    margin: 1.7svh auto 0;
+    max-width: 45ch;
+    line-height: 1.3;
+  }
+  :where(.hoppin) .orbit .story > div {
+    margin-top: 2svh;
+    gap: 7px;
+  }
+  :where(.hoppin) .orbit .story .btn {
+    min-height: min(38px, 10svh);
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+  :where(.hoppin) .orbit .guide {
+    display: none;
+  }
+  :where(.hoppin) #how.postStep,
+  :where(.hoppin) .gather,
+  :where(.hoppin) #explore.atlas,
+  :where(.hoppin) #examples.findRooms,
+  :where(.hoppin) .questions {
+    width: 94%;
+    padding-block: 4svh;
+  }
+  :where(.hoppin) #how.postStep,
+  :where(.hoppin) #explore.atlas {
+    display: grid;
+    grid-template-columns: 45% 52%;
+    gap: 3%;
+    text-align: left;
+  }
+  :where(.hoppin) .letterArea .mailArt {
+    max-width: min(84%, 74svh);
+  }
+  :where(.hoppin) .tourIn h2,
+  :where(.hoppin) .atlas .discover h2,
+  :where(.hoppin) .gather h2 {
+    font-size: clamp(28px, 8svh, 40px);
+  }
+  :where(.hoppin) .intro p,
+  :where(.hoppin) .tourIn p {
+    font-size: 14px;
+    line-height: 1.36;
+    margin: 10px 0 14px;
+  }
+  :where(.hoppin) .globePick {
+    position: static;
+    translate: none;
+  }
+  :where(.hoppin) .atlas .world {
+    width: min(43vw, 78svh);
+  }
+  :where(.hoppin) .captionBand {
+    display: flex;
+    text-align: left;
+  }
+  :where(.hoppin) .captionBand p {
+    margin-left: 20px;
+    max-width: 40%;
+  }
+  :where(.hoppin) .tileStage {
+    height: 44svh;
+    margin: 2svh auto;
+  }
+  :where(.hoppin) .skyTime {
+    height: 100svh;
+    padding: 4svh 0;
+  }
+  :where(.hoppin) .clockCopy p {
+    margin: 6px auto;
+  }
+  :where(.hoppin) .scheduled {
+    min-height: 0;
+    padding: 6px 0 9px;
+    font-size: 13px;
+  }
+  :where(.hoppin) .dialset .btn {
+    min-height: 37px;
+  }
+  :where(.hoppin) .doors {
+    height: 62svh;
+    flex-direction: row;
+  }
+  :where(.hoppin) .knob {
+    flex-direction: column;
+    align-items: start;
+    padding: 14px;
+    gap: 10px;
+  }
+  :where(.hoppin) .knob strong {
+    writing-mode: vertical-rl;
+    font-size: min(20px, 5svh);
+  }
+  :where(.hoppin) .openRoom {
+    bottom: 15px;
+    left: 16px;
+  }
+  :where(.hoppin) .openRoom:before {
+    font-size: 28px;
+  }
+  :where(.hoppin) .openRoom em {
+    font-size: 19px;
+  }
+  :where(.hoppin) .openRoom button {
+    font-size: 13px;
+    margin: 0;
+    padding: 9px 12px;
+  }
+  :where(.hoppin) .questions {
+    grid-template-columns: 37% 60%;
+  }
+  :where(.hoppin) .ask {
+    padding-block: 7px;
+    font-size: 15px;
+  }
+}
+/* A small sun follows the same arc as the four duration markers. */
+:where(.hoppin) .skyTime .dialset {
+  width: min(560px, 94vw);
+  color: white;
+}
+:where(.hoppin) .dialTrack {
+  height: 79px;
+  position: relative;
+  isolation: isolate;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+:where(.hoppin) .dayArc,
+:where(.hoppin) .dayArc > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 48px;
+  overflow: visible;
+  pointer-events: none;
+}
+:where(.hoppin) .dayArc > i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: #f8f7ff;
+  border-radius: 2px;
+  box-shadow: 0 0 10px #dce4ff99;
+}
+:where(.hoppin) .dayTraveler {
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+:where(.hoppin) .dayTraveler span {
+  position: absolute;
+  width: 21px;
+  height: 21px;
+  left: -10.5px;
+  top: -10.5px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 38% 26%,
+    #fffde6 0%,
+    #ffe6a7 30%,
+    #ffbb78 70%,
+    #ff8f7c
+  );
+  box-shadow:
+    inset 0 1px 1px #fff8,
+    0 0 13px #ffc69080,
+    0 0 30px 7px #ff956841;
+  transition: scale 0.24s var(--ease);
+}
+:where(.hoppin) .dayTraveler span:before,
+:where(.hoppin) .dayTraveler span:after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  transition: opacity 0.36s;
+}
+:where(.hoppin) .dayTraveler span:before {
+  inset: -5px;
+  box-shadow: inset 0 0 0 1px #ffe6ba65;
+}
+:where(.hoppin) .dayTraveler span:after {
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 68% 30%, #a3b4db 0 8%, transparent 9%),
+    radial-gradient(circle at 40% 66%, #c3d4f4 0 13%, transparent 14%),
+    radial-gradient(circle at 36% 33%, #fff 0%, #d1e6ff 55%, #a4bbef);
+  box-shadow:
+    0 0 18px #abceffcb,
+    0 0 30px 9px #839dff55;
+}
+:where(.hoppin) [data-time="3"] .dayTraveler span:after {
+  opacity: 1;
+}
+:where(.hoppin) [data-time="3"] .dayTraveler span:before {
+  box-shadow: inset 0 0 0 1px #d9ecff72;
+}
+:where(.hoppin) .duration {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+:where(.hoppin) .duration button {
+  padding: 0 0 7px;
+  align-items: flex-end;
+  white-space: nowrap;
+  cursor: inherit;
+  color: #e9efffc7;
+  font-size: clamp(12px, 2.95vw, 15px);
+  letter-spacing: -0.025em;
+  font-weight: 450;
+  line-height: 1.25;
+  transition: color 0.2s;
+}
+:where(.hoppin) .duration button:hover:not(:disabled),
+:where(.hoppin) .duration button[aria-pressed="true"] {
+  color: white;
+}
+:where(.hoppin) .duration button[aria-pressed="true"] {
+  text-shadow: 0 0 15px #ffe4c996;
+}
+:where(.hoppin) .dialTrack.scrubbing {
+  cursor: grabbing;
+}
+:where(.hoppin) .scrubbing .dayTraveler span {
+  scale: 1.14;
+}
+:where(.hoppin) .dialTrack input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  height: 100%;
+  width: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+:where(.hoppin)
+  .dialTrack:has(input:focus-visible):not(.pointerFocus)
+  .dayTraveler
+  span {
+  outline: 2px solid white;
+  outline-offset: 5px;
+}
+:where(.hoppin) .skyTime .scheduled {
+  line-height: 1.38;
+  text-wrap: balance;
+  font-variant-numeric: tabular-nums;
+}
+:where(.hoppin) .skyTime .dialset .heroBtn {
+  min-width: 230px;
+  justify-content: space-between;
+}
+@media (max-width: 520px) {
+  :where(.hoppin) .dialTrack {
+    height: 73px;
+  }
+  :where(.hoppin) .skyTime .scheduled {
+    height: 72px;
+    padding: 13px 0;
+    min-height: 0;
+  }
+  :where(.hoppin) .dayTraveler span {
+    width: 18px;
+    height: 18px;
+    top: -9px;
+    left: -9px;
+  }
+  :where(.hoppin) .skyTime .dialset .heroBtn {
+    min-width: 214px;
+  }
+}
+@media (max-width: 365px) {
+  :where(.hoppin) .skyTime .dialset {
+    width: 97vw;
+  }
+  :where(.hoppin) .duration button {
+    font-size: 11.5px;
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  :where(.hoppin) .dialTrack {
+    height: 59px;
+  }
+  :where(.hoppin) .dayArc {
+    transform: scaleY(0.81);
+    transform-origin: top;
+  }
+  :where(.hoppin) .dayTraveler span {
+    transform: scaleY(1.23);
+    width: 16px;
+    height: 16px;
+    top: -8px;
+    left: -8px;
+  }
+  :where(.hoppin) .duration button {
+    padding-bottom: 0;
+    font-size: 13px;
+  }
+}
+@media (forced-colors: active) {
+  :where(.hoppin) .duration button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}

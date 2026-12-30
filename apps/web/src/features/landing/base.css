@@ -1,0 +1,843 @@
+@font-face {
+  font-family: HoppinSans;
+  src: url(/landing/geist.woff2) format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: HoppinDisplay;
+  src: url(/landing/display.woff2) format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: HoppinAccent;
+  src: url(/landing/accent.woff2) format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+:where(.hoppin) * {
+  box-sizing: border-box;
+}
+.hoppin {
+  --ink: #30394a;
+  --sub: #66655f;
+  --foreground: var(--ink);
+  --paper: #faf9f5;
+  --card: #fff;
+  --background: #f3f2ee;
+  --secondary: #efeee9;
+  --muted: #eae9e4;
+  --line: #2723191e;
+  --border: #302d222b;
+  --input: #a3a195;
+  --blue: #2552e6;
+  --shadow: 0 2px 6px #3930230e, 0 1px 2px #29271e08;
+  --primary: var(--blue);
+  --accent: #dee8ff;
+  --destructive: #ae2e43;
+  --ease: cubic-bezier(0.17, 0.84, 0.21, 1);
+  --pop: 0 22px 66px -29px #25457755, 0 3px 12px #17396513;
+  --max: min(89%, 1560px);
+  --hero: min(88%, 1580px);
+  --display: HoppinDisplay, Georgia, serif;
+  --hand: HoppinAccent, Georgia, serif;
+}
+.hoppin.dark {
+  color-scheme: dark;
+  --ink: #f3f2ee;
+  --sub: #b1b1b6;
+  --blue: #91a8ff;
+  --secondary: #191919;
+  --accent: #262837;
+  --card: #181818;
+  --background: #121212;
+  --paper: #000;
+  --muted: #252525;
+  --line: #ffffff24;
+  --border: #ffffff35;
+  --input: #767676;
+  --destructive: #ff98a8;
+  --shadow: 0 2px 5px #0002;
+  --pop: 0 0 0 1px #ffffff26, 0 20px 85px #000b;
+}
+html:has(.hoppin) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--input) transparent;
+  scroll-padding-top: 18px;
+}
+.hoppin {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    400 14px / 1.45 HoppinSans,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.022em;
+  font-synthesis: none;
+}
+html:has(.hoppin) {
+  scrollbar-gutter: stable;
+}
+html:has(.hoppin dialog[open]) {
+  overflow: hidden;
+}
+:where(.hoppin) button,
+:where(.hoppin) a,
+:where(.hoppin) input,
+:where(.hoppin) select {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+:where(.hoppin) button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 425;
+  padding: 0;
+  line-height: 1.3;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition:
+    box-shadow 0.3s,
+    background-color 0.24s,
+    color 0.24s,
+    translate 0.32s var(--ease),
+    scale 0.2s;
+}
+:where(.hoppin) svg {
+  flex: none;
+}
+:where(.hoppin) button svg {
+  stroke-width: 1.65;
+}
+:where(.hoppin) button:hover:not(:disabled) {
+  color: var(--blue);
+}
+:where(.hoppin) button:active:not(:disabled) {
+  filter: brightness(0.96);
+}
+:where(.hoppin) button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+:where(.hoppin) button:focus-visible,
+:where(.hoppin) input:focus-visible,
+:where(.hoppin) a:focus-visible,
+:where(.hoppin) canvas:focus-visible,
+:where(.hoppin) select:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+:where(.hoppin) ::selection {
+  color: #193570;
+  background: #c2d5ff;
+}
+:where(.hoppin) a {
+  text-underline-offset: 3px;
+}
+:where(.hoppin) .skip {
+  position: fixed;
+  top: -100px;
+}
+:where(.hoppin) .skip:focus {
+  top: 6px;
+  left: 8px;
+  background: var(--card);
+  padding: 8px;
+  z-index: 100;
+}
+:where(.hoppin) img {
+  display: block;
+  object-fit: cover;
+  user-select: none;
+}
+:where(.hoppin) h1,
+:where(.hoppin) h2,
+:where(.hoppin) h3,
+:where(.hoppin) p {
+  margin: 0;
+}
+:where(.hoppin) h1,
+:where(.hoppin) h2,
+:where(.hoppin) h3 {
+  font: 400 clamp(50px, 5vw, 84px) / 1.08 var(--display);
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+:where(.hoppin) h2 {
+  font-size: clamp(39px, 4.25vw, 72px);
+}
+:where(.hoppin) h3 {
+  font-size: 30px;
+  letter-spacing: -0.035em;
+}
+:where(.hoppin) em {
+  font: italic 400 1.19em / 0.94 var(--hand);
+  color: var(--blue);
+  letter-spacing: -0.025em;
+}
+:where(.hoppin) p,
+:where(.hoppin) .caption {
+  color: var(--sub);
+  line-height: 1.6;
+  font-size: 16px;
+  max-width: 58ch;
+  text-wrap: pretty;
+}
+:where(.hoppin) b,
+:where(.hoppin) strong {
+  font-weight: 480;
+}
+:where(.hoppin) small {
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 400;
+}
+:where(.hoppin) .av {
+  width: 32px;
+  height: 32px;
+  border-radius: 100%;
+  flex: none;
+}
+:where(.hoppin) .tiny {
+  width: 48px;
+  height: 43px;
+  flex: none;
+  border-radius: 9px;
+}
+:where(.hoppin) .logo {
+  font: 400 29px / 1.15 var(--display);
+  gap: 7px;
+  letter-spacing: -0.07em;
+}
+:where(.hoppin) .logo svg {
+  stroke-width: 3.3;
+  color: var(--blue);
+  transition: rotate 0.48s var(--ease);
+}
+:where(.hoppin) .logo svg ellipse {
+  transition: translate 0.4s var(--ease);
+}
+:where(.hoppin) .logo:hover svg {
+  rotate: 22deg;
+}
+:where(.hoppin) .logo:hover ellipse:first-child {
+  translate: 3px;
+}
+:where(.hoppin) .logo:hover ellipse:last-child {
+  translate: -3px;
+}
+:where(.hoppin) .actions,
+:where(.hoppin) .pill,
+:where(.hoppin) .switch,
+:where(.hoppin) .title,
+:where(.hoppin) nav,
+:where(.hoppin) .profile,
+:where(.hoppin) .filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+:where(.hoppin) .title,
+:where(.hoppin) .filter {
+  justify-content: space-between;
+}
+:where(.hoppin) .btn,
+:where(.hoppin) .ico,
+:where(.hoppin) .pill {
+  min-height: 44px;
+  border-radius: 13px;
+  padding: 0 18px;
+  color: white;
+  background: #2852ed;
+  box-shadow:
+    inset 0 1px #ffffff40,
+    inset 0 -1px #182f9b33,
+    0 3px 10px #284fff14;
+  flex: none;
+  white-space: nowrap;
+  font-weight: 490;
+}
+:where(.hoppin) .btn:not(.soft):hover:not(:disabled) {
+  background: #1640d2;
+  color: white;
+
+  box-shadow: 0 5px 17px #264eed30;
+}
+:where(.hoppin) .btn.soft,
+:where(.hoppin) .ico,
+:where(.hoppin) .pill {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--card) 68%, transparent);
+  box-shadow: var(--shadow);
+}
+:where(.hoppin) .btn.soft:hover:not(:disabled),
+:where(.hoppin) .ico:hover:not(:disabled),
+:where(.hoppin) .pill:hover {
+  background: var(--card);
+
+  box-shadow: 0 6px 14px #243c6811;
+}
+:where(.hoppin) .ico {
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+  padding: 0;
+}
+:where(.hoppin) .btn.danger {
+  background: #ba3650;
+}
+:where(.hoppin) .dangerText,
+:where(.hoppin) .error {
+  color: var(--destructive);
+}
+:where(.hoppin) .error:empty {
+  display: none;
+}
+:where(.hoppin) .pill {
+  padding: 5px 16px 5px 6px;
+  border-radius: 40px;
+  gap: 9px;
+}
+:where(.hoppin) .heroBtn {
+  gap: 24px;
+}
+:where(.hoppin) .heroBtn svg,
+:where(.hoppin) .pill svg {
+  transition: translate 0.3s var(--ease);
+}
+:where(.hoppin) .heroBtn:hover svg,
+:where(.hoppin) .pill:hover svg {
+  color: inherit;
+}
+:where(.hoppin) .label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+:where(.hoppin) .label strong {
+  font-size: 15px;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 15px;
+    filter: blur(3px);
+  }
+}
+@keyframes glaze {
+  from {
+    background-position: 140% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+.hoppin.dark .world:after {
+  display: none;
+}
+.hoppin.dark #viewer {
+  background: #000;
+}
+.hoppin.dark .pill,
+.hoppin.dark button.soft {
+  background: #151515;
+}
+html.themeReveal * {
+  view-transition-name: none;
+}
+html.themeReveal::view-transition-group(root) {
+  animation: none;
+}
+html.themeReveal::view-transition-old(root),
+html.themeReveal::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.themeReveal::view-transition-new(root) {
+  animation: openTheme 0.57s cubic-bezier(0.35, 0, 0.15, 1) both;
+}
+@keyframes openTheme {
+  from {
+    clip-path: circle(0 at var(--point));
+  }
+  to {
+    clip-path: circle(145vmax at var(--point));
+  }
+}
+:where(.hoppin) .sphere {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: clamp(34px, 5vh, 58px);
+  min-width: 0;
+}
+:where(.hoppin) .world {
+  position: relative;
+  width: min(94%, 67svh, 770px);
+  aspect-ratio: 1;
+  isolation: isolate;
+  min-width: 330px;
+}
+:where(.hoppin) .world:before {
+  content: "";
+  position: absolute;
+  inset: 3%;
+  background: var(--secondary);
+  border-radius: 50%;
+  opacity: 0.8;
+  transition: opacity 0.65s;
+}
+:where(.hoppin) .world.ready:before {
+  opacity: 0;
+  animation: none;
+}
+:where(.hoppin) .world.staticPhoto:before {
+  background: url("/landing/pics/7.webp") center / cover;
+  opacity: 1;
+}
+:where(.hoppin) .world.staticPhoto canvas {
+  display: none;
+}
+:where(.hoppin) .world:after {
+  content: "";
+  position: absolute;
+  bottom: -5.4%;
+  left: 15%;
+  width: 70%;
+  height: 6%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse closest-side, #47391c33, transparent);
+  filter: blur(8px);
+  z-index: -1;
+  animation: enter 0.7s both;
+}
+:where(.hoppin) .world canvas {
+  border-radius: 50%;
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  outline-offset: 9px;
+  touch-action: pan-y;
+  cursor: grab;
+  opacity: 0;
+}
+:where(.hoppin) .ready canvas {
+  animation: orbIn 1.05s var(--ease) both;
+}
+:where(.hoppin) .world.turning canvas {
+  cursor: grabbing;
+}
+@keyframes turnUp {
+  from {
+    opacity: 0;
+    transform: perspective(800px) translateY(22px) rotateX(-16deg) rotateY(8deg);
+  }
+}
+@keyframes orbIn {
+  from {
+    opacity: 0;
+    transform: scale(0.89) rotate(-12deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes shimmer {
+  to {
+    opacity: 0.4;
+  }
+}
+@media (max-width: 1200px) {
+  .hoppin {
+    --max: 92%;
+    --hero: 90%;
+  }
+}
+@media (max-width: 940px) {
+  :where(.hoppin) .world {
+    min-width: 0;
+    width: 96%;
+  }
+  :where(.hoppin) .masttext h1 {
+    font-size: 43px;
+  }
+  :where(.hoppin) .roomTools .btn {
+    font-size: 13px;
+    padding: 0 14px;
+  }
+  :where(.hoppin) .example h3 {
+    font-size: 40px;
+  }
+}
+@media (max-width: 860px) and (orientation: portrait), (max-width: 700px) {
+  :where(.hoppin) .sphere {
+    width: 100%;
+    gap: 32px;
+  }
+  :where(.hoppin) .world {
+    width: min(85vw, 44svh, 520px);
+    min-width: min(70vw, 340px);
+  }
+  :where(.hoppin) .sphere .world canvas {
+    touch-action: pan-y;
+  }
+}
+@media (max-width: 700px) {
+  .hoppin {
+    --max: 90%;
+    --hero: 89%;
+  }
+  :where(.hoppin) .logo {
+    font-size: 23px;
+    gap: 4px;
+  }
+  :where(.hoppin) .logo svg {
+    width: 31px;
+  }
+  :where(.hoppin) .pill .av {
+    width: 29px;
+    height: 29px;
+  }
+  :where(.hoppin) .sphere {
+    gap: 26px;
+  }
+  :where(.hoppin) .world {
+    width: min(84vw, 41.5svh);
+    min-width: min(72vw, 324px);
+  }
+  :where(.hoppin) .world:after {
+    filter: blur(4px);
+  }
+  :where(.hoppin) .example h3 {
+    font-size: 43px;
+    margin-bottom: 12px;
+  }
+  :where(.hoppin) #explore .ico {
+    width: 35px;
+    height: 35px;
+    min-height: 35px;
+  }
+  :where(.hoppin) .title h1 {
+    font-size: 40px;
+  }
+  :where(.hoppin) .title .btn {
+    padding: 0 14px;
+    font-size: 13px;
+    min-height: 41px;
+  }
+  :where(.hoppin) .filter .ico {
+    width: 29px;
+    min-height: 33px;
+    height: 33px;
+  }
+  :where(.hoppin) .section h2 {
+    font-size: 27px;
+  }
+  :where(.hoppin) .masttext h1 {
+    font-size: 39px;
+    max-width: 90%;
+  }
+  :where(.hoppin) .roomTools .btn {
+    flex: 1;
+    padding: 0 11px;
+    min-height: 41px;
+  }
+  :where(.hoppin) .roomTools .ico {
+    margin-left: auto;
+  }
+  :where(.hoppin) dialog:not(#viewer) {
+    margin: auto auto 0;
+    width: 100%;
+    max-width: 100vw;
+    border-radius: 23px 23px 0 0;
+    padding: 23px 21px max(27px, env(safe-area-inset-bottom));
+  }
+  :where(.hoppin) dialog[open]:not(#viewer) {
+    animation: slide 0.39s var(--ease) both;
+  }
+  :where(.hoppin) #sheet .modalHead h2 {
+    font-size: 33px;
+  }
+  :where(.hoppin) .screenBar {
+    padding: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  :where(.hoppin) .screenBar > div {
+    gap: 8px;
+    width: 100%;
+    justify-content: flex-end;
+  }
+  :where(.hoppin) .screenBar .label strong {
+    font-size: 14px;
+  }
+  :where(.hoppin) #media > [data-act="nextFile"] {
+    right: 9px;
+  }
+  :where(.hoppin) #media > [data-act="backFile"] {
+    left: 9px;
+  }
+  :where(.hoppin) #media > .ico {
+    width: 34px;
+    height: 34px;
+    min-height: 34px;
+  }
+  :where(.hoppin) .dock {
+    padding-bottom: max(21px, env(safe-area-inset-bottom));
+  }
+  :where(.hoppin) .mini {
+    width: 37px;
+    height: 47px;
+  }
+}
+@media (max-width: 390px) {
+  :where(.hoppin) .title h1 {
+    font-size: 35px;
+  }
+  :where(.hoppin) .title .btn {
+    font-size: 12px;
+    padding: 0 10px;
+  }
+  :where(.hoppin) .filter .ico {
+    width: 25px;
+  }
+  :where(.hoppin) .section h2 {
+    font-size: 25px;
+  }
+}
+@media (max-width: 350px) {
+  :where(.hoppin) .title h1 {
+    font-size: 34px;
+  }
+  :where(.hoppin) .masttext h1 {
+    font-size: 35px;
+  }
+  :where(.hoppin) .roomTools .btn {
+    font-size: 12px;
+    padding: 0 9px;
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  :where(.hoppin) .world {
+    min-width: 0;
+    width: min(36vw, 61vh);
+  }
+  :where(.hoppin) .sphere {
+    gap: 11px;
+  }
+}
+@media (min-width: 941px) and (max-height: 780px) {
+  :where(.hoppin) .sphere {
+    gap: 29px;
+  }
+  :where(.hoppin) .world {
+    width: min(88%, 64vh);
+  }
+}
+@keyframes slide {
+  from {
+    translate: 0 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.hoppin) .world.ready:before {
+    opacity: 0;
+  }
+}
+@media (max-width: 700px) {
+  :where(.hoppin) .title .btn.soft {
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+    width: 41px;
+  }
+}
+@media (min-width: 701px) and (max-width: 940px) {
+  :where(.hoppin) .example h3 {
+    font-size: 36px;
+  }
+}
+:where(.hoppin) .masttext h1 {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  :where(.hoppin) .screenBar .label {
+    max-width: calc(100vw - 86px);
+  }
+  :where(.hoppin) .screenBar > div {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 350px) {
+  :where(.hoppin) .title .btn.soft {
+    display: none;
+  }
+}
+@media (min-width: 1201px) {
+  :where(.hoppin) .world {
+    width: min(92%, 65svh, 750px);
+  }
+}
+@media (max-width: 700px) {
+  :where(.hoppin) .logo {
+    font-size: 25px;
+  }
+}
+:where(.hoppin) #explore.atlas {
+  width: min(88%, 1360px);
+  margin: 0 auto;
+  padding: clamp(72px, 10vw, 160px) 0;
+  display: grid;
+  grid-template-columns: 42% 58%;
+  align-items: center;
+}
+:where(.hoppin) .atlas .discover {
+  padding-left: 5vw;
+}
+:where(.hoppin) .discover h2 {
+  font: 400 clamp(50px, 4.9vw, 80px) / 1.05 var(--display);
+  letter-spacing: -0.061em;
+}
+:where(.hoppin) .discover h2 {
+  font-size: clamp(68px, 7vw, 114px);
+}
+:where(.hoppin) .discover em {
+  font: italic 1.19em / 0.95 var(--hand);
+  letter-spacing: -0.025em;
+  color: var(--blue);
+}
+:where(.hoppin) .discover p {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--sub);
+  letter-spacing: -0.025em;
+}
+:where(.hoppin) .discover p {
+  margin: 24px 0;
+  max-width: 28ch;
+}
+:where(.hoppin) .locationCard {
+  display: flex;
+  width: min(100%, 310px);
+  align-items: center;
+  box-shadow: var(--shadow);
+  padding: 8px 18px 8px 8px;
+  background: var(--card);
+  gap: 14px;
+  text-align: left;
+  border-radius: 19px;
+  transition: transform 0.35s var(--ease);
+}
+:where(.hoppin) .locationCard img {
+  width: 58px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+}
+:where(.hoppin) .locationCard > svg {
+  margin-left: auto;
+}
+:where(.hoppin) .locationCard:hover {
+  color: var(--blue);
+}
+:where(.hoppin) .atlas .sphere {
+  margin: 0;
+  width: 100%;
+  gap: 40px;
+}
+:where(.hoppin) .atlas .world {
+  min-width: 0;
+  width: min(100%, 67svh, 710px);
+  margin: 0;
+}
+@keyframes unfile {
+  from {
+    translate: 0 20%;
+    rotate: 0deg;
+  }
+}
+@media (max-width: 1000px) {
+  :where(.hoppin) .discover h2 {
+    font-size: 7.6vw;
+  }
+  :where(.hoppin) .atlas .discover {
+    padding: 0;
+  }
+  :where(.hoppin) #explore.atlas {
+    gap: 3%;
+    grid-template-columns: 42% 55%;
+  }
+}
+@media (max-width: 739px) {
+  :where(.hoppin) #explore.atlas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    padding-bottom: 168px;
+  }
+  :where(.hoppin) .atlas .world {
+    width: min(85vw, 47svh, 450px);
+  }
+  :where(.hoppin) .atlas .sphere {
+    order: 2;
+    gap: 26px;
+  }
+  :where(.hoppin) .atlas .world {
+    min-height: 0;
+  }
+  :where(.hoppin) .discover h2 {
+    font-size: clamp(44px, 11vw, 66px);
+  }
+  :where(.hoppin) .discover br {
+    display: none;
+  }
+  :where(.hoppin) .discover em:before {
+    content: " ";
+  }
+  :where(.hoppin) .discover p {
+    font-size: 15px;
+    margin: 12px auto 0;
+    max-width: 32ch;
+  }
+  :where(.hoppin) .globePick {
+    position: absolute;
+    bottom: 63px;
+    left: 50%;
+    translate: -50% 0;
+    width: min(94%, 320px);
+  }
+  :where(.hoppin) .locationCard {
+    margin: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.hoppin) .atlas .world.ready canvas {
+    opacity: 1;
+  }
+}

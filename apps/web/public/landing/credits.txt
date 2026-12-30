@@ -1,0 +1,270 @@
+Photography used in the Hoppin demo
+https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200&q=82
+https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&q=82
+https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1200&q=82
+https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=82
+https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=700&q=82
+https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=700&q=82
+https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700&q=82
+https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1200&q=82
+https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=700&q=82
+https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=700&q=82
+https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200&q=82
+https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1200&q=82
+https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700&q=82
+https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=128&q=82
+https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=128&q=82
+https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=128&q=82
+https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200&q=82
+https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700&q=82
+https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1200&q=82
+https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=700&q=82
+https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=700&q=82
+https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200&q=82
+https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=700&q=82
+https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1200&q=82
+https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=1200&q=82
+https://images.pexels.com/photos/1649691/pexels-photo-1649691.jpeg
+https://images.pexels.com/photos/1374064/pexels-photo-1374064.jpeg
+https://images.pexels.com/photos/1486222/pexels-photo-1486222.jpeg
+https://images.pexels.com/photos/1005417/pexels-photo-1005417.jpeg
+https://images.pexels.com/photos/3171837/pexels-photo-3171837.jpeg
+https://images.pexels.com/photos/2889494/pexels-photo-2889494.jpeg
+https://images.pexels.com/photos/1024960/pexels-photo-1024960.jpeg
+https://images.pexels.com/photos/1268855/pexels-photo-1268855.jpeg
+https://images.pexels.com/photos/1098365/pexels-photo-1098365.jpeg
+https://images.pexels.com/photos/386009/pexels-photo-386009.jpeg
+https://images.pexels.com/photos/1408221/pexels-photo-1408221.jpeg
+https://images.pexels.com/photos/2474690/pexels-photo-2474690.jpeg
+https://images.pexels.com/photos/1654489/pexels-photo-1654489.jpeg
+https://images.pexels.com/photos/1252983/pexels-photo-1252983.jpeg
+https://images.pexels.com/photos/3014856/pexels-photo-3014856.jpeg
+https://images.pexels.com/photos/3217911/pexels-photo-3217911.jpeg
+https://images.pexels.com/photos/1267693/pexels-photo-1267693.jpeg
+https://images.pexels.com/photos/1309240/pexels-photo-1309240.jpeg
+https://images.pexels.com/photos/1430675/pexels-photo-1430675.jpeg
+https://images.pexels.com/photos/7149165/pexels-photo-7149165.jpeg
+https://images.pexels.com/photos/2070033/pexels-photo-2070033.jpeg
+https://images.pexels.com/photos/1449791/pexels-photo-1449791.jpeg
+https://images.pexels.com/photos/1105666/pexels-photo-1105666.jpeg
+https://images.pexels.com/photos/3225528/pexels-photo-3225528.jpeg
+https://images.pexels.com/photos/175658/pexels-photo-175658.jpeg
+https://images.pexels.com/photos/2549056/pexels-photo-2549056.jpeg
+https://images.pexels.com/photos/4319752/pexels-photo-4319752.jpeg
+
+Copyright (c) 2023 Vercel, in collaboration with basement.studio
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION AND CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Calendar Lens
+Dinggao · https://dinggao.design/design/apple-glass-calendar-lens
+Free component identified as MIT by https://dinggao.design/terms
+Private adaptation with separate source files, viewport and input changes.
+The website also restricts redistribution in competing libraries. Review this before release.
+
+MIT License
+
+Copyright (c) 2026 Dinggao
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+https://images.pexels.com/photos/3184183/pexels-photo-3184183.jpeg

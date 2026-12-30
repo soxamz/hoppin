@@ -4,7 +4,9 @@ import { expect, test } from "@playwright/test";
 test("Hoppin serves the home page", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle("Hoppin");
-  await expect(page.getByRole("heading")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: /Every angle,.*in one room/i }),
+  ).toBeVisible();
 });
 test("web can reach the private backend", async ({ request }) => {
   const response = await request.get("/api/ready");
