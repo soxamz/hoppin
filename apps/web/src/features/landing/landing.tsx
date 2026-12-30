@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { AccountMenu, useAccount } from "../auth/session";
 import { motion } from "./dom";
 import { Arrow, Picture } from "./elements";
 import { mountJourney } from "./interaction";
@@ -76,8 +77,22 @@ export function Landing({ children }: Readonly<{ children: ReactNode }>) {
   const [panel, setPanel] = useState("");
   const [error, setError] = useState("");
   const [duration, setDuration] = useState(0);
+  const { data: account } = useAccount();
+  const [roomName, setRoomName] = useState("");
   const [draft, setDraft] = useState("");
   const [notice, setNotice] = useState("");
+  const [showDesigns, setShowDesigns] = useState(false);
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "development" || panel !== "desk") return;
+    const controller = new AbortController();
+    fetch("/landing/designs.html", {
+      method: "HEAD",
+      signal: controller.signal,
+    })
+      .then((response) => setShowDesigns(response.ok))
+      .catch(() => setShowDesigns(false));
+    return () => controller.abort();
+  }, [panel]);
   const openAlbum = useCallback((items: Item[], index: number) => {
     sheet.current?.close();
     setAlbum({ items, index });
@@ -121,7 +136,10 @@ export function Landing({ children }: Readonly<{ children: ReactNode }>) {
         ].includes(name)
       )
         return;
-      if (name === "create") setDuration(Number(id || 0));
+      if (name === "create") {
+        setRoomName("");
+        setDuration(Number(id || 0));
+      }
       setError("");
       setPanel(name);
       sheet.current?.showModal();
@@ -137,13 +155,48 @@ export function Landing({ children }: Readonly<{ children: ReactNode }>) {
           ?.setAttribute("aria-label", "Dark theme");
       }
     } catch {}
+    function syncTheme(event: StorageEvent) {
+      if (event.key !== "hoppin-theme" && event.key !== null) return;
+      const dark = event.newValue !== "light";
+      document.querySelector(".hoppin")?.classList.toggle("dark", dark);
+      document
+        .querySelector("[data-act=theme]")
+        ?.setAttribute("aria-label", dark ? "Light theme" : "Dark theme");
+    }
+    window.addEventListener("storage", syncTheme);
     const dispose = mountJourney({ action, openAlbum, pickRoom });
-    const jump = () => scroll(location.hash.slice(1), true);
+    const jump = () => {
+      const name = location.hash.slice(1);
+      if (name === "resume") {
+        history.replaceState(
+          history.state,
+          "",
+          location.pathname + location.search,
+        );
+        action("create", "3");
+        try {
+          setRoomName(
+            sessionStorage.getItem("hoppin-room-name")?.slice(0, 60) ?? "",
+          );
+          sessionStorage.removeItem("hoppin-room-name");
+        } catch {}
+        return;
+      }
+      if (["create", "join", "desk"].includes(name)) {
+        history.replaceState(
+          history.state,
+          "",
+          location.pathname + location.search,
+        );
+        action(name);
+      } else scroll(name, true);
+    };
     const frame = requestAnimationFrame(jump);
     window.addEventListener("hashchange", jump);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("hashchange", jump);
+      window.removeEventListener("storage", syncTheme);
       dispose();
     };
   }, [action, openAlbum]);
@@ -162,7 +215,10 @@ export function Landing({ children }: Readonly<{ children: ReactNode }>) {
     about: "About this preview",
   };
   return (
-    <div className="hoppin dark">
+    <div className="hoppin dark" suppressHydrationWarning>
+      <script>
+        {`try { if (localStorage.getItem("hoppin-theme") === "light") document.currentScript.parentElement.classList.remove("dark") } catch {}`}
+      </script>
       <a href="#main" className="skip">
         Skip to content
       </a>
@@ -184,6 +240,7 @@ export function Landing({ children }: Readonly<{ children: ReactNode }>) {
         <h2 id="dialog-title">{heading[panel]}</h2>
         {panel === "tourMenu" && (
           <nav>
+            <AccountMenu />
             {[
               ["how", "How it works"],
               ["explore", "Explore rooms"],
@@ -223,6 +280,13 @@ export function Landing({ children }: Readonly<{ children: ReactNode }>) {
                 setError("Enter a name.");
                 return;
               }
+              if (duration === 3 && !account) {
+                try {
+                  sessionStorage.setItem("hoppin-room-name", name);
+                } catch {}
+                location.assign("/sign-in?next=create");
+                return;
+              }
               setDraft(name);
               setPanel("desk");
             }}
@@ -235,6 +299,8 @@ export function Landing({ children }: Readonly<{ children: ReactNode }>) {
               <span>Room name</span>
               <input
                 name="name"
+                value={roomName}
+                onChange={(event) => setRoomName(event.target.value)}
                 maxLength={60}
                 required
                 placeholder="Italian summer"
@@ -254,16 +320,28 @@ export function Landing({ children }: Readonly<{ children: ReactNode }>) {
               </select>
             </label>
             {duration === 3 && (
-              <small>Keeping a real room will require an owner account.</small>
+              <small>Permanent rooms require an owner account.</small>
             )}
             <button className="btn" type="submit">
-              Create demo room <Arrow />
+              {duration === 3 && !account
+                ? "Sign in to continue"
+                : "Create demo room"}{" "}
+              <Arrow />
             </button>
           </form>
         )}
         {panel === "desk" && (
           <>
-            <p>Local preview · Sample rooms</p>
+            <p>
+              Sample rooms · <AccountMenu />
+            </p>
+            {showDesigns && (
+              <p>
+                <a href="/landing/designs.html#review">All designs ↗</a>
+                {" · "}
+                <a href="/landing/designs.html#signin">Sign-in preview ↗</a>
+              </p>
+            )}
             {draft && (
               <div className="draft">
                 <strong>{draft}</strong>

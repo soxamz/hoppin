@@ -46,7 +46,7 @@ export function Mark() {
       aria-hidden="true"
       width="38"
       height="36"
-      viewBox="0 0 44 40"
+      viewBox="-1 0 50 40"
       fill="none"
     >
       <g stroke="currentColor" strokeWidth="3.5">

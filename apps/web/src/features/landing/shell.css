@@ -140,3 +140,8 @@ html:has(.hoppin.dark) {
   background: black;
   color-scheme: dark;
 }
+
+.hoppin .labHead .pill {
+  padding: 0 17px;
+  text-decoration: none;
+}

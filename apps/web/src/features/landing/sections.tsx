@@ -9,6 +9,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { CSSProperties } from "react";
+import { AccountLink } from "../auth/session";
 import { Arrow, Badge, Create, Mark, Picture } from "./elements";
 import {
   carousel,
@@ -48,10 +49,7 @@ export function Hero() {
             <HugeiconsIcon icon={Sun03Icon} size={19} className="dayIcon" />
             <HugeiconsIcon icon={Moon02Icon} className="nightIcon" size={19} />
           </button>
-          <button type="button" className="pill" data-act="desk">
-            <Picture id={24} className="av" />
-            My rooms <Arrow />
-          </button>
+          <AccountLink />
           <button
             type="button"
             className="ico"
@@ -197,7 +195,7 @@ export function Invitation() {
             <svg viewBox="0 0 560 500" fill="none" aria-hidden="true">
               <path
                 className="towardPrint"
-                d="M 446 25 Q 440 59 374 39 M 384 36 L 373 39 L 380 48"
+                d="M 453 34 C 435 64 387 10 350 37 M 354 25 L 350 37 L 363 39"
               />
               <defs>
                 <linearGradient id="seal-ink" x1="0" y1="0" x2="0" y2="1">
@@ -207,7 +205,7 @@ export function Invitation() {
               </defs>
               <path
                 className="towardSeal"
-                d="M 418 69 C 472 136 400 239 295 279 M 301 265 L 294 279 L 310 282"
+                d="M 418 69 C 472 136 400 239 286 279 M 293 265 L 286 279 L 302 282"
               />
             </svg>
             <em>break the seal</em>
