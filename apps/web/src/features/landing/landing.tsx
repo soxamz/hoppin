@@ -15,7 +15,7 @@ import { Viewer } from "./viewer";
 const targets: Record<string, string> = {
   top: "home",
   how: "how",
-  explore: "examples",
+  explore: "explore",
   questions: "questions",
   lifetime: "lifetime",
   gallery: "gallery",

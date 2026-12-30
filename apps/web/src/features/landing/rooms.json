@@ -2,20 +2,7 @@
   {
     "name": "Italian summer",
     "code": "sea729",
-    "photos": [
-      "x91",
-      "x33",
-      "x44",
-      "x64",
-      "x17",
-      "x19",
-      "x97",
-      "x57",
-      "x31",
-      "x74",
-      "x96",
-      7
-    ]
+    "photos": ["x91", "x33", "x44", "x64", "x17", "x57", "x31", "x74", "x96", 7]
   },
   {
     "name": "Into the Alps",
@@ -30,7 +17,7 @@
   {
     "name": "Night swim",
     "code": "band72",
-    "photos": ["x65", 31, 32, "x79", "x8", "x101", 30, 33]
+    "photos": ["x65", 31, 32, "x79", "x8", "x101", 33]
   },
   {
     "name": "Studio visits",
@@ -45,6 +32,6 @@
   {
     "name": "Tokyo nights",
     "code": "neon55",
-    "photos": ["x75", "x15", 30, "x101", "x4"]
+    "photos": ["x75", "x15", 30, "x4"]
   }
 ]

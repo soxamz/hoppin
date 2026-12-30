@@ -1,5 +1,14 @@
 import { expect, test } from "@playwright/test";
 import collection from "../apps/web/src/features/landing/collection.json";
+import rooms from "../apps/web/src/features/landing/rooms.json";
+
+test("sample photos belong to one room and covers match their room", () => {
+  const photos = rooms.flatMap((room) => room.photos);
+  expect(new Set(photos).size).toBe(photos.length);
+  for (const [code, , cover] of collection.walks) {
+    expect(rooms.find((room) => room.code === code)?.photos).toContain(cover);
+  }
+});
 
 test("shared items have unique covers", () => {
   const samples = [
@@ -67,7 +76,11 @@ for (const width of [390, 1366]) {
       ),
     ).toBe(true);
     const globe = page.locator(".world.ready canvas");
-    await page.locator("#explore").scrollIntoViewIfNeeded();
+    if (width < 740) await page.locator('[data-act="tourMenu"]').click();
+    await page
+      .getByRole("button", { name: "Explore rooms", exact: true })
+      .click();
+    await expect(page.locator("#explore")).toBeInViewport({ ratio: 0.5 });
     await globe.click();
     await expect(page.locator(".locationCard")).not.toHaveAttribute(
       "data-act",
