@@ -327,14 +327,7 @@ export function Access({ mode }: { mode: Mode }) {
     <Frame variant="access">
       <header>
         <Brand />
-        <div className="guestEntry">
-          <Theme />
-          {mode === "sign-in" && (
-            <a className="softLink" href="/rooms">
-              Continue as guest <Arrow />
-            </a>
-          )}
-        </div>
+        <Theme />
       </header>
       <main>
         <Prints mode={mode} />

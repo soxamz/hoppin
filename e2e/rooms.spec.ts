@@ -10,7 +10,10 @@ for (const width of [320, 820, 1440]) {
       route.fulfill({ json: { rooms: [], events: [], pending: ["1234abcd"] } }),
     );
     await page.goto("/sign-in");
-    await page.getByText("Continue as guest").click();
+    await expect(page.getByLabel("Email address")).toBeVisible();
+    await expect(page.getByText("Continue as guest")).toHaveCount(0);
+    await expect(page.locator('header a[href="/rooms"]')).toHaveCount(0);
+    await page.goto("/rooms");
     await expect(page.getByText("Waiting for approval")).toBeVisible();
     await page.getByText("Create room").click();
     await page.getByLabel("Room name").fill("Mountain air");
