@@ -3,8 +3,7 @@
   flex-direction: column;
   padding: 0 var(--edge) clamp(22px, 4vw, 70px);
 }
-.access > header,
-.access > header > div {
+.access > header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -73,7 +72,6 @@
   position: relative;
   width: min(54cqw, 49cqh);
   aspect-ratio: 0.84;
-  top: -4%;
   perspective: 1200px;
   animation: studioEnter 0.7s var(--ease);
 }
@@ -191,48 +189,6 @@
   width: 52%;
   fill: none;
 }
-.printNav,
-.printNav > div {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-.printNav {
-  position: absolute;
-  bottom: 5%;
-  padding: 6px 9px;
-  border-radius: 50px;
-  background: #080d2080;
-  box-shadow: inset 0 0 0 1px #ffffff21;
-  backdrop-filter: blur(15px);
-}
-.printNav button {
-  width: 34px;
-  height: 36px;
-  color: white;
-}
-.printNav > div button {
-  width: 25px;
-  height: 30px;
-  opacity: 0.62;
-  border-radius: 5px;
-  overflow: hidden;
-  transition:
-    transform 0.28s var(--ease),
-    opacity 0.3s;
-}
-.printNav > div button[aria-pressed="true"] {
-  opacity: 1;
-  transform: scale(1.13);
-  box-shadow: 0 0 0 1.5px white;
-}
-.printNav > div button:hover {
-  opacity: 1;
-}
-.printNav img {
-  width: 100%;
-  height: 100%;
-}
 .entryPanel {
   width: min(100%, 394px);
   margin: auto;
@@ -287,7 +243,7 @@
   width: 50px;
   color: var(--sub);
 }
-.entryPanel a:not(.previewShortcut, .member a) {
+.entryPanel a:not(.member a) {
   color: var(--blue);
 }
 .entryPanel .forgot {
@@ -308,22 +264,11 @@
 .entryPanel .member a:hover svg:last-child {
   transform: translateX(3px);
 }
-.entryPanel form p,
-.entryPanel .previewShortcut {
+.entryPanel form p {
   text-align: center;
   font-size: 14px;
 }
-.entryPanel .previewShortcut {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  margin-top: 24px;
-  color: var(--sub);
-  font-size: 13px;
-}
-.entryPanel form a:hover,
-.entryPanel .previewShortcut:hover {
+.entryPanel form a:hover {
   text-decoration: underline;
 }
 .studio p[role="alert"] {
@@ -388,12 +333,6 @@
   .access main {
     grid-template-columns: 1fr 1fr;
   }
-  .printNav {
-    gap: 2px;
-  }
-  .printNav > div {
-    gap: 6px;
-  }
   .entryPanel h1 {
     font-size: 5.7vw;
   }
@@ -404,9 +343,6 @@
   }
   .access > header {
     height: 70px;
-  }
-  .access > header > div {
-    gap: 6px;
   }
   .access .softLink {
     min-height: 36px;
@@ -428,25 +364,12 @@
   .photoPile {
     width: 58cqh;
     top: 0;
-    left: -5%;
   }
   .printCaption > span {
     display: none;
   }
   .paperPrint .printCaption em {
     font-size: 6.1cqh;
-  }
-  .printNav {
-    right: 4%;
-    flex-direction: column;
-    bottom: auto;
-    padding: 5px;
-  }
-  .printNav > div {
-    display: none;
-  }
-  .printNav button {
-    width: 32px;
   }
   .postStamp {
     border-width: 1px;
@@ -461,9 +384,6 @@
   .entryPanel input {
     height: 47px;
     margin-top: 6px;
-  }
-  .entryPanel .previewShortcut {
-    margin-top: 18px;
   }
 }
 @media (max-width: 365px) {

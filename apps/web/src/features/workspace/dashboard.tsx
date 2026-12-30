@@ -4,7 +4,6 @@ import {
   ArrowLeft01Icon,
   ArrowRight01Icon,
   Cancel01Icon,
-  Clock01Icon,
   DashboardSquare01Icon,
   FavouriteIcon,
   Folder01Icon,
@@ -16,12 +15,11 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
-import { useAccount } from "../auth/session";
 import { Arrow, Picture } from "../landing/elements";
 import { type Album, keepsakes, times } from "../landing/media";
 import { Viewer } from "../landing/viewer";
-import { Brand, Frame, Theme } from "./frame";
+import { animateWorkspace, DeskHead, DeskHeading, useRoute } from "./desk";
+import { Frame } from "./frame";
 import {
   changed,
   fileName,
@@ -37,11 +35,6 @@ import "../landing/viewer.css";
 import "./dashboard.css";
 
 type Update = (state: Library) => void;
-const nav = [
-  ["rooms", "My rooms", Folder01Icon],
-  ["favorites", "Favorites", FavouriteIcon],
-  ["activity", "Activity", Clock01Icon],
-] as const;
 const types = ["All", "Photos", "Videos", "PDFs", "Files"];
 const filters = ["All rooms", "Permanent", "Temporary"];
 function toRoom(room: Room) {
@@ -50,70 +43,24 @@ function toRoom(room: Room) {
 function expiry(room: Room, now: number) {
   return room.until ? `Closes in ${stamp(room.until, now)}` : "Permanent";
 }
-function animateWorkspace(change: () => void) {
-  if (
-    !document.startViewTransition ||
-    matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    document.querySelector("dialog[open]")
-  ) {
-    change();
-    return;
-  }
-  document.startViewTransition(() => flushSync(change));
-}
-function useRoute() {
-  const [route, setRoute] = useState("");
-  useEffect(() => {
-    function read() {
-      const next = location.hash.slice(1) || "rooms";
-      if (next === "join" || next === "create") {
-        setRoute(next);
-        return;
-      }
-      animateWorkspace(() => {
-        setRoute(location.hash.slice(1) || "rooms");
-        window.scrollTo(0, 0);
-      });
-    }
-    setRoute(location.hash.slice(1) || "rooms");
-    window.addEventListener("hashchange", read);
-    return () => window.removeEventListener("hashchange", read);
-  }, []);
-  return route;
-}
-
-export function Dashboard() {
-  const { data: user, isPending, isError } = useAccount();
-  const identity = isError ? null : user;
+export function WorkspacePreview() {
   return (
     <Frame variant="workspace">
-      {isPending ? (
-        <main aria-live="polite">Opening rooms…</main>
-      ) : (
-        <Workspace
-          key={identity?.id ?? "preview"}
-          owner={identity?.name}
-          storageKey={`hoppin:studio:v1:${identity?.id ?? "preview"}`}
-        />
-      )}
+      <Workspace />
     </Frame>
   );
 }
-function Workspace({
-  owner,
-  storageKey,
-}: {
-  owner?: string;
-  storageKey: string;
-}) {
+const storageKey = "hoppin:studio:v1:preview";
+function Workspace() {
   const [library, setLibrary] = useState<Library | null>(null);
   const [memory, setMemory] = useState(false);
-  const [now, setNow] = useState(() => Date.now());
+  const [now, setNow] = useState(0);
   const [album, setAlbum] = useState<Album | null>(null);
   const route = useRoute();
   const modal = route === "create" || route === "join";
   useEffect(() => {
     const read = () => {
+      setNow(Date.now());
       try {
         const current = restore(localStorage.getItem(storageKey));
         const data = current ?? seed();
@@ -134,7 +81,7 @@ function Workspace({
       clearInterval(clock);
       window.removeEventListener("storage", sync);
     };
-  }, [storageKey]);
+  }, []);
   useEffect(() => {
     if (route && !modal) {
       setAlbum(null);
@@ -163,33 +110,7 @@ function Workspace({
   const actions = { library, update, now };
   return (
     <>
-      <header className="deskHead">
-        <Brand />
-        <nav aria-label="Workspace">
-          {nav.map(([key, name, icon]) => (
-            <a
-              key={key}
-              href={`#${key}`}
-              aria-current={active === key ? "page" : undefined}
-            >
-              <HugeiconsIcon icon={icon} size={18} />
-              {name}
-            </a>
-          ))}
-        </nav>
-        <div>
-          <Theme />
-          {owner ? (
-            <a className="userDot" aria-label="Manage account" href="/account">
-              {owner.charAt(0).toUpperCase()}
-            </a>
-          ) : (
-            <a className="softLink" href="/sign-in">
-              Sign in <Arrow />
-            </a>
-          )}
-        </div>
-      </header>
+      <DeskHead active={active} />
       <main>
         <div className="deskTitle" data-room={!!current}>
           <div>
@@ -199,26 +120,12 @@ function Workspace({
               </a>
             ) : (
               <small>
-                {owner ? `Welcome, ${owner.split(" ")[0]} · ` : ""}Sample
-                workspace ·{" "}
+                Sample workspace ·{" "}
                 {memory ? "Changes last until reload" : "Saved on this device"}
               </small>
             )}
             <h1 tabIndex={-1}>
-              {current?.name ??
-                (active === "rooms" ? (
-                  <>
-                    My <em>rooms.</em>
-                  </>
-                ) : active === "activity" ? (
-                  <>
-                    Recent <em>activity.</em>
-                  </>
-                ) : (
-                  <>
-                    My <em>favorites.</em>
-                  </>
-                ))}
+              {current?.name ?? <DeskHeading active={active} />}
             </h1>
           </div>
           <div className="deskActions">

@@ -43,13 +43,17 @@ test("owner registration retries profile sync and restores a permanent room draf
   await page.getByLabel("Your name").fill(user.name);
   await credentials(page);
   await page.getByText("Retry profile sync").click();
-  await page.getByText("Continue creating your room").click();
-  await expect(page.getByLabel("Room name")).toHaveValue("Beach weekend");
-  await expect(page.locator("#sheet select")).toHaveValue("3");
+  await page.getByText("View room draft").click();
+  await expect(page.getByText("Beach weekend")).toBeVisible();
+  await expect(page.getByText(/Permanent room draft/)).toBeVisible();
   expect(registrations).toBe(1);
   await page.goto("/account");
   await page.getByText("Sign out").click();
-  await expect(page.locator(".labHead .pill")).toHaveText(/Sign in/);
+  await expect(page).toHaveURL(/sign-in$/);
+  await expect(page.getByLabel("Email address")).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(/sign-in$/);
+  await expect(page.getByText("Beach weekend")).toHaveCount(0);
 });
 test("sign-in errors, recovery and returning owner", async ({ page }) => {
   let active = false;
@@ -92,4 +96,62 @@ test("sign-in errors, recovery and returning owner", async ({ page }) => {
   await expect(
     page.getByRole("link", { name: "Manage account" }),
   ).toBeVisible();
+  await expect(page.getByText("No rooms yet")).toBeVisible();
+  await expect(page.getByText(/sample|demo/i)).toHaveCount(0);
+  await page.goto("/sign-in");
+  await expect(page).toHaveURL(/dashboard$/);
+  await page.goto("/");
+  await page.locator(".labHead .pill").filter({ hasText: "My rooms" }).click();
+  await expect(page).toHaveURL(/dashboard$/);
+  active = false;
+  await page.reload();
+  await expect(page).toHaveURL(/sign-in$/);
+});
+
+test("private routes never fall back to sample rooms", async ({ page }) => {
+  let status = 503;
+  await page.route("**/api/account", (route) =>
+    route.fulfill({ status, json: {} }),
+  );
+  await page.goto("/dashboard#create");
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(
+    "session",
+  );
+  await expect(page.locator(".roomTile, .folder, dialog")).toHaveCount(0);
+  status = 401;
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page).toHaveURL(/sign-in$/);
+  for (const route of ["/welcome", "/account", "/dashboard#join"]) {
+    await page.goto(route);
+    await expect(page).toHaveURL(/sign-in$/);
+    await expect(page.getByLabel("Email address")).toBeVisible();
+    await expect(
+      page.locator('a[href*="preview"], a[href*="#join"]'),
+    ).toHaveCount(0);
+  }
+});
+
+test("a failed sign-out stays on the account and a successful one signs out other tabs", async ({
+  page,
+  context,
+}) => {
+  let active = true;
+  await context.route("**/api/account", (route) =>
+    route.fulfill(active ? { json: { user } } : { status: 401, json: {} }),
+  );
+  await context.route("**/api/auth/**", (route) =>
+    route.fulfill({ json: { success: true } }),
+  );
+  await page.goto("/dashboard");
+  await expect(page.getByText("No rooms yet")).toBeVisible();
+  const other = await context.newPage();
+  await other.goto("/account");
+  await other.getByText("Sign out").click();
+  await expect(other.getByRole("main").getByRole("alert")).toContainText(
+    "Couldn’t sign out",
+  );
+  active = false;
+  await other.getByText("Sign out", { exact: true }).click();
+  await expect(other).toHaveURL(/sign-in$/);
+  await expect(page).toHaveURL(/sign-in$/);
 });

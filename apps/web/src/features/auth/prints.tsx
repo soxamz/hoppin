@@ -1,8 +1,6 @@
-import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { Mark, Picture } from "../landing/elements";
+import { Mark } from "../landing/elements";
 import { previewSrc } from "../landing/media";
 
 const prints = [
@@ -39,7 +37,7 @@ export function Prints({ mode }: { mode: string }) {
     }, 310);
   }
   return (
-    <section className="printStage" aria-label="Sample albums">
+    <section className="printStage" aria-label="Photo prints">
       <div className="ambience" key={active.id}>
         <Image
           src={previewSrc(active.id)}
@@ -137,39 +135,9 @@ export function Prints({ mode }: { mode: string }) {
           <Mark />
         </span>
       </div>
-      <div className="printNav">
-        <button
-          type="button"
-          aria-label="Previous print"
-          onClick={() => step(-1)}
-        >
-          <HugeiconsIcon icon={ArrowLeft01Icon} size={18} />
-        </button>
-        <div aria-live="polite">
-          <span className="sr-only">{active.caption}</span>
-          {prints.map((shot, i) => (
-            <button
-              type="button"
-              key={shot.id}
-              aria-label={shot.caption}
-              aria-pressed={index === i}
-              disabled={!!flinging}
-              onClick={() => {
-                if (index !== i) setIndex(i);
-              }}
-            >
-              <Picture id={shot.id} />
-            </button>
-          ))}
-        </div>
-        <button
-          type="button"
-          aria-label="Advance prints"
-          onClick={() => step(1)}
-        >
-          <HugeiconsIcon icon={ArrowRight01Icon} size={18} />
-        </button>
-      </div>
+      <span className="sr-only" aria-live="polite">
+        {active.caption}
+      </span>
     </section>
   );
 }

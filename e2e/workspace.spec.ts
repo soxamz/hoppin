@@ -14,8 +14,7 @@ test("the print stack supports swipes and keyboard navigation", async ({
   await page.mouse.move(bounds.x + 135, bounds.y + 100, { steps: 5 });
   await page.mouse.up();
   await expect(page.locator(".depth0 em")).toHaveText("Italian summer");
-  await page.getByText("Explore the sample workspace").click();
-  await expect(page.locator(".folder")).toHaveCount(3);
+  await expect(page.locator(".printNav, .previewShortcut")).toHaveCount(0);
 });
 for (const width of [375, 820, 1440]) {
   test(`owners organize and revisit sample rooms at ${width}px`, async ({
@@ -25,7 +24,7 @@ for (const width of [375, 820, 1440]) {
     page.on("pageerror", (e) => errors.push(e.message));
     await page.setViewportSize({ width, height: 825 });
     if (width === 375) await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/dashboard");
+    await page.goto("/preview");
     await expect(page.locator(".folder")).toHaveCount(3);
     await page.getByRole("button", { name: "Switch theme" }).click();
     await page
