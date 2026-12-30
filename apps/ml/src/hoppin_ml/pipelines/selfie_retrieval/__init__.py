@@ -5,8 +5,8 @@ adapter. This keeps the feature compatible with the shared face pipeline
 planned for face grouping without taking ownership of that pipeline.
 """
 
-from .interfaces import FacePipeline, FaceRepository
 from .config import FaceModelConfig, FaceModelPaths
+from .interfaces import FacePipeline, FaceRepository
 from .types import FaceEmbedding, FaceMatch
 from .validation import ImageLimits, ImageValidationError, load_image
 
