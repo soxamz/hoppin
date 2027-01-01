@@ -9,7 +9,13 @@ from .adapter import SharedFacePipelineAdapter
 from .config import FaceModelConfig, FaceModelPaths
 from .interfaces import FacePipeline, FaceRepository
 from .types import FaceEmbedding, FaceMatch
-from .validation import ImageLimits, ImageValidationError, load_image
+from .validation import (
+    ImageLimits,
+    ImageValidationError,
+    SingleFaceValidationError,
+    load_image,
+    validate_single_face,
+)
 
 __all__ = [
     "FaceEmbedding",
@@ -21,5 +27,7 @@ __all__ = [
     "SharedFacePipelineAdapter",
     "ImageLimits",
     "ImageValidationError",
+    "SingleFaceValidationError",
     "load_image",
+    "validate_single_face",
 ]
