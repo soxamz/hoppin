@@ -12,6 +12,7 @@ Implemented:
 - Model path/version contracts and bounded image loading.
 - A delegating adapter for the shared face-processing pipeline.
 - An isolated test-only mock for adapter development without model weights.
+- A detector-agnostic policy requiring exactly one selfie face.
 
 Planned:
 
@@ -30,6 +31,10 @@ code and are never selected by runtime configuration.
 
 The mock in `apps/ml/tests/mocks_selfie_face_pipeline.py` is deliberately kept
 outside the production package and returns synthetic values only.
+
+`validate_single_face` rejects zero or multiple detector results and accepts
+exactly one. It consumes the shared detector’s count; it does not perform face
+detection itself.
 
 ## Configuration and privacy
 
