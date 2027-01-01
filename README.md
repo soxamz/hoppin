@@ -6,7 +6,7 @@ Private rooms for sharing photos, videos and documents. The product builds on [S
 
 ## Run locally
 
-Install Node.js 26, Bun 1.4.5 and uv 0.14.0. uv installs the required Python 3.15 runtime and locked dependencies.
+Install Node.js 26, Bun 1.4.5 and uv 0.14.0. uv installs the required Python 3.13 runtime and locked dependencies.
 
 From the repository root run
 

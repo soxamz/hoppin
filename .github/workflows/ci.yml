@@ -32,7 +32,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.14.0"
-          python-version: "3.15"
+          python-version: "3.13"
       - run: bun install --frozen-lockfile
       - run: bun run setup
       - run: bun run ml:check
