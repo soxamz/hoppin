@@ -11,6 +11,7 @@ Implemented:
 - Public `FacePipeline` and `FaceRepository` contracts.
 - Model path/version contracts and bounded image loading.
 - A delegating adapter for the shared face-processing pipeline.
+- An isolated test-only mock for adapter development without model weights.
 
 Planned:
 
@@ -26,6 +27,9 @@ delegates `embed_selfie(image)`. The result is a normalized `FaceEmbedding`
 with a room ID, model identifier, and 128-dimensional values. Feature 5 must
 inject the production shared implementation; test doubles belong only in test
 code and are never selected by runtime configuration.
+
+The mock in `apps/ml/tests/mocks_selfie_face_pipeline.py` is deliberately kept
+outside the production package and returns synthetic values only.
 
 ## Configuration and privacy
 
