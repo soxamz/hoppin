@@ -7,6 +7,20 @@ class ImageValidationError(ValueError):
     """The selfie is missing, too large, malformed, or outside policy."""
 
 
+class SingleFaceValidationError(ImageValidationError):
+    """The selfie does not contain exactly one detectable face."""
+
+
+def validate_single_face(face_count: int) -> None:
+    """Require exactly one face result from the shared detector."""
+    if face_count < 0:
+        raise ValueError("face_count must not be negative")
+    if face_count == 0:
+        raise SingleFaceValidationError("selfie contains no detectable face")
+    if face_count > 1:
+        raise SingleFaceValidationError("selfie contains multiple detectable faces")
+
+
 @dataclass(frozen=True, slots=True)
 class ImageLimits:
     """Resource limits applied before decoding an uploaded image."""

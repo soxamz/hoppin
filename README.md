@@ -8,7 +8,7 @@ The landing page and /preview use sample content. The internal processing API, s
 
 ## Run locally
 
-Install Node.js 24, Bun 1.4.5 and uv 0.14.0. uv installs the required Python 3.12 runtime and locked dependencies.
+Install Node.js 26, Bun 1.4.5 and uv 0.14.0. uv installs the required Python 3.13 runtime and locked dependencies.
 
 From the repository root run
 
