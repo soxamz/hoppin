@@ -32,7 +32,9 @@ Pass the complete set of allowed origins. Before deploying production, replace t
 
 The [TypeScript storage client](../packages/storage/src/index.ts) uses the AWS S3 API with path-style addressing and short-lived signed links. Python reads and deletes through boto3 from the same bucket. Object keys use the room UUID and object UUID, with originals at `rooms/{room-id}/objects/{object-id}/original`. Keep file metadata in PostgreSQL.
 
-Uploads use a condition that refuses overwriting an existing object. Check room deadline, membership and permission before signing. Duplicate detection must retain room scope. A cleanup worker deletes all objects for a deleting room before removing its database row. In-flight uploads and storage version retention require further validation before public use.
+Private uploads use a fresh UUID. The signed request binds Content-Length and If-None-Match and expires within five minutes or at the earlier room or membership deadline. The server verifies size and file signatures before publication. Signature checks do not scan for malware. Downloads and media ranges pass through Next.js for fresh authorization. The worker checks abandoned and completed reservations after a ten-minute grace period. It removes unreferenced originals, including late arrivals after a room closes. A completed reservation retains only a cleanup marker during that interval.
+
+Check room deadline, membership and permission before signing. Duplicate detection must retain room scope. A cleanup worker deletes all objects for a deleting room before removing its database row. In-flight uploads and storage version retention require further validation before public use.
 
 ## Testing and operations
 

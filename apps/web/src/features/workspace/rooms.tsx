@@ -92,7 +92,6 @@ function Rooms({
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("All rooms");
   const [limit, setLimit] = useState(12);
-  const now = useClock();
   const library = useQuery({
     queryKey: ["rooms", user?.id ?? "guest"],
     queryFn: ({ signal }) => read<Library>("", signal),
@@ -117,6 +116,7 @@ function Rooms({
       setDraft(sessionStorage.getItem(key) ?? "");
     } catch {}
   }, [user]);
+  const now = useClock(library.data?.rooms ?? []);
   const rooms = (library.data?.rooms ?? []).filter(
     (room) => !room.expires || new Date(room.expires).getTime() > now,
   );

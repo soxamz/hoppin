@@ -35,6 +35,8 @@ export const command = z.discriminatedUnion("action", [
     member: z.uuid(),
     role: z.enum(["viewer", "contributor", "revoked"]),
   }),
+  z.object({ action: z.literal("keep"), code }),
+  z.object({ action: z.literal("retention"), allow: z.boolean(), code }),
   z.object({ action: z.literal("close"), code }),
   z.object({ action: z.literal("leave"), code }),
 ]);
@@ -46,6 +48,7 @@ export type Room = {
   expires: string | null;
   owner: boolean;
   role: string;
+  allowRetention: boolean;
   pinned: boolean;
   locked: boolean;
   count: number;
@@ -56,6 +59,7 @@ export type Member = {
   id: string;
   name: string;
   role: string;
+  allowRetention: boolean;
   access: string;
   created: string;
 };

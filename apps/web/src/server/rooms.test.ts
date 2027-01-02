@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { sql } from "@hoppin/db";
 import { expect, test } from "vitest";
 import { command } from "../features/rooms/model";
+import { mutateFiles } from "./media";
 import { matches, protect } from "./room-credentials";
 import { change, detail, library } from "./rooms";
 import { services } from "./services";
@@ -96,6 +97,86 @@ test.skipIf(process.env.HOPPIN_ROOM_TEST !== "1")(
               id,
             ),
           ).rejects.toMatchObject({ status: 409 });
+          const temp = await change(host, { ...create, duration: 1 }, id);
+          const code = temp.code;
+          const visitor = await change(
+            stranger,
+            { action: "join", name: "Traveler", code, pin: "" },
+            id,
+          );
+          if (!visitor.cookie) throw new Error("Missing grant");
+          stranger.tokens.set(code, visitor.cookie.token);
+          const data = await detail(host, code);
+          if (data.state !== "active") throw new Error("Missing host");
+          const contributor = data.members[0].id;
+          await change(
+            host,
+            {
+              action: "access",
+              role: "contributor",
+              member: contributor,
+              code,
+            },
+            id,
+          );
+          const object = randomUUID();
+          await tx.execute(sql`insert into asset_objects(id, room_id, size_bytes, mime_type)
+            select ${object},id,1,'text/plain' from rooms where code=${code}`);
+          await tx.execute(sql`insert into assets(room_id,object_id,file_name,uploader_id)
+            select id,${object},'test.txt',${contributor} from rooms where code=${code}`);
+          const reservation = {
+            action: "reserve",
+            code,
+            name: "one.txt",
+            size: 1,
+          } as const;
+          await tx.execute(
+            sql`update asset_objects set size_bytes=536870912 where id=${object}`,
+          );
+          await expect(mutateFiles(host, reservation)).rejects.toMatchObject({
+            status: 409,
+          });
+          await tx.execute(
+            sql`update asset_objects set size_bytes=1 where id=${object}`,
+          );
+          await tx.execute(sql`insert into assets(room_id,object_id,file_name,uploader_id)
+            select id,${object},'copy.txt',${contributor} from rooms cross join generate_series(1,199) where code=${code}`);
+          await expect(mutateFiles(host, reservation)).rejects.toMatchObject({
+            status: 409,
+          });
+          const keep = { action: "keep", code } as const;
+          await expect(change(stranger, keep, id)).rejects.toMatchObject({
+            status: 403,
+          });
+          await expect(change(host, keep, id)).rejects.toMatchObject({
+            status: 409,
+          });
+          await change(
+            stranger,
+            { action: "retention", allow: true, code },
+            id,
+          );
+          await change(
+            stranger,
+            { action: "retention", allow: false, code },
+            id,
+          );
+          await expect(change(host, keep, id)).rejects.toMatchObject({
+            status: 409,
+          });
+          await change(
+            stranger,
+            { action: "retention", allow: true, code },
+            id,
+          );
+          await change(host, keep, id);
+          await expect(detail(host, code)).resolves.toMatchObject({
+            room: { expires: null },
+          });
+          await expect(
+            change(stranger, { action: "retention", allow: false, code }, id),
+          ).rejects.toMatchObject({ status: 403 });
+          await change(host, { action: "close", code }, id);
           await tx.execute(
             sql`update rooms set created_at=now()-interval '2 hours',expires_at=now()-interval '1 hour' where code=${b.code} and owner_id=${id}`,
           );

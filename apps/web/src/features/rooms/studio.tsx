@@ -21,6 +21,7 @@ import {
 } from "./model";
 import "../workspace/dashboard.css";
 import "./studio.css";
+import "./gallery.css";
 
 type Person = { name: string; id: string } | null;
 export function RoomPage({ mode }: { mode: "create" | "view" | "join" }) {
@@ -364,7 +365,6 @@ function View({
   user: Person;
   home: string;
 }) {
-  const now = useClock();
   const detail = useQuery({
     queryKey: ["rooms", user?.id ?? "guest", code],
     queryFn: ({ signal }) => read<Detail>(`?code=${code}`, signal),
@@ -377,6 +377,9 @@ function View({
           ? 10000
           : false,
   });
+  const now = useClock(
+    detail.data?.state === "active" ? [detail.data.room] : [],
+  );
   if (detail.isError)
     return <Problem error={detail.error} retry={() => detail.refetch()} />;
   const data = detail.data;

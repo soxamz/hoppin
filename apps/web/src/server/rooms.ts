@@ -11,8 +11,8 @@ import { digest, grant, locator, matches, protect } from "./room-credentials";
 import { services } from "./services";
 
 type Db = ReturnType<typeof services>["db"];
-type Transaction = Parameters<Parameters<Db["transaction"]>[0]>[0];
-type Identity = {
+export type Transaction = Parameters<Parameters<Db["transaction"]>[0]>[0];
+export type Identity = {
   user: {
     id: string;
     name: string;
@@ -35,10 +35,10 @@ function denied(): never {
 function closed(): never {
   throw new RoomError(404, "This room has closed or the code is incorrect.");
 }
-const live = sql`r.status='active' and (r.expires_at is null or r.expires_at>clock_timestamp())`;
-const valid = sql`(m.expires_at is null or m.expires_at>clock_timestamp())`;
-const owner = sql`(case when r.owner_id is null then m.user_id is null and m.role='admin' else m.user_id is not null and r.owner_id=m.user_id end)`;
-function identity(ctx: Identity) {
+export const live = sql`r.status='active' and (r.expires_at is null or r.expires_at>clock_timestamp())`;
+export const valid = sql`(m.expires_at is null or m.expires_at>clock_timestamp())`;
+export const owner = sql`(case when r.owner_id is null then m.user_id is null and m.role='admin' else m.user_id is not null and r.owner_id=m.user_id end)`;
+export function identity(ctx: Identity) {
   if (ctx.user) return sql`m.user_id=${ctx.user.id}`;
   const hashes = Array.from(ctx.tokens.values(), digest);
   return hashes.length
@@ -49,7 +49,7 @@ function identity(ctx: Identity) {
     : sql`false`;
 }
 const summary = sql`r.code,r.name,r.cover,r.expires_at as expires,r.created_at as created,
- ${owner} as owner,m.role,(m.pinned_at is not null) as pinned,(r.pin_hash is not null) as locked,
+ ${owner} as owner,m.role,m.allow_retention as "allowRetention",(m.pinned_at is not null) as pinned,(r.pin_hash is not null) as locked,
  (select count(*)::int from room_members x where x.room_id=r.id and x.access='active' and (x.expires_at is null or x.expires_at>clock_timestamp())) as count,
  case when ${owner} then (select count(*)::int from room_members x where x.room_id=r.id and x.access='pending' and (x.expires_at is null or x.expires_at>clock_timestamp())) else 0 end as requests`;
 async function events(tx: Transaction, ctx: Identity, code?: string) {
@@ -101,7 +101,7 @@ export async function detail(ctx: Identity, code: string): Promise<Detail> {
     if (!room.owner)
       return { state: "active" as const, room, members: [], events: [] };
     const members =
-      await tx.execute<Member>(sql`select m.id,m.display_name as name,m.role,m.access,m.created_at as created
+      await tx.execute<Member>(sql`select m.id,m.display_name as name,m.role,m.access,m.allow_retention as "allowRetention",m.created_at as created
  from room_members m join rooms r on r.id=m.room_id where r.code=${code} and ${live} and ${valid}
  and not ${owner} and m.access!='revoked' order by m.access desc,m.created_at desc`);
     return {
@@ -126,7 +126,7 @@ async function limit(key: string, maximum: number) {
   if (row.attempts === 1)
     await db.execute(sql`delete from room_attempts where until<now()`);
 }
-function record(tx: Transaction, roomId: string, message: string) {
+export function record(tx: Transaction, roomId: string, message: string) {
   return tx.insert(schema.roomActivity).values({ roomId, message });
 }
 async function addMember(
@@ -242,7 +242,34 @@ export async function change(ctx: Identity, body: Command, source: string) {
     }
     if (!me || me.access === "revoked") denied();
     if (body.action === "join") return { code, cookie: null };
-    if (body.action === "leave") {
+    if (body.action === "retention") {
+      if (me.access !== "active" || !room.deadline || me.owner) denied();
+      await tx.execute(
+        sql`update room_members set allow_retention=${body.allow} where room_id=${room.id} and id=${me.id}`,
+      );
+      await record(
+        tx,
+        room.id,
+        me.name +
+          (body.allow
+            ? " agreed to permanent storage"
+            : " withdrew storage permission"),
+      );
+    } else if (body.action === "keep") {
+      if (!me.owner || !ctx.user || !room.deadline) denied();
+      const [updated] =
+        await tx.execute(sql`update rooms r set type='permanent',expires_at=null
+        where r.id=${room.id} and r.owner_id=${ctx.user.id} and ${live}
+        and not exists(select 1 from upload_reservations where room_id=r.id and not cancelled and until>clock_timestamp())
+        and not exists(select 1 from assets a left join room_members u on a.room_id=u.room_id and a.uploader_id=u.id where a.room_id=r.id and (u.id is null or (u.id<>${me.id} and (u.access!='active' or not u.allow_retention or u.expires_at<=clock_timestamp()))))
+        returning id`);
+      if (!updated)
+        throw new RoomError(
+          409,
+          "Finish pending uploads and get permission from every contributor with files before keeping this room.",
+        );
+      await record(tx, room.id, "Room kept permanently");
+    } else if (body.action === "leave") {
       if (me.owner) denied();
       await tx.execute(
         sql`update room_members set access='revoked',pinned_at=null where id=${me.id} and room_id=${room.id}`,

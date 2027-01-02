@@ -26,6 +26,8 @@ See the [validated payloads](../apps/web/src/features/rooms/model.ts). Every res
 | join | Supply the eight-character code, display name and pin. A valid request waits for the host. No room name, list or event history is returned to a waiting guest. |
 | access | Host supplies code, member UUID and role (viewer, contributor or revoked). Applies to a pending request or active member of that room. Revoked credentials cannot be reactivated. |
 | pin | Supply code and pinned boolean. Only updates the current active member’s shelf. |
+| retention | Active non-host sends code and an allow boolean to grant or withdraw permission to keep their uploads. Only available while temporary. |
+| keep | Signed-in owner supplies code. Blocks conversion with 409 during a pending upload or when any other uploader lacks a current grant and permission. |
 | leave | Supply code. Ends a non-owner grant. |
 | close | Supply code. Host marks the room deleting, immediately denying access while the worker purges data. |
 
@@ -47,6 +49,16 @@ A successful dispatch returns HTTP 202 with the same job_id and status accepted.
 
 Edit [FastAPI](../apps/ml/src/hoppin_ml/main.py) and its tests first. Run `bun run contracts` to export the JSON schema and regenerate TypeScript. Check the diff in [generated files](../packages/contracts/generated), update the typed caller and include all three in review. No running service is required for generation.
 
-### Planned public surfaces
+### Private room files
 
-Signed upload sessions, validation, asset listing, job status and similarity queries still need public route designs. Derive membership from server-verified credentials. Accept logical asset IDs from clients. Resolve storage keys and processing IDs internally.
+Use [the media request schema](../apps/web/src/features/rooms/files.ts) at `/api/rooms/media`. POST requires same-origin JSON. All operations require active access to the supplied room code. Private responses use no-store.
+
+| Method | Operation |
+| --- | --- |
+| GET with code | Returns files newest first with logical IDs, attribution, size, thumbnail availability, processing status, an optional related ID, review state and total logical bytes used. The client filters locally and displays 12 more at a time. |
+| GET with code, id and mode | Stream an authorized download, view an image or video, or request a thumb. Documents use attachment disposition. A single byte range with an explicit start is supported. An inaccessible file returns 404. |
+| POST reserve | Host or contributor supplies code, name and size in bytes. The response contains an id and signed PUT url. Send exactly the reserved bytes and If-None-Match of * to that URL. Never log or share it. |
+| POST finish or cancel | Send code and reservation id. Finish checks the original grant, immutable object size and signature, then publishes the file and processing jobs atomically. Cancel prevents publication. |
+| POST review or remove | The host or uploader sends code and logical file id. Review keeps both files and dismisses the suggestion. Remove deletes one logical entry. |
+
+A reservation conflict or exhausted capacity returns 409, unsupported formats 415 and a content mismatch 422. Uploads accept JPEG, PNG, WebP, WebM, MP4 and PDF through 32 MiB, and UTF-8 TXT, MD or CSV through 1 MiB. Limits are 200 entries and 512 MiB of logical usage per room including outstanding reservations. Cancelled uploads count until the grant expires.

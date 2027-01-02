@@ -1,0 +1,584 @@
+.roomBody,
+.fileShelf,
+.fileViewer > * {
+  min-width: 0;
+}
+.openedRoom button.mobileInvite {
+  display: none;
+}
+.roomStudio .roomPanorama {
+  min-height: clamp(188px, 28svh, 335px);
+}
+.fileShelf:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 16px;
+  width: 100%;
+  padding-block: 10px;
+}
+.fileShelf p,
+.keepRoom p,
+.fileShelf small {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mutedInk);
+}
+.sendBar,
+.shelfTools,
+.transferRow,
+.viewerBar,
+.comparison figcaption,
+.reviewCall {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+.sendBar {
+  border-radius: 24px;
+  background: var(--wash);
+  padding: 18px 22px;
+  justify-content: space-between;
+  isolation: isolate;
+}
+.sendBar[data-empty="true"] {
+  padding-block: 32px;
+  background: linear-gradient(
+    118deg,
+    color-mix(in srgb, var(--blue) 14%, var(--wash)),
+    var(--wash)
+  );
+}
+.roomStudio .sendBar h2 {
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1.12;
+  padding-bottom: 10px;
+}
+.sendBar p {
+  max-width: 45ch;
+}
+.sendBar .btn {
+  flex: none;
+  white-space: nowrap;
+  min-height: 44px;
+  padding-inline: 21px;
+  font-size: 15px;
+  gap: 6px;
+}
+.paperPocket {
+  width: 100px;
+  height: 88px;
+  flex: none;
+  position: relative;
+  transform: rotate(-6deg);
+  margin: 0 14px 0 0;
+}
+.paperPocket:before,
+.paperPocket:after {
+  content: "";
+  position: absolute;
+  border-radius: 7px 9px 13px 13px;
+  inset: 28% 0 0;
+  background: #1632ba;
+}
+.paperPocket:after {
+  inset: 45% 0 0;
+  transform: skew(-7deg);
+  transform-origin: bottom;
+  background: linear-gradient(150deg, #82b4ff, #2654ee 75%);
+  box-shadow:
+    inset 0 1px #ffffff75,
+    0 9px 17px -7px #18339270;
+}
+.paperPocket span {
+  position: absolute;
+  inset: 3% 20% 11%;
+  background: center / cover url(/landing/pics/sx91.webp);
+  border: 4px solid #fffaf0;
+  border-bottom-width: 10px;
+  border-radius: 4px;
+  box-shadow: 0 2px 7px #14153336;
+  transform-origin: bottom;
+  transform: rotate(-21deg);
+}
+.paperPocket span:nth-child(2) {
+  transform: rotate(18deg);
+  background-image: linear-gradient(145deg, #e25642, #ffbd45);
+}
+.paperPocket span:last-child {
+  transform: translateY(-8px);
+  background-image:
+    linear-gradient(165deg, transparent 50%, #226167 51% 63%, #073c70 64%),
+    radial-gradient(circle at 34% 36%, #fff5b9 14%, transparent 15%),
+    linear-gradient(#8eb6ff, #ffd3a0);
+}
+.dropCurtain {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  background: #122052db;
+  display: grid;
+  place-items: center;
+  color: white;
+  font: italic 400 clamp(32px, 6vw, 74px) / 1.2 var(--hand);
+  pointer-events: none;
+}
+.transferRow {
+  padding: 14px;
+  background: var(--wash);
+  border-radius: 18px;
+}
+.transferRow > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.transferRow progress,
+.fileShelf small {
+  display: block;
+}
+.transferRow progress {
+  height: 6px;
+  width: 100%;
+  accent-color: var(--blue);
+  margin-top: 6px;
+}
+.shelfTools,
+.viewerBar {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.shelfTools input,
+.shelfTools select {
+  border: none;
+  color: var(--ink);
+  background: var(--wash);
+  padding: 12px 15px;
+  font-size: 15px;
+  border-radius: 14px;
+}
+.shelfTools input {
+  flex: 1;
+  min-width: 140px;
+}
+.reviewCall {
+  justify-content: center;
+  width: auto;
+  gap: 9px;
+  padding: 10px 15px;
+  background: color-mix(in srgb, var(--blue) 12%, transparent);
+  color: var(--blue);
+  border-radius: 16px;
+}
+.printShelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(168px, 100%), 1fr));
+  gap: 24px 14px;
+  width: 100%;
+}
+.printShelf button {
+  display: block;
+  min-width: 0;
+  text-align: left;
+}
+.printShelf strong,
+.comparison strong {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  font-size: 15px;
+}
+.printArt {
+  display: block;
+  position: relative;
+  aspect-ratio: 1.13;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--wash);
+  margin-bottom: 9px;
+}
+.printArt img,
+.fileJacket {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.printArt > small {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: #12162ddd;
+  border-radius: 12px;
+  color: white;
+  padding: 3px 9px;
+  font-size: 12px;
+}
+.fileJacket {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  justify-items: start;
+  padding: 9%;
+  text-align: left;
+  container-type: inline-size;
+  background:
+    linear-gradient(
+      150deg,
+      transparent 42%,
+      #7eb1fb 42% 53%,
+      #316cda 53% 65%,
+      #1648ac 65%
+    ),
+    #143282;
+  color: #fff;
+}
+.fileJacket[data-pdf="true"] {
+  background:
+    radial-gradient(circle at 78% 105%, #ffba63 0 28%, transparent 28.5%),
+    linear-gradient(128deg, #882141, #eb4828);
+}
+.fileJacket[data-kind="Videos"] {
+  background:
+    repeating-linear-gradient(90deg, #fff4 0 6px, transparent 6px 11px) center
+    6% / 95% 4px no-repeat,
+    linear-gradient(142deg, #2d4357, #241b40 53%, #985182);
+}
+.fileJacket > span {
+  font: 400 clamp(22px, 19cqw, 56px) / 1.08 var(--display);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-shadow: 0 1px 10px #050c2538;
+}
+.fileJacket > i {
+  font: italic 400 clamp(16px, 12cqw, 30px) / 1 var(--hand);
+}
+.fileShelf .fileJacket small {
+  color: inherit;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.roomStudio .fileViewer {
+  width: min(94vw, 1024px);
+  max-height: 94svh;
+  padding: clamp(14px, 2vw, 26px);
+  overflow: auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+.viewerBar > span,
+.viewerBar > .removePerson {
+  margin-left: auto;
+}
+.viewerBar p {
+  overflow-wrap: anywhere;
+}
+.viewerBar button:has(svg),
+.comparison a {
+  display: grid;
+  place-items: center;
+  background: var(--wash);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  color: var(--ink);
+}
+.comparison {
+  display: grid;
+  gap: 18px;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+.comparison figure {
+  min-width: 0;
+  margin: 0;
+}
+.comparison figcaption {
+  padding: 11px 0 0;
+  justify-content: space-between;
+}
+.comparison figcaption > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lightbox {
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  overflow: hidden;
+  height: clamp(170px, 53svh, 650px);
+  background: var(--wash);
+}
+.lightbox > * {
+  grid-area: 1 / 1;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.lightbox pre {
+  padding: 20px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 400 16px / 1.65 var(--sans, system-ui);
+}
+.lightbox .fileJacket {
+  width: min(100%, 40svh);
+  height: min(100%, 48svh);
+  padding: 24px;
+  border-radius: 8px;
+}
+.keepRoom {
+  padding: 20px 0;
+  font-size: 15px;
+}
+.keepRoom label {
+  display: flex;
+  gap: 8px;
+  align-items: start;
+}
+.keepRoom input {
+  accent-color: var(--blue);
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.keepRoom p {
+  padding-top: 8px;
+}
+.roomStudio .keepRoom dialog .btn {
+  background: #2552e6;
+}
+@media (min-width: 741px) and (max-width: 1100px), (max-width: 600px) {
+  .sendBar {
+    flex-wrap: wrap;
+    padding: 18px;
+    gap: 14px;
+  }
+  .sendBar > div:not(.paperPocket) {
+    flex: 1;
+    min-width: min(180px, 100%);
+  }
+  .paperPocket {
+    width: 74px;
+    height: 70px;
+    margin: 0;
+  }
+  .sendBar .btn {
+    width: 100%;
+  }
+  .printShelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 740px) {
+  .roomStudio .openedRoom {
+    gap: 15px;
+    align-items: stretch;
+  }
+  .roomStudio .roomPanorama {
+    min-height: 180px;
+  }
+  .openedRoom button.mobileInvite {
+    display: block;
+    order: -1;
+    align-self: start;
+  }
+  .openedRoom[data-sharing="false"] .inviteSlip {
+    display: none;
+  }
+  .roomStudio .inviteSlip {
+    width: 100%;
+  }
+  .roomBody > .removePerson {
+    align-self: end;
+    min-height: 44px;
+  }
+  .comparison {
+    grid-auto-flow: row;
+  }
+  .comparison[data-pair="true"] .lightbox {
+    height: 22svh;
+  }
+  .comparison figcaption {
+    padding-top: 6px;
+  }
+  .roomStudio .fileViewer[open] {
+    gap: 12px;
+  }
+  .shelfTools small {
+    width: 100%;
+  }
+  .shelfTools select {
+    max-width: 42%;
+  }
+  .keepRoom {
+    padding: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paperPocket span,
+  .printArt img,
+  .printArt .fileJacket {
+    transition: transform 0.48s var(--ease);
+  }
+  .sendBar:is(:hover, :focus-within) .paperPocket span:first-child {
+    transform: translateY(-7px) rotate(-32deg);
+  }
+  .sendBar:is(:hover, :focus-within) .paperPocket span:nth-child(2) {
+    transform: translateY(-7px) rotate(31deg);
+  }
+  .sendBar:is(:hover, :focus-within) .paperPocket span:last-child {
+    transform: translateY(-16px);
+  }
+  .printShelf button:is(:hover, :focus-visible) :is(img, .fileJacket) {
+    transform: scale(1.045);
+  }
+  .comparison,
+  .printShelf button,
+  .transferRow {
+    animation: studioEnter 0.32s var(--ease);
+  }
+}
+
+.transferRow output,
+.fileShelf > output {
+  display: block;
+  font-size: 14px;
+  color: var(--mutedInk);
+}
+
+.sendBar[data-empty="false"] {
+  padding: 12px 16px;
+  gap: 12px;
+  border-radius: 19px;
+  flex-wrap: nowrap;
+  background: linear-gradient(
+    105deg,
+    color-mix(in srgb, var(--blue) 8%, var(--wash)),
+    var(--wash)
+  );
+}
+.sendBar[data-empty="false"] .paperPocket {
+  width: 44px;
+  height: 40px;
+  margin: 0 4px;
+}
+.sendBar[data-empty="false"] .paperPocket span {
+  border-width: 2px;
+  border-bottom-width: 5px;
+}
+.sendBar[data-empty="false"] .paperPocket:before,
+.sendBar[data-empty="false"] .paperPocket:after {
+  border-radius: 4px;
+}
+.sendBar[data-empty="false"] .btn {
+  width: auto;
+  margin-left: auto;
+}
+.sendBar[data-empty="false"] > div:not(.paperPocket) {
+  min-width: 0;
+}
+.sendBar details {
+  font-size: 14px;
+}
+.sendBar summary {
+  cursor: pointer;
+  list-style: none;
+}
+.sendBar summary::-webkit-details-marker {
+  display: none;
+}
+.sendBar summary:after {
+  content: "＋";
+  color: var(--blue);
+  margin-left: 4px;
+}
+.sendBar details[open] summary:after {
+  content: "−";
+}
+.sendBar details p {
+  margin-top: 6px;
+}
+.printShelf {
+  grid-template-columns: repeat(auto-fit, minmax(min(166px, 100%), 1fr));
+}
+.printShelf button {
+  max-width: 320px;
+}
+.printArt {
+  aspect-ratio: 1.24;
+}
+.fileJacket[data-kind="Documents"]:not([data-pdf="true"]) {
+  background:
+    repeating-radial-gradient(
+      ellipse at 109% 125%,
+      transparent 0 9px,
+      #e0eeff52 10px 11px,
+      transparent 12px 15px
+    ),
+    linear-gradient(150deg, #153172 22%, #2455cf 66%, #699df6);
+}
+.fileJacket > span {
+  max-height: 2.16em;
+}
+@media (max-width: 600px), (min-width: 741px) and (max-width: 980px) {
+  .printShelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sendBar[data-empty="false"] {
+    padding: 10px;
+    gap: 8px;
+  }
+  .sendBar[data-empty="false"] .btn {
+    padding-inline: 13px;
+  }
+  .sendBar[data-empty="false"]:has(details[open]) {
+    flex-wrap: wrap;
+  }
+  .sendBar[data-empty="false"]:has(details[open]) > div:not(.paperPocket) {
+    min-width: 65%;
+  }
+  .sendBar[data-empty="false"]:has(details[open]) .btn {
+    width: 100%;
+  }
+}
+@media (max-width: 366px) {
+  .sendBar[data-empty="false"] .paperPocket {
+    display: none;
+  }
+}
+
+.roomStudio .roomPanorama > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.roomStudio .roomPanorama h1 {
+  overflow-wrap: anywhere;
+}
+.lightbox img {
+  touch-action: pan-y pinch-zoom;
+}
+.fileViewer .viewerBar p {
+  min-width: 0;
+}
+.roomStudio .fileViewer {
+  max-width: 94vw;
+  margin: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .roomStudio .fileViewer[open],
+  .roomStudio .openedRoom,
+  .roomStudio .personRow,
+  .roomStudio .roomHistory > div {
+    animation: none;
+  }
+}

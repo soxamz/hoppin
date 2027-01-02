@@ -140,3 +140,14 @@ def test_verify_marks_retry_on_error(monkeypatch):
         and p == (MAX_JOB_ATTEMPTS, job_id, MAX_JOB_ATTEMPTS)
         for q, p in db.calls
     )
+
+
+@pytest.mark.parametrize("rows", [[None], [(1,), None]])
+def test_expired_or_replayed_organization_drops_results(monkeypatch, rows):
+    db = _FakeDB(rows)
+    _patch_env(monkeypatch, db, b"abc")
+    monkeypatch.setattr(tasks, "extract", lambda mime, data: {"thumb": "test"})
+    tasks.process_organization(
+        (uuid4(), uuid4(), uuid4(), 3, 1, "organize", "image/png")
+    )
+    assert not any("UPDATE asset_objects" in q for q, _ in db.calls)

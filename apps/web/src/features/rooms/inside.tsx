@@ -2,6 +2,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useRef, useState } from "react";
 import { Mark, Picture } from "../landing/elements";
 import { dateLabel, Pin, useChange } from "./client";
+import { Gallery, Retention } from "./gallery";
 import { covers, type Detail, type Member, type Room } from "./model";
 
 function Invite({ room }: { room: Room }) {
@@ -95,6 +96,7 @@ function Person({ member, code }: { member: Member; code: string }) {
           <small>
             {pending ? "Requested " : "Joined "}
             {dateLabel(member.created)}
+            {member.allowRetention ? " · Storage approved" : ""}
           </small>
         </div>
       </div>
@@ -234,10 +236,11 @@ export function Inside({
   expiry: string;
 }) {
   const { room, members, events } = data;
-  const [tab, setTab] = useState("People");
+  const [tab, setTab] = useState("Files");
+  const [sharing, setSharing] = useState(false);
   const [limit, setLimit] = useState(8);
   return (
-    <div className="openedRoom" data-owner={room.owner}>
+    <div className="openedRoom" data-sharing={sharing} data-owner={room.owner}>
       <section className="roomBody">
         <div className="roomPanorama">
           <Picture id={covers[room.cover].id} large />
@@ -257,7 +260,7 @@ export function Inside({
         {room.owner ? (
           <>
             <div className="liveTabs">
-              {["People", "Activity"].map((label) => (
+              {["Files", "People", "Activity"].map((label) => (
                 <button
                   key={label}
                   type="button"
@@ -304,29 +307,32 @@ export function Inside({
                 ) : (
                   <p>
                     Viewers can look inside. Contributors have permission to add
-                    files once uploads are available.
+                    files.
                   </p>
                 )}
               </>
             ) : (
-              <div className="roomHistory">
-                {events.slice(0, limit).map((event) => (
-                  <div key={event.id}>
-                    {event.message}
-                    <small>{dateLabel(event.created)}</small>
-                  </div>
-                ))}
-              </div>
+              tab === "Activity" && (
+                <div className="roomHistory">
+                  {events.slice(0, limit).map((event) => (
+                    <div key={event.id}>
+                      {event.message}
+                      <small>{dateLabel(event.created)}</small>
+                    </div>
+                  ))}
+                </div>
+              )
             )}
-            {(tab === "People" ? members : events).length > limit && (
-              <button
-                type="button"
-                className="inlineLink"
-                onClick={() => setLimit(limit + 8)}
-              >
-                Show more
-              </button>
-            )}
+            {tab !== "Files" &&
+              (tab === "People" ? members : events).length > limit && (
+                <button
+                  type="button"
+                  className="inlineLink"
+                  onClick={() => setLimit(limit + 8)}
+                >
+                  Show more
+                </button>
+              )}
           </>
         ) : (
           <div className="guestNote">
@@ -338,13 +344,33 @@ export function Inside({
               {guest
                 ? "Guest access lasts up to seven days in this browser. "
                 : ""}
-              File sharing is coming soon.
+              {room.role === "viewer"
+                ? "You can preview and download files."
+                : "You can add files and remove your own."}
             </p>
           </div>
         )}
+        <Gallery
+          key={room.code}
+          room={room}
+          visible={!room.owner || tab === "Files"}
+        />
+        <Retention room={room} guest={guest} />
         <EndRoom room={room} home={home} />
       </section>
-      {room.owner && <Invite room={room} />}
+      {room.owner && (
+        <>
+          <button
+            type="button"
+            aria-expanded={sharing}
+            className="mobileInvite softLink"
+            onClick={() => setSharing(!sharing)}
+          >
+            {sharing ? "Hide invitation" : "Share invitation"}
+          </button>
+          <Invite room={room} />
+        </>
+      )}
     </div>
   );
 }

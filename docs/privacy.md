@@ -7,7 +7,7 @@ The repository is a local development foundation. These are the requirements for
 - A room code or QR link is a locator. Check a real session or an expiring, revocable guest grant. Hash guest credentials, rate-limit joining and store optional PINs with a password hashing algorithm. Never retain a recoverable PIN.
 - Verify room state, membership, permission, asset relationship and expiry on every private operation. Prevent caching across members. Temporary rooms stop granting access at the deadline, independent of cleanup progress.
 - Keep buckets private. Signed URLs are bearer capabilities. Bound them by room and membership deadlines. Already issued links can remain usable until their deadline. Never log links or embed permanent public URLs.
-- Sign uploads only after reserving quota. Use immutable staging keys, enforce limits at storage, check actual bytes and file signatures, and isolate risky parsers. Remove abandoned uploads and reconcile late writes. The foundation demonstrates signed transfer and hashing only.
+- Sign uploads only after reserving quota. Use immutable staging keys, enforce limits at storage, check actual bytes and file signatures, and isolate risky parsers. Remove abandoned uploads and reconcile late writes. The development worker runs media parsers in a separate process with a timeout. Validate OS-level isolation and late-write cleanup before releasing to the public.
 - Before keeping a temporary room, verify ownership and resolve each contributor's expectations and permissions. Deny conversion after expiry or once deletion starts.
 
 ## Faces and documents

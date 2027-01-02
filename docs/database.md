@@ -29,4 +29,6 @@ Asset object keys follow `rooms/{room UUID}/objects/{object UUID}/original`. Use
 3. Run `bun run db:check`, then `bun run db:migrate` on a local database. Validate a clean install and changes to existing data. Review the Python queries in `tasks.py`.
 4. Include snapshots, journal and SQL in the same change. Never rewrite an applied migration. Prefer additive changes and a forward fix. Coordinate removal of old columns across both applications.
 
-Future migrations should accompany the features they support. Upload sessions, quotas, variants, near-duplicate groups and processing consent are still pending.
+Migration 0003 adds room_members.allow_retention, assets.reviewed and upload_reservations. A reservation can outlive a room to reconcile storage writes after deletion. The room lock serializes quota changes and conversion. Upload completion inserts the logical entry, physical object and jobs together. Worker features, related object IDs and small WebP thumbnails share the original object metadata and its deletion lifecycle.
+
+Apply this additive migration before rolling out the worker and web code. To roll back, stop new uploads, let reservations and jobs drain, then revert the services. Leave the additive schema in place until stored data and pending cleanup have been audited.

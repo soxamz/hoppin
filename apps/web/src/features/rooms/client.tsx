@@ -3,12 +3,13 @@ import { PinIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
+import type { MediaCommand } from "./files";
 import type { Command, Room } from "./model";
 
 export async function read<T>(
   path: string,
   signal?: AbortSignal,
-  body?: Command,
+  body?: Command | MediaCommand,
 ): Promise<T> {
   const response = await fetch(`/api/rooms${path}`, {
     signal,
@@ -39,18 +40,24 @@ export function useChange(done?: (code: string) => void) {
     gcTime: 0,
   });
 }
-export function useClock() {
+export function useClock(rooms: Room[]) {
   const [now, setNow] = useState(0);
+  const deadline = rooms.reduce((next, room) => {
+    const when = room.expires ? Date.parse(room.expires) : Infinity;
+    return when > now && when < next ? when : next;
+  }, Infinity);
   useEffect(() => {
     const tick = () => setNow(Date.now());
     tick();
-    const timer = setInterval(tick, 1000);
+    const timer = Number.isFinite(deadline)
+      ? setTimeout(tick, Math.max(0, deadline - Date.now() + 5))
+      : undefined;
     document.addEventListener("visibilitychange", tick);
     return () => {
-      clearInterval(timer);
+      clearTimeout(timer);
       document.removeEventListener("visibilitychange", tick);
     };
-  }, []);
+  }, [deadline]);
   return now;
 }
 export function dateLabel(time: string) {

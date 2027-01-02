@@ -53,10 +53,14 @@ export function createStorage({
         abortSignal: AbortSignal.timeout(5000),
       }),
     // Authorize membership and check the room state before signing.
-    upload: (key: string, expiresAt: Date | null) =>
+    upload: (key: string, expiresAt: Date | null, size?: number) =>
       getSignedUrl(
         client,
-        new PutObjectCommand({ ...input(key), IfNoneMatch: "*" }),
+        new PutObjectCommand({
+          ...input(key),
+          IfNoneMatch: "*",
+          ContentLength: size,
+        }),
         { expiresIn: signedLifetime(expiresAt) },
       ),
     download: (key: string, expiresAt: Date | null) =>
@@ -68,6 +72,10 @@ export function createStorage({
         }),
         { expiresIn: signedLifetime(expiresAt) },
       ),
+    open: (key: string, range?: string) =>
+      client.send(new GetObjectCommand({ ...input(key), Range: range }), {
+        abortSignal: AbortSignal.timeout(120000),
+      }),
     inspect: (key: string) => client.send(new HeadObjectCommand(input(key))),
     remove: (key: string) => client.send(new DeleteObjectCommand(input(key))),
     close: () => client.destroy(),

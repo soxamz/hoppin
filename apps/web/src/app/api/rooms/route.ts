@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { codeSchema, command } from "@/features/rooms/model";
-import { getAuth } from "@/lib/auth/server";
+import { roomIdentity } from "@/server/room-session";
 import { change, detail, library, RoomError } from "@/server/rooms";
 
 const headers = { "Cache-Control": "private, no-store" };
@@ -13,20 +13,7 @@ async function handle(request: NextRequest) {
         !request.headers.get("content-type")?.startsWith("application/json"))
     )
       throw new RoomError(403, "Open Hoppin in this browser and try again.");
-    const auth = getAuth();
-    const session = await auth?.getSession();
-    if (session?.error)
-      throw new RoomError(503, "Couldn’t verify your session. Try again.");
-    const user = session?.data?.user ?? null;
-    const tokens = new Map<string, string>();
-    for (const cookie of request.cookies.getAll()) {
-      if (
-        /^hp-[a-z0-9]{8}$/.test(cookie.name) &&
-        /^[a-f0-9]{64}$/.test(cookie.value)
-      )
-        tokens.set(cookie.name.slice(3), cookie.value);
-    }
-    const ctx = { user, tokens };
+    const ctx = await roomIdentity(request);
     if (!write) {
       const code = request.nextUrl.searchParams.get("code");
       if (code === null)

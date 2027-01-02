@@ -4,7 +4,7 @@ Private rooms for sharing photos, videos and documents. The product builds on [S
 
 **Current stage — private rooms and invitations.** Start in [My rooms](http://localhost:3000/rooms) as a guest or [sign in](http://localhost:3000/sign-in) for persistent ownership. Run `bun run db:migrate` against your isolated development branch after pulling. Open the invitation in a separate browser profile to test admission. Localhost links and QR codes point to the current device.
 
-The landing page and /preview use sample content. The internal processing API, signed S3 transfers, duplicate worker and scheduled cleanup run locally. Public uploads, the private gallery and learned models are still planned. See [delivery status](docs/roadmap.md) before choosing a task.
+The landing page and /preview use sample content. The internal processing API, signed S3 transfers, duplicate worker and scheduled cleanup run locally. Private rooms support direct uploads, a searchable gallery, downloads, retention consent and optional review of similar files. Learned models remain disabled. See [delivery status](docs/roadmap.md) before choosing a task.
 
 ## Run locally
 

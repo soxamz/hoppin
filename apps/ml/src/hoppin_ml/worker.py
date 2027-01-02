@@ -4,7 +4,12 @@ import logging
 from multiprocessing.synchronize import Event
 from time import monotonic
 
-from .tasks import claim_next, maintain, process_exact_duplicate_job
+from .tasks import (
+    claim_next,
+    maintain,
+    process_exact_duplicate_job,
+    process_organization,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -24,7 +29,10 @@ def run_worker(stop: Event, wake: Event):
                 break
             job = claim_next()
             if job:
-                process_exact_duplicate_job(job)
+                if job[5] == "organize":
+                    process_organization(job)
+                else:
+                    process_exact_duplicate_job(job[:5])
                 continue
         except Exception as error:
             # The persisted attempt, not this process, determines retry state.

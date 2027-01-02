@@ -1,6 +1,6 @@
 # Media processing plan
 
-The [original ML brief](https://docs.google.com/document/d/1u7mktx8-0XoKqb48FLRzFpSGtoLbH1s2TC3hvXfA2ZY/edit?tab=t.0#heading=h.p7xh5v3b78dn) proposes five features. Only exact duplicate processing is enabled. The following plan is self-contained for contributors without access to the brief.
+The [original ML brief](https://docs.google.com/document/d/1u7mktx8-0XoKqb48FLRzFpSGtoLbH1s2TC3hvXfA2ZY/edit?tab=t.0#heading=h.p7xh5v3b78dn) proposes five features. Exact duplicate processing and lightweight similarity hints are enabled. The following plan is self-contained for contributors without access to the brief.
 
 | Feature | Inputs and approach | Output and evaluation |
 | --- | --- | --- |
@@ -24,3 +24,12 @@ Separate model training from inference. Only the proposed image classifier needs
 4. Add authenticated operations in FastAPI only if callers need them, regenerate contracts and test end to end. Cover withdrawal of consent during execution.
 
 Exclude video and audio from image or text inference until their own pipelines and duration limits are defined. All file types can use exact hashing.
+
+## Current review baseline
+
+After a successful room-local hash, an organize job inspects eligible images and documents. Exact copies share a physical object. A suggestion never removes a logical entry. The worker compares against up to 200 previously processed objects in the same room and stores one candidate. Only the current job attempt in an active room can publish results.
+
+- Pillow limits images to 20 megapixels. A 480-pixel WebP thumbnail, 64-bit horizontal difference hash and mean RGB are derived locally. At most seven changed bits and a summed channel difference under 88 produce a suggestion.
+- Text and PDF extraction considers up to 64,000 characters and 4,000 words. The PDF reader skips encrypted files and PDFs above 6 MiB and reads at most six pages. At least eight words are needed. A Jaccard overlap of 0.58 on up to 512 hashed word triples qualifies. Scans without text, DOCX and video similarity are outside this baseline.
+- Parsing runs in a child without service credentials in its environment, with a ten-second timeout and Linux limits of 512 MiB address space and six CPU seconds. A failed analysis leaves the original available.
+- The small regression fixture includes two exact copies, two edits and two unrelated controls. Byte equality classifies four of six as expected and the hints classify six. This only validates the fixtures. Measure precision and recall on representative data before choosing production thresholds.

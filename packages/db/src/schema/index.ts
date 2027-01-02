@@ -1,6 +1,7 @@
 import { sql } from "drizzle-orm";
 import {
   bigint,
+  boolean,
   check,
   foreignKey,
   index,
@@ -63,6 +64,7 @@ export const roomMembers = pgTable(
     displayName: text("display_name").notNull().default("Guest"),
     access: text().notNull().default("active"),
     pinnedAt: time("pinned_at"),
+    allowRetention: boolean("allow_retention").notNull().default(false),
     createdAt: created(),
   },
   (t) => [
@@ -103,6 +105,7 @@ export const assets = pgTable(
     roomId: roomId(),
     objectId: objectId(),
     fileName: text("file_name").notNull(),
+    reviewed: boolean().notNull().default(false),
     uploaderId: uuid("uploader_id"),
     createdAt: created(),
   },
@@ -183,4 +186,24 @@ export const roomAttempts = pgTable(
     until: time("until").notNull(),
   },
   (t) => [index("attempt_expiry").on(t.until)],
+);
+
+// Keep the cleanup key after a room is purged. A previously issued PUT may still finish.
+export const uploads = pgTable(
+  "upload_reservations",
+  {
+    id: id(),
+    roomId: uuid("room_id").notNull(),
+    memberId: uuid("member_id").notNull(),
+    name: text().notNull(),
+    size: integer().notNull(),
+    mime: text().notNull(),
+    until: time("until").notNull(),
+    cancelled: boolean().notNull().default(false),
+    createdAt: created(),
+  },
+  (t) => [
+    index("reservation_room").on(t.roomId),
+    index("reservation_deadline").on(t.until),
+  ],
 );
